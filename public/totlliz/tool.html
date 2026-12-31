@@ -52,8 +52,9 @@ button.sw{width:44px;padding:0;background:var(--s);border-color:#8b8f99}button.s
 <div class="b top"><h1>토틀리즈 한글 <span lang="en">TOTL LIZ</span></h1><p>다양한 영문 글꼴로 만든 한글 글꼴. 영문 대문자를 돌리고 쌓아 한글을 씁니다.</p><p lang="en" style="margin-top:2px">A Hangul typeface made from many English fonts. Capital letters are rotated and stacked to write Hangul in artgraphy.</p></div>
 <div id="wall"><canvas id="cv" role="img"></canvas><div id="by">@josanku #토틀리즈 #TOTLLIZ #artgraphy #hangulart #glism #wehome</div></div>
 <div class="b base">
-<textarea id="t" rows="2" aria-label="한글 입력" spellcheck="false">영어 없이 살면 안 되나요
-사랑해요 훈민정음</textarea>
+<textarea id="t" rows="3" aria-label="한글 입력" spellcheck="false">새해 복 많이 
+받으세요
+2027</textarea>
 <div class="o"><span>전체</span><div class="r"><label>크게·작게 <input type="range" id="size" min="50" max="260" value="120"></label></div>
 <span id="sl" hidden>저장</span><div class="r" id="sr" hidden><span class="r" id="shape" role="group" aria-label="그림 크기"></span><span class="r"><button id="save" class="go">PNG 저장</button><button id="share" class="go" hidden>공유</button></span></div>
 <span>배치</span><div class="r"><span class="r" id="lay" role="group" aria-label="배치"></span><label id="la">삐뚤기 <input type="range" id="amt" min="20" max="160" value="100"></label><label id="lm" hidden>풀기 <input type="range" id="mid" min="0" max="100" value="50"></label><label id="lu" hidden>한글처럼 <input type="range" id="up" min="0" max="100" value="65" aria-label="영문 세우기"> 영문처럼</label><button id="again">다시 놓기</button></div>
@@ -110,8 +111,12 @@ const part=p=>p.f?2:/[ㅏ-ㅣ]/.test(p.j)?1:0;let mix={};
 const shade=(k,i)=>{if(i==null)return FAM[k][0];const m=mix[k+'_'+S.tone]??=[];while(m.length<=i){const n=m.length,r=rnd(n*3+k+S.tone*53,k*7+S.tone);m.push(n?(m[n-1]+1+(r*4|0))%5:r*5|0)}return FAM[k][m[i]]};
 let eq=false; // 모든 영문을 같은 크기로
 const S={text:$('t').value,font:0,lay:0,same:false,col:0,amt:100,seed:1,cap:true,how:true,sig:true,one:false,shape:1,size:120,tone:1,mid:50,up:65,oh:0,ohc:0,ohw:0,fl:0,sv:1,ss:false,ex:'',mf:0,fs:1,rv:1,ink:'#000000',alt:{}};
+// 한글.love 첫 화면: 사용자가 고른 그림(새해 복 많이 받으세요 2027)과 같은 설정. 좁은 화면에서는 줄이 더 나뉘지 않게 작게 쓴다
+// '많이' 뒤의 빈칸은 글자 차례를 맞춰 기울기와 색이 그림과 같게 하려고 둔 것이다
+Object.assign(S,{font:F.findIndex(f=>f[0]=='Monoton'),lay:1,same:true,col:5,cap:false,how:false,size:innerWidth<600?80:120});
+const OLD='영어 없이 살면 안 되나요\n사랑해요 훈민정음'; // 예전 첫 화면이 그대로 저장된 경우에는 새 첫 화면을 보여 준다
 const load=o=>{if(o&&typeof o=='object'&&!('lay'in o))o={...o,lay:+!!(o.mode||o.tilt),col:o.color===false?3:0};if(o&&typeof o=='object')for(const k in S)if(typeof o[k]==typeof S[k]&&o[k]!==null)S[k]=o[k];if(!F[S.font])S.font=0;if(!/^#[0-9a-f]{6}$/i.test(S.ink))S.ink='#000000';S.ex=[...S.ex].filter(j=>EX[j]).join('')};
-try{load(JSON.parse(localStorage.getItem('ymhg')))}catch(e){}
+try{const o=JSON.parse(localStorage.getItem('ymhg'));if(o?.text!==OLD)load(o)}catch(e){}
 const g=$('cv').getContext('2d');let cache={};
 // 글꼴 섞기(S.mf): 0 하나로, 1 한글 한 자마다, 2 영문 한 자마다. 스물다섯 글꼴을 섞어 한 벌씩 돌려 쓰므로 이웃한 글자는 같은 글꼴이 아니다. S.fs 는 누를 때마다 바뀐다
 let pn=0,fK,fL;const mixF=()=>{if(!S.mf||si<0)return S.font;const n=S.mf==1?si:si*16+pn++;if(fK!==S.fs){fK=S.fs;fL=[]}
