@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>토틀리즈 한글 소개</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;800&display=swap">
+<style>
+@font-face{font-family:TL;src:url(totlliz.woff2);font-display:block}
+@font-face{font-family:TLC;src:url(totllizcolor.woff2);font-display:block}
+@font-face{font-family:TLP;src:url(totllizpureo.woff2);font-display:block}
+@font-face{font-family:TLPC;src:url(totllizpureocolor.woff2);font-display:block}
+:root{--ink:#15161a;--b:#0095E0;--g:#00994D;--r:#E5202B;--line:#d3d5d6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);color-scheme:light;font:500 17px/1.6 "Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+section,footer{padding:clamp(40px,6vw,84px) max(16px,calc(50vw - 600px))}
+h1,h2,h3{font-weight:800;line-height:1.15;margin:0;text-wrap:balance}h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(28px,4vw,42px)}h3{font-size:20px}
+p{margin:12px 0 0;max-width:38em}
+img{max-width:100%;display:block}
+a{color:inherit;text-underline-offset:4px}:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+.tl{font-family:TL}.tlc{font-family:TLC}.tlp{font-family:TLP}.tlpc{font-family:TLPC}
+#hero{padding-top:clamp(24px,3vw,44px);padding-bottom:0}
+#hero header{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:end;justify-content:space-between}#hero header p{margin:0}
+#out{font-family:TLC;font-size:clamp(76px,15.5vw,196px);line-height:1.16;text-align:center;margin:clamp(20px,3vw,40px) 0;overflow-wrap:anywhere;white-space:pre-wrap;min-height:1.16em}
+#hero label{border-bottom:1px solid #55585f;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:var(--ink);color:#fff;margin:0 calc(50% - 50vw);padding:18px max(16px,calc(50vw - 600px));font-weight:800}
+input{flex:1 1 220px;font:inherit;font-weight:500;font-size:20px;height:52px;padding:0 14px;border:0;border-radius:0;background:#fff;color:var(--ink)}
+.en{margin-top:4px;font-size:16px}#hero header p{line-height:1.4}
+#def{background:var(--ink);color:#fff;padding-block:clamp(36px,4.5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px 56px}#def p{font-size:clamp(18px,1.8vw,21px)}
+#art{background:#f0eeea;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px 56px}#art p{font-size:18px}
+#from{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px 56px}#from h2{font-size:clamp(25px,3vw,34px)}#from p{font-size:18px}.news{grid-column:1/-1;border-top:2px solid var(--ink);padding-top:18px}.news ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 36px}.news a{font-weight:800;display:inline-block;padding:8px 0}
+#name{background:var(--b)}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:32px}
+.st figure{margin:0}.st div{background:#fff;height:clamp(110px,22vw,270px);display:flex;align-items:center;justify-content:center;gap:.2em;font:clamp(27px,6.6vw,84px)/1 TL}
+.st figcaption{margin-top:10px;font-weight:800}.st i,.t i{font-style:normal;display:inline-block}
+.st .big{font-size:clamp(88px,19vw,240px);line-height:1}
+.big span{transform:translateY(.04em)}
+#turn{background:var(--g)}
+.t{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:32px}
+.t div{background:#fff;text-align:center;padding:clamp(14px,3vw,34px) 0 12px}
+.t i{font:clamp(64px,14vw,170px)/1 TL;width:1em;height:1em;line-height:.98}
+.t b{display:block;font-size:clamp(20px,3vw,30px);font-weight:800;margin-top:6px}
+.c{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:solid var(--line);border-width:1px 0 0 1px;margin-top:28px}
+.c div{border:solid var(--line);border-width:0 1px 1px 0;padding:8px 4px 4px;text-align:center}
+.c b{font-size:clamp(17px,2.4vw,24px);display:block;text-align:left;padding-left:8px;line-height:1.1}.c span{display:block;font:clamp(58px,12vw,150px)/1.12 TLC}
+#lay{background:#f0eeea}
+.l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+.l div{background:#fff;padding:20px;display:grid;grid-template-rows:auto auto 1fr}.l p{margin:6px 0 0}
+.l span,.l img{align-self:center;justify-self:center;margin-top:16px}.l span{line-height:1.2;white-space:nowrap}
+.l .tlc{font-size:clamp(66px,10.4vw,128px)}.l .tlpc{font-size:clamp(40px,5.4vw,66px)}.l img{width:min(100%,440px)}
+#sty{background:var(--ink);color:#fff}
+.f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 32px;margin-top:34px}
+.f figure{margin:0}.f img{filter:invert(1);width:100%;height:clamp(76px,10vw,130px);object-fit:contain;object-position:left}.f figcaption{margin-top:8px}
+.k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:28px calc(50% - 50vw) 0}
+.k div{padding:28px 16px;text-align:center;font-size:clamp(17px,2vw,21px);font-weight:800;line-height:1.35}.k span{display:block;font:clamp(40px,12vw,160px)/1.15 TL;color:#fff}
+#col{padding-bottom:0}
+.s p{max-width:none;margin:0;padding:22px 0 14px;border-top:2px solid var(--ink)}.s{margin-top:30px}.s b{font-weight:800}
+.s span{display:block;line-height:1.25;margin-top:8px;font-size:clamp(36px,6.4vw,78px)}.s .tlp,.s .tlpc{font-size:clamp(25px,4.4vw,54px)}
+footer{background:var(--r);color:#fff}footer p{max-width:none}
+.go{display:inline-flex;align-items:center;min-height:52px;padding:8px 22px;margin-top:22px;background:#fff;color:var(--ink);font-weight:800;font-size:19px;text-decoration:none}.go:hover{background:var(--ink);color:#fff}
+@media(max-width:620px){section,footer{padding-block:38px}.l{grid-template-columns:minmax(0,1fr)}.l .tlc{font-size:21vw}.l .tlpc{font-size:11vw}.f{grid-template-columns:repeat(2,minmax(0,1fr))}.st{gap:6px}.st figcaption{font-size:15px;line-height:1.35}}
+</style></head><body>
+<section id="hero"><header><h1>토틀리즈 한글 <span lang="en">TOTL LIZ</span></h1><p>다양한 영문 글꼴로 만든 한글 글꼴<br><span lang="en">A Hangul typeface made from many English fonts</span></p></header>
+<div id="out" role="img" aria-label="토틀리즈로 쓴 글">영어 없이<br>살면 안 되나요</div>
+<label for="in">한글을 써 보세요 <input id="in" maxlength="40" value="영어 없이 살면 안 되나요" autocomplete="off" spellcheck="false"></label></section>
+
+<section id="def"><div><h2>토틀리즈 한글</h2><p>다양한 영문 글꼴의 대문자를 돌리고, 눕히고, 쌓아서 만든 한글 글꼴. 닿소리와 홀소리마다 꼴이 닮은 영문이 짝을 이루며, 영문 글꼴을 바꾸면 한글의 표정도 함께 바뀐다.</p></div>
+<div lang="en"><h2>TOTL LIZ Hangul</h2><p>A Hangul typeface made by turning, laying down and stacking capital letters from many English fonts. Each Korean consonant and vowel is paired with the English letter or letters it resembles, so changing the English font changes the character of the Hangul.</p></div></section>
+
+<section id="from"><div><h2>벽에 붙은 한 문장에서</h2><p>2012년 4월, 지하도 벽에 영어 알파벳을 돌려 붙여 쓴 한글 문장이 화제가 되었습니다. “영어 없이 살면 안 되나요. 사랑해요 훈민정음.” 부산에서 활동하는 설치미술작가 황지희 씨의 작품으로 알려졌습니다.</p><p>토틀리즈 한글은 이 작품을 보고 만들었습니다. 벽 위의 한 문장에서 출발해, 어떤 한글이든 치면 영문 대문자로 나오는 도구와 글꼴로 이어 갔습니다.</p></div>
+<div lang="en"><h2>It began with a sentence on a wall</h2><p>In April 2012, a Korean sentence made of turned English letters on an underpass wall drew wide attention: “Can’t we live without English? I love you, Hunminjeongeum.” It was reported to be the work of Hwang Jihee, an installation artist based in Busan.</p><p>TOTL LIZ Hangul was made after seeing that work. It carries the idea from one sentence to a tool and typeface that can set any Korean text.</p></div>
+<div class="news"><h3>당시 언론 소개 <span lang="en">Press, 2012</span></h3><ul><li><a href="https://www.ilyoseoul.co.kr/news/articleView.html?idxno=58780" target="_blank" rel="noopener">일요서울</a> 4월 6일</li><li><a href="https://www.hkn24.com/news/articleView.html?idxno=95682" target="_blank" rel="noopener">헬스코리아뉴스</a> 4월 7일. 작가를 소개한 기사</li><li><a href="https://www.khan.co.kr/article/201204071350241" target="_blank" rel="noopener">경향신문</a> 4월 7일</li><li><a href="https://biz.heraldcorp.com/article/10288355" target="_blank" rel="noopener">헤럴드경제</a> 10월 1일</li></ul></div></section>
+
+<section id="name"><h2>‘한’을 치면 TOTL, ‘글’을 치면 LIZ</h2><p>한글이라는 두 온글자를 이 글꼴로 쓰면 영문 일곱 자가 모입니다. 그 일곱 자를 차례대로 읽은 것이 이름입니다.</p><p class="en" lang="en">Type 한 (han) and you get T, O, T, L. Type 글 (geul) and you get L, I, Z. Together they spell the name.</p>
+<div class="st"><figure><div><i>T</i><i>O</i><i>T</i><i>L</i></div><figcaption>바로 쓴 영문 네 자</figcaption></figure>
+<figure><div><i style="rotate:180deg">T</i><i>O</i><i style="rotate:-90deg">T</i><i>L</i></div><figcaption>T를 뒤집고, T를 왼쪽으로 눕히면</figcaption></figure>
+<figure><div class="big"><span>한</span></div><figcaption>ㅎ, ㅏ, ㄴ이 모여 ‘한’</figcaption></figure></div>
+<div class="st"><figure><div><i>L</i><i>I</i><i>Z</i></div><figcaption>바로 쓴 영문 세 자</figcaption></figure>
+<figure><div><i style="rotate:180deg">L</i><i style="rotate:90deg">I</i><i>Z</i></div><figcaption>L을 뒤집고, I를 눕히면</figcaption></figure>
+<figure><div class="big"><span>글</span></div><figcaption>ㄱ, ㅡ, ㄹ이 모여 ‘글’</figcaption></figure></div></section>
+
+<section id="turn"><h2>T와 F를 돌리면 홀소리 여덟이 됩니다</h2><p>점이 하나인 홀소리는 T, 둘인 홀소리는 F입니다. 90도씩 돌릴 때마다 다른 소리가 됩니다.</p><p class="en" lang="en">Turn T and F by quarter turns and they become eight Korean vowels.</p><div class="t" id="t"></div></section>
+
+<section><h2>조산구 5×5 원세네 한글표</h2><p>닿소리 열넷과 홀소리 열, 하늘아를 더한 스물다섯 칸입니다. ㅎ은 뒤집은 T와 O, ㅅ은 뒤집은 V, ㅁ은 D입니다.</p><p class="en" lang="en">The 5×5 Hangul chart by Jo SanKu: fourteen consonants, ten vowels and the dot ㆍ.</p><div class="c" id="c"></div></section>
+
+<section id="lay"><h2>모아쓰기에서 풀어쓰기까지</h2><p>같은 ‘사랑해요’를 네 가지로 놓습니다.</p><p class="en" lang="en">One word, four layouts: upright blocks, tilted blocks, half unfolded, and in a line like English.</p>
+<div class="l"><div><h3>정자</h3><p>온글자마다 네모 칸에 반듯하게 모읍니다.</p><span class="tlc">사랑해요</span></div>
+<div><h3>삐뚤빼뚤</h3><p>이웃한 글자를 서로 다르게 기울입니다.</p><img src="lay-ppittul.png" alt="삐뚤빼뚤하게 쓴 사랑해요"></div>
+<div><h3>반쯤 풀어쓰기</h3><p>받침이 오른쪽 아래로 흘러내립니다.</p><img src="lay-banjjeum.png" alt="반쯤 풀어 쓴 사랑해요"></div>
+<div><h3>풀어쓰기</h3><p>낱자를 영어처럼 한 줄로 늘어놓습니다.</p><span class="tlpc">사랑해요</span></div></div></section>
+
+<section id="sty"><h2>영문 글꼴이 바뀌면 한글도 바뀝니다</h2><p>웹 도구에서는 영문 글꼴 스물다섯 가지로 쓸 수 있습니다. 그 가운데 열둘입니다. 모두 ‘한글’입니다.</p><p class="en" lang="en">Change the English font and the Hangul changes with it. Twelve of the twenty-five styles in the web tool.</p><div class="f" id="f"></div></section>
+
+<section id="col"><h2>하초빨, 소리의 뿌리로 나눈 색</h2><p>원과 하늘은 파랑, 세모와 사람은 초록, 네모와 땅은 빨강입니다. 색만 보아도 글자가 어디에서 왔는지 보입니다.</p><p class="en" lang="en">Color by root: circle and sky in blue, triangle and person in green, square and earth in red.</p>
+<div class="k"><div style="background:var(--b)"><span>ㅇㅎ</span>원 · 하늘</div><div style="background:var(--g)"><span>ㅅㅏ</span>세모 · 사람</div><div style="background:var(--r);color:#fff"><span>ㅁㅗ</span>네모 · 땅</div></div></section>
+
+<section><h2>글꼴 네 벌, 온글자 11,172자</h2><p>설치하면 한글을 치는 대로 이 모양이 나옵니다.</p><p class="en" lang="en">Four font files, each with all 11,172 modern Hangul syllables.</p>
+<div class="s"><p><b>TOTL LIZ</b> 정자, 검정<span class="tl">사랑해요 훈민정음</span></p><p><b>TOTL LIZ Color</b> 정자, 하초빨<span class="tlc">사랑해요 훈민정음</span></p><p><b>TOTL LIZ Pureo</b> 풀어쓰기, 검정<span class="tlp">사랑해요 훈민정음</span></p><p><b>TOTL LIZ Pureo Color</b> 풀어쓰기, 하초빨<span class="tlpc">사랑해요 훈민정음</span></p></div>
+<p>1.000판. 영문 바탕은 Tinos이며, SIL Open Font License 1.1을 따릅니다. 색 글꼴은 프로그램에 따라 검정으로 나올 수 있습니다.</p></section>
+
+<section id="art"><div><h2>Artgraphy, 작품이 된 글꼴</h2><p>Artgraphy는 글꼴 자체를 예술작품으로 만드는 일로, 우리말로는 글빚음이라고 합니다. 타이포그래피가 글이 잘 읽히도록 글자를 다룬다면, Artgraphy에서는 글꼴이 감상의 대상입니다. 모양으로 먼저 만나고, 그다음에 읽습니다.</p><p>글리즘을 한글로 실천하는 한글아트의 한 분야이며, 토틀리즈 한글은 영문 대문자로 빚은 Artgraphy 작품입니다.</p></div>
+<div lang="en"><h2>Artgraphy: the typeface as artwork</h2><p>Artgraphy makes a typeface itself a work of art. Typography arranges letters so that a text reads well. In artgraphy the typeface is what you look at: you meet it as a shape first and read it second.</p><p>It is a field of HANGULART, the practice of GLISM through Hangul. TOTL LIZ Hangul is a work of artgraphy built from English capitals.</p></div></section>
+
+<footer><h2>직접 써 보세요</h2><p>웹 도구에서 영문 글꼴, 배치, 크기, 색을 골라 쓸 수 있습니다.</p><p class="en" lang="en">Choose an English font, layout, size and color in the web tool.</p><a class="go" href="/totlliz" target="_top">토틀리즈 도구 열기</a><p style="margin-top:40px">@josanku #토틀리즈 #TOTLLIZ #artgraphy #hangulart #glism #wehome</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+$('t').innerHTML=[['T',0,'ㅜ'],['T',90,'ㅓ'],['T',180,'ㅗ'],['T',270,'ㅏ'],['F',0,'ㅑ'],['F',90,'ㅠ'],['F',180,'ㅕ'],['F',270,'ㅛ']].map(([c,r,j])=>`<div><i style="rotate:${r}deg">${c}</i><b>${j}</b></div>`).join('');
+$('c').innerHTML=[...'ㅇㅅㅁㅂㅍㅎㅈㄴㄷㅌㆍㅊㄱㅋㄹㅣㅏㅓㅑㅕㅡㅗㅜㅛㅠ'].map(j=>`<div><b>${j}</b><span aria-hidden="true">${j}</span></div>`).join('');
+$('f').innerHTML=['Bodoni','Cinzel','Abril','Typewriter','Futura','Lobster','Blackletter','Limelight','Monoton','Rye','Shade','Pixel'].map(n=>`<figure><img src="font-${n.toLowerCase()}.png" alt="${n}로 쓴 한글"><figcaption>${n}</figcaption></figure>`).join('');
+const show=()=>{const t=$('in').value.normalize('NFC');$('out').textContent=t.trim()?t:'한글';$('out').setAttribute('aria-label','토틀리즈로 쓴 글: '+t)};
+$('in').addEventListener('input',show);
+const h=window.claude?.hot;h?.snapshot?.(()=>({t:$('in').value}));const go=d=>{if(d?.t&&d.t!==$('in').value){$('in').value=d.t;show()}};h?.ready?h.ready(go):go(h?.data);
+}
+</script></body></html>

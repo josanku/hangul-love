@@ -8,6 +8,7 @@ const LINKS = [
   { href: "/book", key: "nav.book" },
   { href: "/learn", key: "nav.learn" },
   { href: "/art", key: "nav.art" },
+  { href: "/totlliz", key: "nav.totlliz" },
   { href: "/name", key: "nav.name" },
   { href: "/search", key: "nav.search" },
   { href: "/about", key: "nav.about" },
@@ -65,7 +66,7 @@ export default function Nav() {
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
-              style={{ textDecoration: "none", fontWeight: 600, padding: open ? "8px 4px" : 0 }}
+              style={{ textDecoration: "none", whiteSpace: "nowrap", fontWeight: 600, padding: open ? "8px 4px" : 0 }}
             >
               {tr(l.key, lang)}
             </Link>
@@ -93,11 +94,11 @@ export default function Nav() {
       </div>
 
       <style>{`
-        @media (max-width: 720px) {
+        @media (max-width: 860px) {
           .hl-nav { display: none; }
           .hl-burger { display: inline-flex !important; }
         }
-        @media (min-width: 721px) {
+        @media (min-width: 861px) {
           .hl-nav { display: flex !important; position: static !important; flex-direction: row !important; }
         }
       `}</style>

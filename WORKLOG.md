@@ -59,3 +59,9 @@
 - HarfBuzz 셰이핑 검증: 서브셋 폰트(woff2 압축해제 후)가 '한글'·'ᄋᆞ(아래아)'·'ᄒᆞᆫ' 모두 notdef 0으로 정상 합성 확인. (uharfbuzz는 woff2 미해제 → 오탐이었음.)
 - 수정: ①본문 .txt NFC 정규화(현대 한글 조합형→완성형 14,462자, 어떤 폰트든 정상) ②본문 폰트 `<link rel=preload>`(첫 페인트 전 로드로 폴백 깨짐 방지) ③.serif/.jamo 폴백에 옛한글 지원 폰트(함초롬바탕/HCR Batang/Batang) 추가. 잔여 옛한글 57,956자는 웹폰트가 합성.
 - 배포 확인: 프로덕션 HTML에 폰트 preload 포함, /read 본문 정상.
+
+## 2027-01-01 (토틀리즈 한글 메뉴 추가)
+- 요청: '토틀리즈 한글' 메뉴를 만들어 써 보는 도구와 소개를 함께 보여 주기.
+- `/totlliz`: 위는 도구(`public/totlliz/tool.html`, 원본 v38), 아래는 소개(`public/totlliz/intro.html`, 원본 v9). 같은 출처 iframe을 내용 높이에 맞춰 펼침.
+- 원본과 다른 점: 도구의 PNG 저장을 브라우저 내려받기로 연결, 소개의 '도구 열기' 링크를 `/totlliz`로 변경. 새 판을 넣을 때 이 두 가지를 다시 적용할 것.
+- 글꼴 woff2는 Tinos 바탕, `public/totlliz/OFL.txt` 동봉. 메뉴·푸터·sitemap에 추가.

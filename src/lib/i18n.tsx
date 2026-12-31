@@ -24,6 +24,7 @@ export const t: Dict = {
   "nav.book": { ko: "책", en: "The Book" },
   "nav.learn": { ko: "배우기", en: "Learn" },
   "nav.art": { ko: "한글아트", en: "Hangul Art" },
+  "nav.totlliz": { ko: "토틀리즈 한글", en: "TOTL LIZ" },
   "nav.name": { ko: "내 한글이름", en: "My Hangul Name" },
   "nav.search": { ko: "검색", en: "Search" },
   "nav.about": { ko: "소개", en: "About" },
