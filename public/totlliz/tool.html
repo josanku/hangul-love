@@ -53,7 +53,7 @@ button.sw{width:44px;padding:0;background:var(--s);border-color:#8b8f99}button.s
 <div class="b top"><h1>토틀리즈 한글 <span lang="en">TOTL LIZ</span></h1><p>다양한 영문 글꼴로 만든 한글 글꼴. 영문 대문자를 돌리고 쌓아 한글을 씁니다.</p><p lang="en" style="margin-top:2px">A Hangul typeface made from many English fonts. Capital letters are rotated and stacked to write Hangul in artgraphy.</p></div>
 <div id="wall"><canvas id="cv" role="img"></canvas><div id="at">hangul.love/totlliz</div><div id="by">#wehome @josanku #토틀리즈 #TOTLLIZ #artgraphy #hangulart #glism</div></div>
 <div class="b base">
-<div class="r" id="sh" role="group" aria-label="공유"><button id="share" class="go">그림 공유</button><button id="link">링크 복사</button></div>
+<div class="r" id="sh" role="group" aria-label="공유"><button id="link" class="go">현재 화면 공유</button><button id="site">토틀리즈 공유</button><button id="share">그림 공유</button></div>
 <p id="msg" role="status" hidden></p>
 <textarea id="t" rows="3" aria-label="한글 입력" spellcheck="false">새해 복 많이 
 받으세요
@@ -301,8 +301,12 @@ $('copy').onclick=async e=>{const b=e.target,o='풀어 쓴 글 복사';try{await
 // 한글.love: 쓴 말과 고른 모양까지 그대로 열리는 주소를 복사한다
 // 짧은 주소(hangul.love/t/…)를 만들지 못하면 내용이 다 담긴 긴 주소를 쓴다. 사파리는 누른 순간에 복사를 시작해야 하므로 약속(Promise)째 넘긴다
 const short=async()=>{const s=pack();try{const r=await fetch('/api/short',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({s}),signal:AbortSignal.timeout(5000)}),{id}=await r.json();if(r.ok&&id)return'https://hangul.love/t/'+id}catch(e){}return'https://hangul.love/totlliz#s='+s};
-$('link').onclick=async e=>{const b=e.target,p=short();b.textContent='만드는 중';
- try{try{await navigator.clipboard.write([new ClipboardItem({'text/plain':p.then(u=>new Blob([u],{type:'text/plain'}))})])}catch(x){await navigator.clipboard.writeText(await p)}b.textContent='복사했습니다';say('')}catch(x){b.textContent='링크 복사';say('주소를 복사하지 못했습니다. '+await p)}setTimeout(()=>b.textContent='링크 복사',1800)};
+// 휴대폰에서는 공유 창을 열고, 컴퓨터이거나 공유 창을 열 수 없으면 주소를 복사한다
+const send=async(b,p)=>{const o=b.dataset.o??=b.textContent,done=t=>{b.textContent=t;setTimeout(()=>b.textContent=o,1800)};
+ if(touch&&navigator.share){try{await navigator.share({title:'토틀리즈 한글 TOTL LIZ',url:await p});return say('')}catch(e){if(e.name=='AbortError')return say('')}}
+ try{try{await navigator.clipboard.write([new ClipboardItem({'text/plain':p.then(u=>new Blob([u],{type:'text/plain'}))})])}catch(x){await navigator.clipboard.writeText(await p)}done('링크 복사됨');say('')}catch(x){say('주소를 복사하지 못했습니다. '+await p)}};
+$('link').onclick=e=>send(e.currentTarget,short());
+$('site').onclick=e=>send(e.currentTarget,Promise.resolve('https://hangul.love/totlliz'));
 const pic=async()=>{const c=[asis,square,phone][S.shape](),t=[...S.text.normalize('NFC').replace(/[\s\\/:*?"<>|.]/g,'')].slice(0,5).join('');return[new Promise(r=>c.toBlob(r,'image/png')),'토틀리즈한글'+(t&&'-'+t)+'.png']};
 window.claude?.use?.('downloads').then(d=>{if(!d)return;$('sl').hidden=$('sr').hidden=false;
  const put=async(b,name,ok)=>{try{await d.save({filename:name,data:b});say(ok)}catch(e){say('저장이 취소되었거나 되지 않았습니다. 다시 눌러 주세요.')}};
