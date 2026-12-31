@@ -20,6 +20,13 @@ export const BOOK_TITLE: Record<Lang, string> = {
   en: "HANGUL, The Cosmic Philosophy",
 };
 
+// Official download addresses printed in the books (KO p.379/388, EN p.422/428).
+// Each opens a short application form that then gives the latest PDF link.
+export const BOOK_DOWNLOAD: Record<Lang, string> = {
+  ko: "https://wehome.me/trust/hangul",
+  en: "https://wehome.me/trust/hangul-en",
+};
+
 // Cover image = page 1 of each book.
 export const coverSrc = (lang: Lang) => `/pages/${lang}/p-${pad(lang, 1)}.jpg`;
 

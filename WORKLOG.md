@@ -65,3 +65,6 @@
 - `/totlliz`: 위는 도구(`public/totlliz/tool.html`, 원본 v38), 아래는 소개(`public/totlliz/intro.html`, 원본 v9). 같은 출처 iframe을 내용 높이에 맞춰 펼침.
 - 원본과 다른 점: 도구의 PNG 저장을 브라우저 내려받기로 연결, 소개의 '도구 열기' 링크를 `/totlliz`로 변경. 새 판을 넣을 때 이 두 가지를 다시 적용할 것.
 - 글꼴 woff2는 Tinos 바탕, `public/totlliz/OFL.txt` 동봉. 메뉴·푸터·sitemap에 추가.
+
+## 2027-01-01 (책 PDF 내려받기 링크)
+- `/book` 표지 아래에 한글판·영문판 내려받기 단추 추가. 책 판권면에 실린 공식 주소(wehome.me/trust/hangul, hangul-en)로 연결 → 신청서 작성 후 최신판 링크 제공. 주소는 `lib/bookPages.ts`의 `BOOK_DOWNLOAD`.

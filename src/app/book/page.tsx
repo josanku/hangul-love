@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useLang, tr } from "@/lib/i18n";
-import { TOC, coverSrc, BOOK_TITLE } from "@/lib/bookPages";
+import { TOC, coverSrc, BOOK_TITLE, BOOK_DOWNLOAD } from "@/lib/bookPages";
 
 export default function BookIndex() {
   const { lang } = useLang();
@@ -28,7 +28,8 @@ export default function BookIndex() {
       {/* Two covers */}
       <div style={{ display: "grid", gap: 24, gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", maxWidth: 720 }}>
         {(["ko", "en"] as const).map((l) => (
-          <Link key={l} href={`/book/read/${l}?page=1`} className="card" style={{ padding: 16, textDecoration: "none", display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
+          <div key={l} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <Link href={`/book/read/${l}?page=1`} className="card" style={{ padding: 16, textDecoration: "none", display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={coverSrc(l)} alt={BOOK_TITLE[l]} style={{ width: "100%", maxWidth: 240, borderRadius: 6, boxShadow: "0 8px 26px rgba(0,0,0,0.16)" }} />
             <div style={{ textAlign: "center" }}>
@@ -36,8 +37,17 @@ export default function BookIndex() {
               <div style={{ color: "var(--ink-soft)", fontSize: "0.85rem" }}>{l === "ko" ? "한국어 · 388쪽" : "English · 428pp"}</div>
             </div>
           </Link>
+          <a href={BOOK_DOWNLOAD[l]} target="_blank" rel="noopener" className="btn btn-ghost" style={{ justifyContent: "center", textAlign: "center" }}>
+            ⬇ {l === "ko" ? "한글정음" : "HANGUL"} {T("book.downloadPdf")}
+          </a>
+          </div>
         ))}
       </div>
+      <p style={{ color: "var(--ink-soft)", fontSize: "0.9rem", margin: "12px 0 0", maxWidth: 720 }}>
+        {lang === "ko"
+          ? "내려받기를 누르면 간단한 신청서가 열리고, 작성하면 최신판 PDF 링크를 드립니다."
+          : "Download opens a short form; once you submit it, you get the link to the latest PDF."}
+      </p>
 
       {/* Detailed TOC */}
       <h2 className="serif" style={{ fontSize: "1.5rem", fontWeight: 800, margin: "44px 0 16px", color: "var(--accent)" }}>

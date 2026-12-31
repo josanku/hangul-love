@@ -65,7 +65,7 @@ export const t: Dict = {
   },
   "book.readKo": { ko: "한국어", en: "Korean" },
   "book.readEn": { ko: "English", en: "English" },
-  "book.downloadPdf": { ko: "원본 PDF 내려받기", en: "Download original PDF" },
+  "book.downloadPdf": { ko: "PDF 내려받기", en: "Download PDF" },
   "book.prev": { ko: "이전", en: "Prev" },
   "book.next": { ko: "다음", en: "Next" },
   "book.toc": { ko: "목차", en: "Contents" },
