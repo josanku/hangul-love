@@ -17,6 +17,8 @@ export const K = {
   daily: `${P}daily`, // hash: YYYY-MM-DD -> count
   visitors: `${P}visitors`, // hash: YYYY-MM-DD -> unique-ish count
   commentsAll: `${P}comments:all`, // list of recent comments (JSON)
+  short: (id: string) => `${P}s:${id}`, // totlliz short link: id -> packed state
+  shortRate: (who: string) => `${P}srate:${who}`,
   commentList: (path: string) => `${P}comments:${encodeURIComponent(path)}`,
 };
 
@@ -99,6 +101,32 @@ export async function listRemove(key: string, value: string): Promise<void> {
   }
   const l = mem.list.get(key) ?? [];
   mem.list.set(key, l.filter((x) => x !== value));
+}
+
+const memStr = new Map<string, string>();
+
+export async function strGet(key: string): Promise<string | null> {
+  const kv = await kvClient();
+  if (kv) return (await kv.get<string>(key)) ?? null;
+  return memStr.get(key) ?? null;
+}
+
+/** Stores only when the key is free. Returns false when it was taken. */
+export async function strSetNew(key: string, value: string): Promise<boolean> {
+  const kv = await kvClient();
+  if (kv) return (await kv.set(key, value, { nx: true })) === "OK";
+  if (memStr.has(key)) return false;
+  memStr.set(key, value);
+  return true;
+}
+
+/** Counts hits in a time window; true while within the limit. */
+export async function withinRate(key: string, limit: number, seconds: number): Promise<boolean> {
+  const kv = await kvClient();
+  if (!kv) return true;
+  const n = await kv.incr(key);
+  if (n === 1) await kv.expire(key, seconds);
+  return n <= limit;
 }
 
 export function today(): string {

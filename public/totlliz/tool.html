@@ -299,7 +299,10 @@ $('g1').onclick=$('g2').onclick=e=>{const b=e.target.closest('button');if(b){con
 const say=t=>{$('msg').hidden=!t;$('msg').textContent=t};
 $('copy').onclick=async e=>{const b=e.target,o='풀어 쓴 글 복사';try{await navigator.clipboard.writeText(spell().map(o=>o.t??(o.includes('\n')?o.replace(/[^\n]/g,''):o&&'   ')).join(''));b.textContent='복사했습니다'}catch(x){b.textContent='복사하지 못했습니다'}setTimeout(()=>b.textContent=o,1800)};
 // 한글.love: 쓴 말과 고른 모양까지 그대로 열리는 주소를 복사한다
-$('link').onclick=async e=>{const b=e.target,u='https://hangul.love/totlliz#s='+pack();try{await navigator.clipboard.writeText(u);b.textContent='복사했습니다'}catch(x){say('주소를 복사하지 못했습니다. '+u)}setTimeout(()=>b.textContent='링크 복사',1800)};
+// 짧은 주소(hangul.love/t/…)를 만들지 못하면 내용이 다 담긴 긴 주소를 쓴다. 사파리는 누른 순간에 복사를 시작해야 하므로 약속(Promise)째 넘긴다
+const short=async()=>{const s=pack();try{const r=await fetch('/api/short',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({s}),signal:AbortSignal.timeout(5000)}),{id}=await r.json();if(r.ok&&id)return'https://hangul.love/t/'+id}catch(e){}return'https://hangul.love/totlliz#s='+s};
+$('link').onclick=async e=>{const b=e.target,p=short();b.textContent='만드는 중';
+ try{try{await navigator.clipboard.write([new ClipboardItem({'text/plain':p.then(u=>new Blob([u],{type:'text/plain'}))})])}catch(x){await navigator.clipboard.writeText(await p)}b.textContent='복사했습니다';say('')}catch(x){b.textContent='링크 복사';say('주소를 복사하지 못했습니다. '+await p)}setTimeout(()=>b.textContent='링크 복사',1800)};
 const pic=async()=>{const c=[asis,square,phone][S.shape](),t=[...S.text.normalize('NFC').replace(/[\s\\/:*?"<>|.]/g,'')].slice(0,5).join('');return[new Promise(r=>c.toBlob(r,'image/png')),'토틀리즈한글'+(t&&'-'+t)+'.png']};
 window.claude?.use?.('downloads').then(d=>{if(!d)return;$('sl').hidden=$('sr').hidden=false;
  const put=async(b,name,ok)=>{try{await d.save({filename:name,data:b});say(ok)}catch(e){say('저장이 취소되었거나 되지 않았습니다. 다시 눌러 주세요.')}};
