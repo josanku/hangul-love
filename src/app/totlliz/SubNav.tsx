@@ -10,7 +10,7 @@ const PAGES = [
 ] as const;
 
 /** Moves between the TOTL LIZ pages. */
-export default function SubNav({ here }: { here: (typeof PAGES)[number]["id"] }) {
+export default function SubNav({ here }: { here?: (typeof PAGES)[number]["id"] }) {
   const { lang } = useLang();
   const ko = lang === "ko";
   return (

@@ -324,7 +324,7 @@ if(parent!=window){$('sns').hidden=false;$('sns').onclick=async()=>{if(!S.text.t
 // 품은 페이지의 예시 고르기: draw 는 지금 화면을 건드리지 않고 작은 그림을 그리고, open 은 예시를 띄운 뒤 바꿀 말을 골라 놓는다
 {const site=structuredClone(FIRST),mk=o=>({...structuredClone(site),...o,font:o.font?Math.max(0,F.findIndex(f=>f[0]==o.font)):site.font});
  window.totlliz={draw:async o=>{const n=mk(o),[w,f]=fam(n.font);await Promise.allSettled(f.split(',').slice(0,-1).map(x=>document.fonts.load(`${w} 40px ${x}`,'TFOL')));const was={...S};cache={};try{Object.assign(S,n,{sig:false});return fitted(600,315,0).toDataURL('image/jpeg',.86)}finally{Object.assign(S,was);cache={}}},
- open:(o,a,b)=>{const w=top_();guest=true;if(w.location.hash||w.location.search)w.history.replaceState(w.history.state,'',w.location.pathname);Object.assign(S,mk(o));for(const[i,k]of[['t','text'],['size','size'],['amt','amt'],['mid','mid'],['up','up']])$(i).value=S[k];need();const t=$('t');t.focus({preventScroll:true});t.setSelectionRange(a,b)}}}
+ open:(o,a,b,quiet)=>{const w=top_();guest=true;if(w.location.hash.startsWith('#s=')||w.location.search)w.history.replaceState(w.history.state,'',w.location.pathname);Object.assign(S,mk(o));for(const[i,k]of[['t','text'],['size','size'],['amt','amt'],['mid','mid'],['up','up']])$(i).value=S[k];need();if(quiet)return;const t=$('t');t.focus({preventScroll:true});t.setSelectionRange(a,b)}}}
 window.claude?.use?.('downloads').then(d=>{if(!d)return;$('sl').hidden=$('sr').hidden=false;
  const put=async(b,name,ok)=>{try{await d.save({filename:name,data:b});say(ok)}catch(e){say('저장이 취소되었거나 되지 않았습니다. 다시 눌러 주세요.')}};
  $('save').onclick=async()=>{const[b,name]=await pic();put(await b,name,'')};

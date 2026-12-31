@@ -1,0 +1,64 @@
+/** Settings of the drawing tool; anything left out keeps its first-screen value. `pick` is the part of `text` selected for editing. */
+export type Look = { text: string; pick?: [number, number]; font?: string; lay?: number; col?: number; oh?: number; ohw?: number; same?: boolean; fl?: number };
+type Tool = { draw(o: Look): Promise<string>; open(o: Look, from: number, to: number, quiet?: boolean): void };
+
+// col: 0 root colors, 2 photo colors, 4 by sound, 5 mixed. oh: 2 heart, 3 flower, 5 flowers, 6 sun.
+const PLAIN = { lay: 0, same: false, oh: 0 } as const;
+export const STYLES: Omit<Look, "text">[] = [
+  { col: 5, oh: 3 },
+  { font: "Bodoni", ...PLAIN, col: 0 },
+  { font: "Lobster", col: 2, oh: 2 },
+  { font: "Limelight", col: 4, oh: 6 },
+  { font: "Abril", col: 2, oh: 5 },
+  { font: "Times", ...PLAIN, col: 0 },
+];
+
+export type Theme = "newyear" | "name" | "idol" | "words";
+export const THEMES: { id: Theme; href: string; ko: string; en: string; sample: Look }[] = [
+  { id: "newyear", href: "/totlliz/newyear", ko: "새해 인사 쓰기", en: "New Year greetings", sample: { text: "새해 복 많이 \n받으세요\n2027" } },
+  { id: "name", href: "/totlliz/name", ko: "내 이름 쓰기", en: "Write my name", sample: { text: "하늘", ...STYLES[5] } },
+  { id: "idol", href: "/totlliz/idol", ko: "나의 아이돌 이름 쓰기", en: "Write my idol's name", sample: { text: "우리 별\n사랑해", font: "Rye", col: 2, oh: 2 } },
+  { id: "words", href: "/totlliz/words", ko: "인기 한국 단어", en: "Popular Korean words", sample: { text: "대박", ...STYLES[3] } },
+];
+
+export const frame = () => document.querySelector<HTMLIFrameElement>("#try iframe");
+export const tool = () => (frame()?.contentWindow as (Window & { totlliz?: Tool }) | null | undefined)?.totlliz;
+export async function toolReady() {
+  for (let i = 0; i < 100 && !tool(); i++) await new Promise((r) => setTimeout(r, 150));
+  return tool();
+}
+export const hit = (e: string) => navigator.sendBeacon?.("/api/totlliz/event", JSON.stringify({ e }));
+
+export function toStage() {
+  const f = frame(), wall = f?.contentDocument?.getElementById("wall");
+  if (f && wall) window.scrollTo({ top: scrollY + f.getBoundingClientRect().top + wall.offsetTop - 60, behavior: "smooth" });
+}
+
+// ── Names, through the public API of myhangulname.com ────────────────
+export type Variant = { country: string; flag: string; options: string[]; phonetic: string; ipa: string };
+export type NameResult = { variants: Variant[]; origin: string };
+export const isForeign = (s: string) => /[^\s\d.,·'’\-가-힣ㄱ-ㅣ]/.test(s);
+
+/** Throws "busy" when the limit is reached, "failed" otherwise. */
+export async function toHangul(name: string, lang: string): Promise<NameResult> {
+  let r: Response, d: Partial<NameResult> | null;
+  try {
+    r = await fetch("https://www.myhangulname.com/api/v1/transliterate", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ name: name.trim(), lang }),
+      signal: AbortSignal.timeout(25_000),
+    });
+    d = await r.json();
+  } catch {
+    throw new Error("failed");
+  }
+  if (r.status === 429 || r.status === 503) throw new Error("busy");
+  const variants = (Array.isArray(d?.variants) ? d.variants : []).filter((v) => typeof v?.options?.[0] === "string");
+  if (!r.ok || !variants.length) throw new Error("failed");
+  return { variants, origin: typeof d?.origin === "string" ? d.origin : "" };
+}
+export const whyNot = (e: unknown, ko: boolean) =>
+  (e as Error)?.message === "busy"
+    ? ko ? "지금 이름을 바꾸는 사람이 많습니다. 잠시 뒤 다시 하거나 한글로 직접 써 주세요." : "Too many conversions right now. Try again later, or type it in Hangul."
+    : ko ? "한글로 바꾸지 못했습니다. 잠시 뒤 다시 눌러 주세요." : "Could not convert. Please try again later.";

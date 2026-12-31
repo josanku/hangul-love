@@ -1,18 +1,21 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLang } from "@/lib/i18n";
 
 const hit = () => navigator.sendBeacon?.("/api/totlliz/event", JSON.stringify({ e: "share_sns" }));
 
 /** Buttons that open each network's own posting screen with the words and the link filled in. */
-export default function SnsLinks({ url, words }: { url: string | null; words: string }) {
+export default function SnsLinks({ url, words, lead }: { url: string | null; words: string; lead?: string }) {
   const { lang } = useLang();
   const t = (ko: string, en: string) => (lang === "ko" ? ko : en);
   const [copied, setCopied] = useState(false);
+  const [sheet, setSheet] = useState(false); // phones: the share sheet reaches KakaoTalk and other apps
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => setSheet(matchMedia("(pointer: coarse)").matches && !!navigator.share), []);
 
   const line = words.replace(/\s+/g, " ").trim().slice(0, 60);
-  const text = `${line}\n${t("영문으로 쓴 한글, 토틀리즈 한글", "Hangul written with English letters, TOTL LIZ")}\n#토틀리즈한글 #TOTLLIZ #한글 #hangul`;
+  const text = `${lead || line}\n${t("영문으로 쓴 한글, 토틀리즈 한글", "Hangul written with English letters, TOTL LIZ")}\n#토틀리즈한글 #TOTLLIZ #한글 #hangul`;
   const u = encodeURIComponent(url ?? ""), x = encodeURIComponent(text);
   const nets: [string, string][] = [
     ["X", `https://x.com/intent/post?text=${x}&url=${u}`],
@@ -35,6 +38,9 @@ export default function SnsLinks({ url, words }: { url: string | null; words: st
   const style = { padding: "0.5em 1.1em", opacity: url ? 1 : 0.5 } as const;
   return (
     <div role="group" aria-label={t("SNS에 올리기", "Share to social")} style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+      {sheet && (
+        <button type="button" className="btn btn-primary" style={style} disabled={!url} onClick={() => { hit(); navigator.share({ text, url: url ?? undefined }).catch(() => {}); }}>{t("카카오톡 등 앱으로 보내기", "Send with an app")}</button>
+      )}
       {nets.map(([name, href]) =>
         url ? (
           <a key={name} href={href} target="_blank" rel="noopener" className="btn btn-ghost" style={style} onClick={hit}>{name}</a>
