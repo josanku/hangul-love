@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { listRange, listRemove, K } from "@/lib/kv";
+import { hincr, listRange, listRemove, K } from "@/lib/kv";
 import type { Comment } from "@/app/api/comments/route";
 
 export const runtime = "nodejs";
@@ -26,6 +26,7 @@ export async function DELETE(req: Request) {
     if (c && c.id === id) {
       await listRemove(K.commentsAll, s);
       await listRemove(K.commentList(c.path), s);
+      if (c.path.startsWith("/totlliz/p/")) await hincr(K.commentCount, c.path, -1);
       return NextResponse.json({ ok: true });
     }
   }

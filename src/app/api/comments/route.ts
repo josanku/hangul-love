@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { listPush, listRange, K } from "@/lib/kv";
+import { hincr, listPush, listRange, K } from "@/lib/kv";
+import { allowed } from "@/lib/totlliz";
 
 export const runtime = "nodejs";
 
@@ -35,6 +36,8 @@ export async function POST(req: Request) {
     const text = String(body.text ?? "").trim().slice(0, 1000);
     if (!text) return NextResponse.json({ ok: false, error: "empty" }, { status: 400 });
 
+    if (!(await allowed(req, "comment", 60))) return NextResponse.json({ ok: false, error: "many" }, { status: 429 });
+
     const comment: Comment = {
       id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
       path,
@@ -45,6 +48,7 @@ export async function POST(req: Request) {
     const s = JSON.stringify(comment);
     await listPush(K.commentList(path), s);
     await listPush(K.commentsAll, s, 2000);
+    if (path.startsWith("/totlliz/p/")) await hincr(K.commentCount, path);
     return NextResponse.json({ ok: true, comment });
   } catch {
     return NextResponse.json({ ok: false }, { status: 400 });

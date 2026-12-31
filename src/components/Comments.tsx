@@ -22,7 +22,7 @@ function timeAgo(ts: string, lang: string): string {
   return `${days}d ago`;
 }
 
-export default function Comments() {
+export default function Comments({ heading, placeholder }: { heading?: string; placeholder?: string } = {}) {
   const pathname = usePathname() || "/";
   const { lang } = useLang();
   const t = (ko: string, en: string) => (lang === "ko" ? ko : en);
@@ -72,7 +72,7 @@ export default function Comments() {
   return (
     <section style={{ marginTop: 40 }}>
       <h3 className="serif" style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: 14 }}>
-        {t("댓글", "Comments")} {items.length > 0 ? `(${items.length})` : ""}
+        {heading ?? t("댓글", "Comments")} {items.length > 0 ? `(${items.length})` : ""}
       </h3>
 
       <form onSubmit={submit} style={{ display: "grid", gap: 8, marginBottom: 22 }}>
@@ -86,7 +86,7 @@ export default function Comments() {
         <textarea
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder={t("한글에 대한 생각을 남겨 주세요…", "Share your thoughts on Hangul…")}
+          placeholder={placeholder ?? t("한글에 대한 생각을 남겨 주세요…", "Share your thoughts on Hangul…")}
           maxLength={1000}
           rows={3}
           style={{ padding: "0.6em 0.8em", borderRadius: 10, border: "1px solid var(--line)", background: "var(--paper)", color: "var(--ink)", resize: "vertical", fontFamily: "inherit" }}
@@ -101,7 +101,7 @@ export default function Comments() {
       {loading ? (
         <p style={{ color: "var(--ink-soft)" }}>…</p>
       ) : items.length === 0 ? (
-        <p style={{ color: "var(--ink-soft)" }}>{t("첫 댓글을 남겨 보세요.", "Be the first to comment.")}</p>
+        <p style={{ color: "var(--ink-soft)" }}>{heading ? t("첫 의견을 남겨 보세요.", "Be the first to comment.") : t("첫 댓글을 남겨 보세요.", "Be the first to comment.")}</p>
       ) : (
         <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 12 }}>
           {items.map((c) => (

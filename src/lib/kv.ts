@@ -18,7 +18,14 @@ export const K = {
   visitors: `${P}visitors`, // hash: YYYY-MM-DD -> unique-ish count
   commentsAll: `${P}comments:all`, // list of recent comments (JSON)
   short: (id: string) => `${P}s:${id}`, // totlliz short link: id -> packed state
-  shortRate: (who: string) => `${P}srate:${who}`,
+  shortImg: (id: string) => `${P}simg:${id}`, // its preview picture (expires)
+  rate: (what: string, who: string) => `${P}rate:${what}:${who}`,
+  commentCount: `${P}ccount`, // hash: path -> count (only pages that show a count)
+  posts: `${P}t:posts`, // totlliz: list of post ids, newest first
+  post: (id: string) => `${P}t:post:${id}`,
+  postImg: (id: string) => `${P}t:img:${id}`,
+  reports: `${P}t:reports`, // hash: post id -> count
+  events: `${P}t:events`, // hash: "YYYY-MM-DD|event" -> count (Korean day)
   commentList: (path: string) => `${P}comments:${encodeURIComponent(path)}`,
 };
 
@@ -41,10 +48,17 @@ async function kvClient(): Promise<KVClient | null> {
 }
 
 // ── In-memory fallback ───────────────────────────────────────────────
-const mem = {
-  hash: new Map<string, Map<string, number>>(),
-  list: new Map<string, string[]>(),
+// On globalThis: pages and route handlers are bundled apart and must share it.
+type Mem = {
+  hash: Map<string, Map<string, number>>;
+  list: Map<string, string[]>;
+  str: Map<string, string>;
 };
+const mem: Mem = ((globalThis as { __hlMem?: Mem }).__hlMem ??= {
+  hash: new Map(),
+  list: new Map(),
+  str: new Map(),
+});
 function memHash(key: string) {
   if (!mem.hash.has(key)) mem.hash.set(key, new Map());
   return mem.hash.get(key)!;
@@ -103,21 +117,59 @@ export async function listRemove(key: string, value: string): Promise<void> {
   mem.list.set(key, l.filter((x) => x !== value));
 }
 
-const memStr = new Map<string, string>();
-
 export async function strGet(key: string): Promise<string | null> {
   const kv = await kvClient();
   if (kv) return (await kv.get<string>(key)) ?? null;
-  return memStr.get(key) ?? null;
+  return mem.str.get(key) ?? null;
 }
 
 /** Stores only when the key is free. Returns false when it was taken. */
-export async function strSetNew(key: string, value: string): Promise<boolean> {
+export async function strSetNew(key: string, value: string, ttl?: number): Promise<boolean> {
   const kv = await kvClient();
-  if (kv) return (await kv.set(key, value, { nx: true })) === "OK";
-  if (memStr.has(key)) return false;
-  memStr.set(key, value);
+  if (kv) return (await kv.set(key, value, ttl ? { nx: true, ex: ttl } : { nx: true })) === "OK";
+  if (mem.str.has(key)) return false;
+  mem.str.set(key, value);
   return true;
+}
+
+/** Values stored as JSON strings, in the order asked for. */
+export async function jsonGetMany<T>(keys: string[]): Promise<(T | null)[]> {
+  if (!keys.length) return [];
+  const kv = await kvClient();
+  if (kv) return await kv.mget<(T | null)[]>(...keys); // the client parses JSON itself
+  return keys.map((k) => {
+    const v = mem.str.get(k);
+    return v ? (JSON.parse(v) as T) : null;
+  });
+}
+
+export async function hgetMany(key: string, fields: string[]): Promise<number[]> {
+  if (!fields.length) return [];
+  const kv = await kvClient();
+  if (kv) {
+    const r = (await kv.hmget<Record<string, unknown>>(key, ...fields)) ?? {};
+    return fields.map((f) => Number(r[f]) || 0);
+  }
+  return fields.map((f) => memHash(key).get(f) ?? 0);
+}
+
+export async function hdel(key: string, field: string): Promise<void> {
+  const kv = await kvClient();
+  if (kv) await kv.hdel(key, field);
+  else memHash(key).delete(field);
+}
+
+export async function del(...keys: string[]): Promise<void> {
+  const kv = await kvClient();
+  if (kv) {
+    await kv.del(...keys);
+    return;
+  }
+  for (const k of keys) {
+    mem.str.delete(k);
+    mem.list.delete(k);
+    mem.hash.delete(k);
+  }
 }
 
 /** Counts hits in a time window; true while within the limit. */

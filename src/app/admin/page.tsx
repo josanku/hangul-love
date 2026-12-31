@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import TotllizStats from "./TotllizStats";
 
 type Stats = {
   storage: string;
@@ -15,6 +16,7 @@ type Stats = {
 
 export default function Admin() {
   const [key, setKey] = useState("");
+  const [okKey, setOkKey] = useState("");
   const [stats, setStats] = useState<Stats | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -27,6 +29,7 @@ export default function Admin() {
       if (r.status === 401) { setError("키가 올바르지 않습니다."); setStats(null); return; }
       const d = await r.json();
       setStats(d);
+      setOkKey(k);
       try { localStorage.setItem("hl.admin", k); } catch {}
     } catch {
       setError("불러오기 실패");
@@ -52,7 +55,7 @@ export default function Admin() {
   const maxDaily = stats ? Math.max(1, ...stats.dailySeries.map(([, v]) => v)) : 1;
 
   return (
-    <div className="container" style={{ padding: "40px 0" }}>
+    <div className="container" style={{ paddingTop: 40, paddingBottom: 40 }}>
       <h1 className="serif" style={{ fontSize: "2rem", fontWeight: 800, marginBottom: 6 }}>운영자 · Operator</h1>
       <p style={{ color: "var(--ink-soft)", marginBottom: 22 }}>사이트 접속 통계 · 좋아요 · 댓글 관리</p>
 
@@ -67,6 +70,9 @@ export default function Admin() {
         <>
           <div style={{ fontSize: "0.85rem", color: "var(--ink-soft)", marginBottom: 16 }}>저장소: {stats.storage}</div>
 
+          <TotllizStats adminKey={okKey} />
+
+          <h2 className="serif" style={{ fontSize: "1.5rem", fontWeight: 800, margin: "8px 0 12px" }}>사이트 전체</h2>
           {/* Totals */}
           <div style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fit, minmax(150px,1fr))", marginBottom: 28 }}>
             {[
