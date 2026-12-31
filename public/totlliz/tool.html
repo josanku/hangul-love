@@ -37,7 +37,7 @@ input[type=range]{width:170px;accent-color:#e0732f}
 .g b{font-weight:800;font-size:22px;position:absolute;left:10px;top:6px;line-height:1.2}
 .g small{font-size:14px;line-height:1.3;display:block}
 .g i{position:absolute;right:8px;top:8px;font-style:normal;font-size:13px;color:var(--red)}
-#sh{margin-bottom:16px}#sh button{min-height:48px;padding:6px 22px;font-size:18px}#sh button[hidden]{display:none}@media(max-width:619px){#sh{display:grid;grid-template-columns:1fr 1fr;gap:8px}#sh button{padding:6px 4px;font-size:17px;margin:0}}#msg{margin:-4px 0 16px}
+#sh{margin-bottom:16px}#sh button{min-height:48px;padding:6px 22px;font-size:18px}#sh button[hidden]{display:none}@media(max-width:619px){#sh #post{grid-column:1/-1}#sh{display:grid;grid-template-columns:1fr 1fr;gap:8px}#sh button{padding:6px 4px;font-size:17px;margin:0}}#msg{margin:-4px 0 16px}
 .base .go{background:#ec7b34;border-color:#ec7b34;color:#15161a;font-weight:800}
 button:hover{text-decoration:underline}
 button.sw{width:44px;padding:0;background:var(--s);border-color:#8b8f99}button.sw[aria-pressed=true]{background:var(--s);border-color:#fff;outline:3px solid #fff;outline-offset:2px}
@@ -56,7 +56,7 @@ button.sw{width:44px;padding:0;background:var(--s);border-color:#8b8f99}button.s
 <textarea id="t" rows="3" aria-label="한글 입력" spellcheck="false">새해 복 많이 
 받으세요
 2027</textarea>
-<div class="r" id="sh" role="group" aria-label="공유"><button id="link" class="go">현재 화면 공유</button><button id="site">토틀리즈 공유</button><button id="share">그림 공유</button><button id="post" hidden>모두에게 올리기</button></div>
+<div class="r" id="sh" role="group" aria-label="공유"><button id="link" class="go">현재 화면 공유</button><button id="site">토틀리즈 공유</button><button id="sns" hidden>SNS에 올리기</button><button id="share">그림 공유</button><button id="post" hidden>모두에게 올리기</button></div>
 <p id="msg" role="status" hidden></p>
 <div class="o"><span>전체</span><div class="r"><label>크게·작게 <input type="range" id="size" min="50" max="260" value="120"></label></div>
 <span id="sl" hidden>저장</span><div class="r" id="sr" hidden><span class="r" id="shape" role="group" aria-label="그림 크기"></span><span class="r"><button id="save" class="go">PNG 저장</button></span></div>
@@ -117,6 +117,7 @@ const BASE=structuredClone(S); // 링크에 담을 때 견주는 처음 값. 바
 // 한글.love 첫 화면: 사용자가 고른 그림(새해 복 많이 받으세요 2027)과 같은 설정. 좁은 화면에서는 줄이 더 나뉘지 않게 작게 쓴다
 // '많이' 뒤의 빈칸은 글자 차례를 맞춰 기울기와 색이 그림과 같게 하려고 둔 것이다
 Object.assign(S,{font:F.findIndex(f=>f[0]=='Monoton'),lay:1,same:true,col:5,cap:false,how:false,oh:3,ohw:1,size:innerWidth<600?80:120});
+const FIRST=structuredClone(S); // 첫 화면 값. 예시(window.totlliz)의 바탕
 const OLD='영어 없이 살면 안 되나요\n사랑해요 훈민정음'; // 예전 첫 화면이 그대로 저장된 경우에는 새 첫 화면을 보여 준다
 const old=o=>o?.text===OLD||o?.text?.replace(/\s/g,'')==='새해복많이받으세요2027'&&!o.oh&&!o.mf&&!o.ex&&!Object.values(o.alt||{}).some(Boolean)&&['font','lay','same','col','seed','tone'].every(k=>o[k]===S[k]);
 const load=o=>{if(o&&typeof o=='object'&&!('lay'in o))o={...o,lay:+!!(o.mode||o.tilt),col:o.color===false?3:0};if(o&&typeof o=='object')for(const k in S)if(typeof o[k]==typeof S[k]&&o[k]!==null)S[k]=o[k];if(!F[S.font])S.font=0;if(!/^#[0-9a-f]{6}$/i.test(S.ink))S.ink='#000000';S.ex=[...S.ex].filter(j=>EX[j]).join('')};
@@ -318,6 +319,12 @@ if(parent!=window){$('post').hidden=false;$('post').onclick=()=>{if(!S.text.trim
 $('link').onclick=e=>{hit('share_screen');send(e.currentTarget,short())};
 $('site').onclick=e=>{hit('share_site');send(e.currentTarget,Promise.resolve('https://hangul.love/totlliz'))};
 const pic=async()=>{const c=[asis,square,phone][S.shape](),t=[...S.text.normalize('NFC').replace(/[\s\\/:*?"<>|.]/g,'')].slice(0,5).join('');return[new Promise(r=>c.toBlob(r,'image/png')),'토틀리즈한글'+(t&&'-'+t)+'.png']};
+// SNS에 올리는 창도 품은 페이지가 연다. 그림 파일을 함께 넘겨 인스타그램처럼 그림만 받는 곳에도 쓰게 한다
+if(parent!=window){$('sns').hidden=false;$('sns').onclick=async()=>{if(!S.text.trim())return say('먼저 글을 써 주세요.');say('');const s=pack(),img=card(),text=S.text,[b,name]=await pic();parent.postMessage({totlliz:'sns',s,img,text,name,file:await b},location.origin)}}
+// 품은 페이지의 예시 고르기: draw 는 지금 화면을 건드리지 않고 작은 그림을 그리고, open 은 예시를 띄운 뒤 바꿀 말을 골라 놓는다
+{const site=structuredClone(FIRST),mk=o=>({...structuredClone(site),...o,font:o.font?Math.max(0,F.findIndex(f=>f[0]==o.font)):site.font});
+ window.totlliz={draw:async o=>{const n=mk(o),[w,f]=fam(n.font);await Promise.allSettled(f.split(',').slice(0,-1).map(x=>document.fonts.load(`${w} 40px ${x}`,'TFOL')));const was={...S};cache={};try{Object.assign(S,n,{sig:false});return fitted(600,315,0).toDataURL('image/jpeg',.86)}finally{Object.assign(S,was);cache={}}},
+ open:(o,a,b)=>{const w=top_();guest=true;if(w.location.hash||w.location.search)w.history.replaceState(w.history.state,'',w.location.pathname);Object.assign(S,mk(o));for(const[i,k]of[['t','text'],['size','size'],['amt','amt'],['mid','mid'],['up','up']])$(i).value=S[k];need();const t=$('t');t.focus({preventScroll:true});t.setSelectionRange(a,b)}}}
 window.claude?.use?.('downloads').then(d=>{if(!d)return;$('sl').hidden=$('sr').hidden=false;
  const put=async(b,name,ok)=>{try{await d.save({filename:name,data:b});say(ok)}catch(e){say('저장이 취소되었거나 되지 않았습니다. 다시 눌러 주세요.')}};
  $('save').onclick=async()=>{const[b,name]=await pic();put(await b,name,'')};

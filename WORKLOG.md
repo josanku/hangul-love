@@ -100,3 +100,9 @@
 - 사용자 요청: 소개에서 원작가 관련 기사 링크 넷('당시 언론 소개')을 뺌. 작가와 2012년 작품을 밝힌 글은 그대로 둠. 새 판을 넣을 때 링크를 되살리지 말 것.
 - 사용자 요청: ㅊ을 모두 T와 V로(뒤집은 T 아래 뒤집은 V, `tool.html`의 `M['ㅊ']`). 'T+K', 'I+K' 두 모양은 없앰. 글꼴 네 벌(woff2)도 1.002판으로 다시 만듦: `scripts/totlliz-font/patch.py`가 바뀐 낱자가 든 온글자 967자만 새로 짜고 나머지는 1.001판과 같은지 확인한다. 소개의 '영문 12자'는 그대로(K는 ㅈ이 씀).
 - 사용자 요청: `/totlliz`에 댓글(`#comments`, 저장 경로 `/totlliz`). 짧은 주소로 연 화면에는 좋아요(저장 경로 `/t/<id>`): `/t/<id>`가 `/totlliz?t=<id>#s=…`로 넘기고, 방문자가 글자를 고치면 도구가 `{totlliz:'own'}`을 보내 좋아요 줄을 숨긴다. 좋아요 단추는 `LikeButton.tsx`로 나눔.
+- 사용자 요청(SNS·프로모션·소개 나누기·글꼴 저작권):
+  - `SNS에 올리기`(도구의 `#sns` → 부모가 `ShareDialog.tsx`를 연다). X, 페이스북, 스레드, 라인, 네이버, WhatsApp, 링크 복사(`SnsLinks.tsx`, `/totlliz/p/<id>`에도 씀)와 그림 파일(인스타그램용). 인스타그램은 웹에서 바로 올리는 주소가 없고, 카카오톡 단추는 카카오 개발자 앱 키와 도메인 등록이 있어야 한다.
+  - `Promo.tsx`: 새해 인사, 내 이름, 친구 이름 선물, 나의 아이돌. 도구의 `window.totlliz.draw/open`을 쓴다. 외국 이름은 myhangulname.com의 공개 API로 한글로 바꾼다. 바로 가는 주소: `/totlliz?go=newyear|name|gift|idol`. 실제 연예인 이름은 예시로 쓰지 않았다(이름 사용 허락 문제).
+  - 소개를 `/totlliz/about`으로 나눔. `/totlliz#intro`는 그리로 넘긴다. 세 화면 위에 `SubNav`.
+  - `og.jpg`: `/totlliz` 링크 미리보기 그림(첫 화면 그림).
+  - 글꼴 1.003판: 위홈 정음글꼴 2.11판과 같은 저작권 문구를 넣음(`scripts/totlliz-font/names.py`). Tinos 저작권 표시와 OFL 1.1은 남겨 둠.

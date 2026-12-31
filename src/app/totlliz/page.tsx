@@ -8,7 +8,13 @@ export const metadata: Metadata = {
   title: "토틀리즈 한글 TOTL LIZ",
   description,
   alternates: { canonical: "/totlliz" },
-  openGraph: { title: "토틀리즈 한글 TOTL LIZ", description, url: "/totlliz" },
+  openGraph: {
+    title: "토틀리즈 한글 TOTL LIZ",
+    description,
+    url: "/totlliz",
+    images: [{ url: "/totlliz/og.jpg", width: 1200, height: 630, alt: "토틀리즈 한글로 쓴 새해 복 많이 받으세요 2027" }],
+  },
+  twitter: { card: "summary_large_image", images: ["/totlliz/og.jpg"] },
 };
 
 export default function TotllizPage() {

@@ -4,8 +4,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Comments from "@/components/Comments";
-import Reactions from "@/components/Reactions";
+import LikeButton from "@/components/LikeButton";
 import { useLang } from "@/lib/i18n";
+import SnsLinks from "../../SnsLinks";
+import { postPath } from "../../paths";
 
 type Props = { id: string; s: string; text: string; name: string; note: string; ts: string };
 
@@ -72,7 +74,10 @@ export default function PostPage({ id, s, text, name, note, ts }: Props) {
         <a href={`/totlliz#s=${s}`} className="btn btn-primary" onClick={() => navigator.sendBeacon?.("/api/totlliz/event", JSON.stringify({ e: "remix" }))}>{t("이어서 만들기", "Remix this")}</a>
         <button className="btn btn-ghost" onClick={sharePicture}>{t("그림 공유", "Share picture")}</button>
       </div>
-      <Reactions title={`${text.replace(/\s+/g, " ").trim().slice(0, 60)} · 토틀리즈 한글`} />
+      <div style={{ display: "grid", gap: 14, justifyItems: "start" }}>
+        <LikeButton path={postPath(id)} />
+        <SnsLinks url={`https://hangul.love${postPath(id)}`} words={text} />
+      </div>
       <p role="status" style={{ minHeight: "1.5em", margin: "8px 0 0" }}>{said}</p>
       <Comments heading={t("의견", "Comments")} placeholder={t("이 글자에 의견을 남겨 주세요…", "What do you think?")} />
       <div style={{ display: "flex", gap: 20, marginTop: 28 }}>

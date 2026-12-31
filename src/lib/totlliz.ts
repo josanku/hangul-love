@@ -1,4 +1,5 @@
 import "server-only";
+import { postPath } from "@/app/totlliz/paths";
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { K, del, hdel, hgetMany, hincr, jsonGetMany, listPush, listRange, listRemove, strSetNew, withinRate } from "@/lib/kv";
 
@@ -6,7 +7,7 @@ import { K, del, hdel, hgetMany, hincr, jsonGetMany, listPush, listRange, listRe
 export type Post = { id: string; s: string; text: string; name: string; note: string; ts: string; key: string };
 export type PostView = Omit<Post, "key"> & { likes: number; comments: number; views: number };
 
-export const postPath = (id: string) => `/totlliz/p/${id}`;
+export { postPath };
 export const ID = /^[2-9A-HJ-NP-Za-km-z]{6,12}$/;
 const ABC = "23456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz"; // no 0 O 1 I l
 
@@ -108,6 +109,8 @@ export const EVENTS = {
   share_screen: "현재 화면 공유",
   share_site: "토틀리즈 공유",
   share_image: "그림 공유",
+  share_sns: "SNS에 올리기",
+  promo: "예시 고르기",
   save: "PNG 저장",
   post: "올리기",
   remix: "이어서 만들기",
