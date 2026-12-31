@@ -91,7 +91,7 @@ const $=i=>document.getElementById(i),F=[['Times','"Times New Roman",Times,Tinos
 // 조각 = [글자, 오른쪽으로 90° 돌린 횟수, 크기]. d: c 세로 쌓기, r 가로 놓기, k 겹치기(ㅋ), p ㅍ
 const P=(...p)=>({d:'r',p}),C=(...p)=>({d:'c',p});
 const M={'ㄱ':[P(['L',2])],'ㄴ':[P(['L',0])],'ㄷ':[P(['U',1]),P(['C',0])],'ㄹ':[P(['Z',0]),P(['S',0]),P(['N',1])],'ㅁ':[P(['D',0]),P(['M',0])],
-'ㅂ':[P(['A',2]),P(['B',0]),P(['H',0])],'ㅅ':[P(['V',2]),P(['A',0])],'ㅇ':[P(['O',0]),P(['Q',0])],'ㅈ':[P(['K',1]),{d:'c',g:-.02,p:[['T',0,.75],['V',2,.75]]}],'ㅊ':[C(['T',2,.5],['K',1,.9]),C(['I',1,.5],['K',1,.9])],
+'ㅂ':[P(['A',2]),P(['B',0]),P(['H',0])],'ㅅ':[P(['V',2]),P(['A',0])],'ㅇ':[P(['O',0]),P(['Q',0])],'ㅈ':[P(['K',1]),{d:'c',g:-.02,p:[['T',0,.75],['V',2,.75]]}],'ㅊ':[C(['T',2,.6],['V',2,.85])],
 'ㅋ':[{d:'k',p:[['L',2],['I',1,.62]]},P(['K',0])],'ㅌ':[P(['E',0])],'ㅍ':[{d:'p',p:[['T',0,.8],['T',0,.8],['I',1,1.15]]},P(['P',1])],'ㅎ':[C(['T',2,.55],['O',0,.9])],'ㆍ':[P(['.',0]),P(['O',0,.35])],
 'ㅏ':[P(['T',3])],'ㅑ':[P(['F',0])],'ㅓ':[P(['T',1])],'ㅕ':[P(['F',2])],'ㅗ':[P(['T',2])],'ㅛ':[P(['F',3])],'ㅜ':[P(['T',0])],'ㅠ':[P(['F',1])],'ㅡ':[P(['I',1,1.15])],'ㅣ':[P(['I',0,1.1])],
 'ㅐ':[P(['H',0])]};
@@ -130,7 +130,7 @@ const unpack=z=>{const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(ato
  n.text=n.text.slice(0,500);n.alt=Object.fromEntries(Object.entries(n.alt).filter(([j,v])=>M[j]&&[0,1,2,3].includes(v)));return n};
 let guest=false;try{const z=shared();if(z){load(unpack(z));guest=true}}catch(e){}
 if(!guest)try{const o=JSON.parse(localStorage.getItem('ymhg'));if(!old(o))load(o)}catch(e){}
-const own=e=>{if(!guest||e.type=='click'&&(!e.target.closest('button')||e.target.closest('#sh,#save,#copy')))return;guest=false;const w=top_();w.history.replaceState(w.history.state,'',w.location.pathname+w.location.search)};
+const own=e=>{if(!guest||e.type=='click'&&(!e.target.closest('button')||e.target.closest('#sh,#save,#copy')))return;guest=false;const w=top_();w.history.replaceState(w.history.state,'',w.location.pathname);if(w!==window)w.postMessage({totlliz:'own'},location.origin)};
 addEventListener('click',own,true);addEventListener('input',own,true);
 {const w=top_(),h=()=>{if(shared())location.reload()};w.addEventListener('hashchange',h);addEventListener('pagehide',()=>w.removeEventListener('hashchange',h))}
 const g=$('cv').getContext('2d');let cache={};

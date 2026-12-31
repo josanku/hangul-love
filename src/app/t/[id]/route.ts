@@ -15,7 +15,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const s = ID.test(id) ? await strGet(K.short(id)).catch(() => null) : null;
   const text = textOf(s);
   if (text === null) return new Response(null, { status: 302, headers: { Location: "/totlliz" } });
-  const to = `/totlliz#s=${s}`; // base64url only, checked by textOf
+  const to = `/totlliz?t=${id}#s=${s}`; // both checked above; `t` lets the page show likes for this link
   const title = esc(`${text.replace(/\s+/g, " ").trim().slice(0, 60)} · 토틀리즈 한글`);
   const html = `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>${title}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
