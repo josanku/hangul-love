@@ -16,7 +16,7 @@ h1,h2{font-weight:800;line-height:1.1;margin:0}
 h1{font-size:34px}h2{font-size:28px}p{margin:8px 0 0;max-width:44em}
 #wall{padding:0;border-block:1px solid var(--line);position:relative}
 #cv{display:block;width:100%}
-#by{position:absolute;right:14px;bottom:6px;font-size:min(13px,2.7vw);white-space:nowrap;color:#bcbec2;text-align:right}
+#by,#at{position:absolute;bottom:3px;font-size:min(11px,2.3vw);line-height:1.2;white-space:nowrap;color:#d0d2d6}#by{right:10px;text-align:right}#at{left:10px}@media(max-width:479px){#at{bottom:calc(3px + 1.4em)}}
 .top{padding-bottom:16px}
 textarea{display:block;width:100%;margin:0 0 18px;padding:12px 14px;font:inherit;font-size:20px;line-height:1.4;border:2px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);resize:vertical}
 .base{background:var(--ink);color:#fff}
@@ -51,7 +51,7 @@ button.sw{width:44px;padding:0;background:var(--s);border-color:#8b8f99}button.s
 @media(max-width:620px){.o{grid-template-columns:minmax(0,1fr);gap:6px}.o>span{padding-top:8px}.b{padding-block:18px}#g2{grid-template-columns:repeat(4,minmax(0,1fr))}.g>*{padding:26px 2px 8px}.g:not(.w) b{font-size:17px;left:6px}.w>*{padding-top:8px}.q{gap:12px}.q>span{flex:none}.q>span>div{flex:none;width:64px}.g small{font-size:13px}.g i{right:5px;top:5px}h1{font-size:30px}}
 </style></head><body>
 <div class="b top"><h1>토틀리즈 한글 <span lang="en">TOTL LIZ</span></h1><p>다양한 영문 글꼴로 만든 한글 글꼴. 영문 대문자를 돌리고 쌓아 한글을 씁니다.</p><p lang="en" style="margin-top:2px">A Hangul typeface made from many English fonts. Capital letters are rotated and stacked to write Hangul in artgraphy.</p></div>
-<div id="wall"><canvas id="cv" role="img"></canvas><div id="by">@josanku #토틀리즈 #TOTLLIZ #artgraphy #hangulart #glism #wehome</div></div>
+<div id="wall"><canvas id="cv" role="img"></canvas><div id="at">hangul.love/totlliz</div><div id="by">#wehome @josanku #토틀리즈 #TOTLLIZ #artgraphy #hangulart #glism</div></div>
 <div class="b base">
 <div class="r" id="sh" role="group" aria-label="공유"><button id="share" class="go">그림 공유</button><button id="link">링크 복사</button></div>
 <p id="msg" role="status" hidden></p>
@@ -113,13 +113,26 @@ const part=p=>p.f?2:/[ㅏ-ㅣ]/.test(p.j)?1:0;let mix={};
 const shade=(k,i)=>{if(i==null)return FAM[k][0];const m=mix[k+'_'+S.tone]??=[];while(m.length<=i){const n=m.length,r=rnd(n*3+k+S.tone*53,k*7+S.tone);m.push(n?(m[n-1]+1+(r*4|0))%5:r*5|0)}return FAM[k][m[i]]};
 let eq=false; // 모든 영문을 같은 크기로
 const S={text:$('t').value,font:0,lay:0,same:false,col:0,amt:100,seed:1,cap:true,how:true,sig:true,one:false,shape:1,size:120,tone:1,mid:50,up:65,oh:0,ohc:0,ohw:0,fl:0,sv:1,ss:false,ex:'',mf:0,fs:1,rv:1,ink:'#000000',alt:{}};
+const BASE=structuredClone(S); // 링크에 담을 때 견주는 처음 값. 바꾸면 전에 보낸 링크가 다르게 열린다
 // 한글.love 첫 화면: 사용자가 고른 그림(새해 복 많이 받으세요 2027)과 같은 설정. 좁은 화면에서는 줄이 더 나뉘지 않게 작게 쓴다
 // '많이' 뒤의 빈칸은 글자 차례를 맞춰 기울기와 색이 그림과 같게 하려고 둔 것이다
 Object.assign(S,{font:F.findIndex(f=>f[0]=='Monoton'),lay:1,same:true,col:5,cap:false,how:false,oh:3,ohw:1,size:innerWidth<600?80:120});
 const OLD='영어 없이 살면 안 되나요\n사랑해요 훈민정음'; // 예전 첫 화면이 그대로 저장된 경우에는 새 첫 화면을 보여 준다
 const old=o=>o?.text===OLD||o?.text?.replace(/\s/g,'')==='새해복많이받으세요2027'&&!o.oh&&!o.mf&&!o.ex&&!Object.values(o.alt||{}).some(Boolean)&&['font','lay','same','col','seed','tone'].every(k=>o[k]===S[k]);
 const load=o=>{if(o&&typeof o=='object'&&!('lay'in o))o={...o,lay:+!!(o.mode||o.tilt),col:o.color===false?3:0};if(o&&typeof o=='object')for(const k in S)if(typeof o[k]==typeof S[k]&&o[k]!==null)S[k]=o[k];if(!F[S.font])S.font=0;if(!/^#[0-9a-f]{6}$/i.test(S.ink))S.ink='#000000';S.ex=[...S.ex].filter(j=>EX[j]).join('')};
-try{const o=JSON.parse(localStorage.getItem('ymhg'));if(!old(o))load(o)}catch(e){}
+const SIZE=S.size;
+// 한글.love: 주소 뒤 #s= 에 쓴 말과 고른 모양이 담긴 링크로 열면 그것을 먼저 보여 준다. 고치기 전에는 그 사람이 전에 쓴 것을 덮어쓰지 않는다(guest)
+const top_=()=>{try{parent.location.hash;return parent}catch(e){return window}},shared=()=>/^#s=([\w-]+)$/.exec(top_().location.hash)?.[1];
+const pack=()=>{const d={};for(const k in BASE)if(k=='text'||k=='size'?k=='text'||S.size!=SIZE:JSON.stringify(S[k])!=JSON.stringify(BASE[k]))d[k]=S[k];return btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const unpack=z=>{const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(z.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));if(!o||typeof o!='object'||typeof o.text!='string')throw 0;
+ const n={...structuredClone(BASE),size:SIZE};for(const k in BASE)if(typeof o[k]==typeof BASE[k]&&o[k]!==null)n[k]=o[k];
+ for(const[k,a,b]of[['size',50,260],['amt',20,160],['mid',0,100],['up',0,100],['lay',0,4],['col',0,5],['oh',0,6],['ohc',0,1],['ohw',0,1],['mf',0,2],['shape',0,2],['font',0,F.length-1],['seed',1,997],['tone',1,997],['fs',1,997],['rv',1,997],['sv',1,997],['fl',0,5]])n[k]=Math.min(b,Math.max(a,Math.round(n[k])||0));
+ n.text=n.text.slice(0,500);n.alt=Object.fromEntries(Object.entries(n.alt).filter(([j,v])=>M[j]&&[0,1,2,3].includes(v)));return n};
+let guest=false;try{const z=shared();if(z){load(unpack(z));guest=true}}catch(e){}
+if(!guest)try{const o=JSON.parse(localStorage.getItem('ymhg'));if(!old(o))load(o)}catch(e){}
+const own=e=>{if(!guest||e.type=='click'&&(!e.target.closest('button')||e.target.closest('#sh,#save,#copy')))return;guest=false;const w=top_();w.history.replaceState(w.history.state,'',w.location.pathname+w.location.search)};
+addEventListener('click',own,true);addEventListener('input',own,true);
+{const w=top_(),h=()=>{if(shared())location.reload()};w.addEventListener('hashchange',h);addEventListener('pagehide',()=>w.removeEventListener('hashchange',h))}
 const g=$('cv').getContext('2d');let cache={};
 // 글꼴 섞기(S.mf): 0 하나로, 1 한글 한 자마다, 2 영문 한 자마다. 스물다섯 글꼴을 섞어 한 벌씩 돌려 쓰므로 이웃한 글자는 같은 글꼴이 아니다. S.fs 는 누를 때마다 바뀐다
 let pn=0,fK,fL;const mixF=()=>{if(!S.mf||si<0)return S.font;const n=S.mf==1?si:si*16+pn++;if(fK!==S.fs){fK=S.fs;fL=[]}
@@ -224,6 +237,9 @@ function under(W,y,s,q=Math.max(14,Math.min(24,s*.15)),fit=S.one){const[w,f]=fam
  if(S.cap){for(const[L,x0]of Ls){for(const t of L)for(const[a,b,z]of S.mf?t.t:[[t.t,0,fl]])T.push([a,x0+t.x+(t.w-t.tw)/2+b,y+cap,z]);y+=lh}if(S.how&&Ls.length>1)y+=q*.7}
  if(S.how)for(const[L,x0]of Ls){for(const t of L)N.push([t.n,x0+t.x+(t.w-t.n.w*cap)/2,y+cap/2-t.n.h*cap/2,cap]);y+=lh}
  return{T,N,end:y}}
+// 바이라인 자리. 왼쪽에 사이트 주소, 오른쪽에 바이라인을 쓰고, 좁으면(너비 480 미만) 주소를 한 줄 위로 올린다
+const sigH=W=>S.sig?(W<480?34:26):0;
+const sign=(x,W,y,q,m,two)=>{if(!S.sig)return;x.fillStyle='#d0d2d6';x.font=`400 ${q}px "Gothic A1",sans-serif`;x.textAlign='right';x.fillText($('by').textContent,W-m,y);x.textAlign='left';x.fillText($('at').textContent,m,two?y-q*1.4:y)};
 function layout(W,fs){let cut=0;const s=fs||Math.min(S.size,W<600?W*S.size/520:W-40),cap=s*.42,pad=Math.max(20,s*.3),lines=[];eq=S.same;
  const item=(ch,i)=>{si=i;const n=S.lay==2?lin(ch):S.lay>2?half(ch,s):syl(ch);n.a.forEach(p=>p.i=i);const han=/[가-힣ㄱ-ㅣㆍ]/.test(ch);let sx,sy,w;if(S.lay>1){sx=sy=s*(S.lay>2&&S.same?.42:.5);w=n.w*sx}else if(S.same||!han){sx=sy=cap*(S.same?1:1.08);w=n.w*sx;if(han&&!S.lay)w=Math.max(w,s*.84)}else{[sx,sy]=fit(n,s);w=S.lay?Math.max(n.w*sx,s*.6):s}return{n,sx,sy,w,h:n.h*sy,i,han,ch}};
  let i=0;const gap=s*(S.lay==2?.24:.16),sp=s*.42;
@@ -238,20 +254,20 @@ function layout(W,fs){let cut=0;const s=fs||Math.min(S.size,W<600?W*S.size/520:W
   for(const t of l.L){t.px=t.x+(t.w-t.n.w*t.sx)/2;t.py=(h-t.h)/2;if(!t.han&&'.,…'.includes(t.ch))t.py=h/2+cap/2-t.h;if(S.lay==2)t.py=h-t.h}
   l.us=l.L.flatMap(units);let b=[0,0,l.w,h];if((S.lay&1||S.lay>3)&&l.us.length)b=shake(l.us,s,W-24);
   l.dx=(W-b[0]-b[2])/2;l.dy=y-b[1];y+=b[3]-b[1]+s*(S.lay&1||S.lay>3?.24:.32)}
- const{T,N,end}=under(W,Math.max(y-s*.28+pad*.9,fs?0:170),s);si=-1;return{lines,T,N,cut,mw:Math.max(...lines.map(l=>l.w)),H:end+(S.sig?34:16)}}
+ const{T,N,end}=under(W,Math.max(y-s*.28+pad*.9,fs?0:170),s);si=-1;return{lines,T,N,cut,mw:Math.max(...lines.map(l=>l.w)),H:end+(sigH(W)||16)}}
 function wall(c,W,dpr,o){const{lines,H,T,N}=o;c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle='#fff';c.fillRect(0,0,W,H);
  for(const l of lines)for(const u of l.us){const C=Math.cos(u.a),D=Math.sin(u.a);for(const p of u.ps){const x=(p.x-u.mx)*u.sx*u.k,y=(p.y-u.my)*u.sy*u.k;put(c,p,l.dx+u.x+x*C-y*D,l.dy+u.y+x*D+y*C,u.sx*u.k,u.sy*u.k,u.a)}}
  c.save();c.fillStyle=INK;for(const[t,x,y,f]of T){c.font=f;c.fillText(t,x,y)}c.restore();for(const[n,x,y,k]of N)paint(c,n,x,y,k,k)}
 // 저장용 정사각형(2160×2160)과 핸드폰(너비 1440): 글이 가장 크게 들어가는 줄바꿈을 찾는다. 낱말이 잘리는 줄바꿈은 되도록 피한다
-function fitted(P,Q,low){const s=S.size,B=S.sig?1-.05*2160/Q-low/Q:1;let best;for(let W=s*1.7;W<s*400&&(!best||W/P<best.v);W*=1.05){const o=layout(W,s);if(o.mw>W-s*.3)continue;const h=o.H-(S.sig?34:0),D=Math.max(W/P,h/Q/B),v=D*(o.cut?1.35:1);if(!best||v<best.v)best={o,W,h,D,v}}
+function fitted(P,Q,low){const s=S.size,B=S.sig?1-(80+low)/Q:1;let best;for(let W=s*1.7;W<s*400&&(!best||W/P<best.v);W*=1.05){const o=layout(W,s);if(o.mw>W-s*.3)continue;const h=o.H-sigH(W),D=Math.max(W/P,h/Q/B),v=D*(o.cut?1.35:1);if(!best||v<best.v)best={o,W,h,D,v}}
  const{o,W,h,D}=best,c=document.createElement('canvas'),x=c.getContext('2d'),k=1/D,off=document.createElement('canvas');c.width=P;c.height=Q;off.width=Math.ceil(W*k);off.height=Math.ceil(h*k);wall(off.getContext('2d'),W,k,o);
- x.fillStyle='#fff';x.fillRect(0,0,P,Q);x.drawImage(off,(P-off.width)/2,Math.max(0,(Q*B-off.height)/2));x.fillStyle='#bcbec2';x.font='400 38px "Gothic A1",sans-serif';x.textAlign='right';if(S.sig)x.fillText($('by').textContent,P-54,Q-50-low);return c}
+ x.fillStyle='#fff';x.fillRect(0,0,P,Q);x.drawImage(off,(P-off.width)/2,Math.max(0,(Q*B-off.height)/2));sign(x,P,Q-22-low,32,32);return c}
 const square=()=>fitted(2160,2160,0);
 // 핸드폰에서 열면 그 화면 비율, 컴퓨터에서는 9:19.5
 const touch=matchMedia('(pointer:coarse)').matches;
 function phone(){const a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height),q=touch&&a<=600?Math.min(2.4,Math.max(1.6,b/a)):19.5/9;return fitted(1440,Math.round(1440*q),70)}
 // 저장용 화면 그대로
-function asis(){const W=$('cv').clientWidth,c=document.createElement('canvas'),o=layout(W),k=Math.min(4,2400/W,8000/o.H);c.width=W*k;c.height=o.H*k;const x=c.getContext('2d');wall(x,W,k,o);x.fillStyle='#bcbec2';x.font=`400 ${Math.min(13,W*.027)}px "Gothic A1",sans-serif`;x.textAlign='right';if(S.sig)x.fillText($('by').textContent,W-14,o.H-10);return c}
+function asis(){const W=$('cv').clientWidth,c=document.createElement('canvas'),o=layout(W),k=Math.min(4,2400/W,8000/o.H);c.width=W*k;c.height=o.H*k;const x=c.getContext('2d');wall(x,W,k,o);sign(x,W,o.H-6,Math.min(11,W*.023),10,W<480);return c}
 function draw(){const cv=$('cv'),W=cv.clientWidth;if(!W)return;const o=layout(W),d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=o.H*d;cv.style.height=o.H+'px';wall(g,W,d,o);cv.setAttribute('aria-label','영문 글자로 쓴 한글: '+S.text);
  $('read').replaceChildren(...spell().filter(o=>o.t).slice(0,60).map(({w,t})=>{const e=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=w;s.textContent=t;e.append(b,s);return e}))}
 const RT=['','오른쪽 90°','180°','왼쪽 90°'];
@@ -263,10 +279,10 @@ function roots(){if(!$('g0').children.length){$('g0').innerHTML=G0.map(cell).joi
 function grids(){roots();for(const[id,js]of[['g1',G1],['g2',G2]]){const el=$(id);
  if(!el.children.length)el.innerHTML=js.map(j=>M[j]?.length>1?`<button data-j="${j}"><b>${j}</b><i>바꾸기</i><canvas width="280" height="230"></canvas><small></small></button>`:`<div data-j="${j}"><b>${j}</b><canvas width="280" height="230"></canvas><small></small></div>`).join('');
  for(const e of el.children){const j=e.dataset.j,c=e.querySelector('canvas').getContext('2d'),n=jamo(j),k=Math.min(125,190/n.w,170/n.h);c.clearRect(0,0,280,230);paint(c,n,140-n.w*k/2,122-n.h*k/2,k,k);e.querySelector('small').textContent=recipe(j)}}}
-function ui(){[...$('fonts').children].forEach((b,i)=>b.setAttribute('aria-pressed',!S.mf&&i==S.font));for(const k of['lay','mf','ss','same','col','oh','ohc','ohw','shape','one'])[...$(k).children].forEach((b,i)=>b.setAttribute('aria-pressed',(k=='lay'?LO[i]:k=='oh'?OO[i]:k=='col'?CO[i]:i)==+S[k]));[...$('siot').children].forEach((b,i)=>b.setAttribute('aria-pressed',!S.ex.includes('ㅅ')&&i==(S.alt['ㅅ']|0)));for(const b of $('ex').children)b.setAttribute('aria-pressed',S.ex.includes(b.dataset.j));[...$('rieul').children].forEach((b,i)=>b.setAttribute('aria-pressed',RO[i]==(S.alt['ㄹ']|0)));for(const k of['cap','how','sig'])$(k).setAttribute('aria-pressed',S[k]);$('by').hidden=!S.sig;$('one').hidden=!(S.cap||S.how);$('la').hidden=$('again').hidden=!(S.lay&1||S.lay>3);$('lm').hidden=S.lay<3;$('lu').hidden=S.lay!=4;$('ss').hidden=$('sst').hidden=S.alt['ㅅ']!=2||/[ㅅㅆ]/.test(S.ex);$('remix').hidden=S.col!=5;$('inks').hidden=S.col!=3;$('ink').value=S.ink;for(const b of $('inks').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.c==S.ink.toLowerCase());$('ohc').hidden=$('ohw').hidden=!S.oh}
+function ui(){[...$('fonts').children].forEach((b,i)=>b.setAttribute('aria-pressed',!S.mf&&i==S.font));for(const k of['lay','mf','ss','same','col','oh','ohc','ohw','shape','one'])[...$(k).children].forEach((b,i)=>b.setAttribute('aria-pressed',(k=='lay'?LO[i]:k=='oh'?OO[i]:k=='col'?CO[i]:i)==+S[k]));[...$('siot').children].forEach((b,i)=>b.setAttribute('aria-pressed',!S.ex.includes('ㅅ')&&i==(S.alt['ㅅ']|0)));for(const b of $('ex').children)b.setAttribute('aria-pressed',S.ex.includes(b.dataset.j));[...$('rieul').children].forEach((b,i)=>b.setAttribute('aria-pressed',RO[i]==(S.alt['ㄹ']|0)));for(const k of['cap','how','sig'])$(k).setAttribute('aria-pressed',S[k]);$('by').hidden=$('at').hidden=!S.sig;$('one').hidden=!(S.cap||S.how);$('la').hidden=$('again').hidden=!(S.lay&1||S.lay>3);$('lm').hidden=S.lay<3;$('lu').hidden=S.lay!=4;$('ss').hidden=$('sst').hidden=S.alt['ㅅ']!=2||/[ㅅㅆ]/.test(S.ex);$('remix').hidden=S.col!=5;$('inks').hidden=S.col!=3;$('ink').value=S.ink;for(const b of $('inks').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.c==S.ink.toLowerCase());$('ohc').hidden=$('ohw').hidden=!S.oh}
 // 배치 단추 차례와 저장 값: 0 정자, 1 삐뚤빼뚤, 3 반쯤 풀어쓰기, 4 반쯤 풀어쓰기 영문처럼, 2 풀어쓰기
 var LO=[0,1,3,4,2],OO=[0,1,2,6,3,5,4],CO=[3,0,1,2,4,5],RO=[0,2,1,3];
-const keep=()=>{try{localStorage.setItem('ymhg',JSON.stringify(S))}catch(e){}window.claude?.hot?.snapshot?.(()=>S)};
+const keep=()=>{if(!guest)try{localStorage.setItem('ymhg',JSON.stringify(S))}catch(e){}window.claude?.hot?.snapshot?.(()=>S)};
 const all=()=>{ui();draw();grids();keep()};
 const need=async()=>{await Promise.allSettled((S.mf?F.map((_,i)=>i):[S.font]).flatMap(i=>{const[w,f]=fam(i);return f.split(',').slice(0,-1).map(x=>document.fonts.load(`${w} 40px ${x}`,'TFOL'))}));cache={};all()};
 $('fonts').innerHTML=F.map((f,i)=>`<button style='font-family:${f[1]},serif;font-weight:${f[2]||400}'>${f[0]}</button>`).join('');
@@ -282,8 +298,8 @@ $('rieul').onclick=e=>{const i=[...$('rieul').children].indexOf(e.target);if(i>=
 $('g1').onclick=$('g2').onclick=e=>{const b=e.target.closest('button');if(b){const j=b.dataset.j;if(S.ex.includes(j))S.ex=S.ex.replace(j,'');else S.alt[j]=((S.alt[j]|0)+1)%M[j].length;all()}};
 const say=t=>{$('msg').hidden=!t;$('msg').textContent=t};
 $('copy').onclick=async e=>{const b=e.target,o='풀어 쓴 글 복사';try{await navigator.clipboard.writeText(spell().map(o=>o.t??(o.includes('\n')?o.replace(/[^\n]/g,''):o&&'   ')).join(''));b.textContent='복사했습니다'}catch(x){b.textContent='복사하지 못했습니다'}setTimeout(()=>b.textContent=o,1800)};
-// 한글.love: 이 페이지 주소를 복사한다
-$('link').onclick=async e=>{const b=e.target,u='https://hangul.love/totlliz';try{await navigator.clipboard.writeText(u);b.textContent='복사했습니다'}catch(x){say('주소를 복사하지 못했습니다. '+u)}setTimeout(()=>b.textContent='링크 복사',1800)};
+// 한글.love: 쓴 말과 고른 모양까지 그대로 열리는 주소를 복사한다
+$('link').onclick=async e=>{const b=e.target,u='https://hangul.love/totlliz#s='+pack();try{await navigator.clipboard.writeText(u);b.textContent='복사했습니다'}catch(x){say('주소를 복사하지 못했습니다. '+u)}setTimeout(()=>b.textContent='링크 복사',1800)};
 const pic=async()=>{const c=[asis,square,phone][S.shape](),t=[...S.text.normalize('NFC').replace(/[\s\\/:*?"<>|.]/g,'')].slice(0,5).join('');return[new Promise(r=>c.toBlob(r,'image/png')),'토틀리즈한글'+(t&&'-'+t)+'.png']};
 window.claude?.use?.('downloads').then(d=>{if(!d)return;$('sl').hidden=$('sr').hidden=false;
  const put=async(b,name,ok)=>{try{await d.save({filename:name,data:b});say(ok)}catch(e){say('저장이 취소되었거나 되지 않았습니다. 다시 눌러 주세요.')}};
