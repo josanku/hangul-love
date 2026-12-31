@@ -10,6 +10,7 @@ import FullFrame from "./FullFrame";
 import Gallery from "./Gallery";
 import PostDialog, { type Draft } from "./PostDialog";
 import Promo from "./Promo";
+import Rights from "./Rights";
 import SubNav from "./SubNav";
 import ShareDialog, { type Work } from "./ShareDialog";
 
@@ -67,6 +68,7 @@ export default function TotllizView() {
       <section id="comments" className="container" style={{ scrollMarginTop: 60, paddingBottom: 48 }}>
         <Comments heading={ko ? "토틀리즈 댓글" : "Comments on TOTL LIZ"} placeholder={ko ? "토틀리즈 한글을 써 본 느낌을 남겨 주세요…" : "What do you think of TOTL LIZ?"} />
       </section>
+      <Rights />
       {work && <ShareDialog work={work} onClose={() => setWork(null)} />}
       {draft && <PostDialog draft={draft} onClose={() => setDraft(null)} />}
     </>

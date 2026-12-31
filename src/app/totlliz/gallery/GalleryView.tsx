@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useLang } from "@/lib/i18n";
 import Gallery from "../Gallery";
+import Rights from "../Rights";
 import SubNav from "../SubNav";
 
 export default function GalleryView() {
@@ -15,6 +16,7 @@ export default function GalleryView() {
       <Link href="/totlliz" className="btn btn-primary" style={{ marginBottom: 24 }}>{ko ? "나도 만들기" : "Make your own"}</Link>
       <Gallery />
     </div>
+    <Rights />
     </>
   );
 }
