@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useSyncExternalStore, type ReactNode } from "react";
 import { useLang } from "@/lib/i18n";
 import Glance from "./Glance";
 import { EARTH, Jamo, PERSON, SKY } from "./letters";
@@ -45,17 +45,22 @@ function Part({ id, t, d, children }: { id?: string; t: string; d?: string; chil
   );
 }
 
-function Film({ name, label }: { name: string; label: string }) {
+const never = () => () => {};
+/** Chosen once, when the page opens: turning the phone must not swap a film that is playing. */
+const usePhone = () => useSyncExternalStore(never, () => matchMedia("(max-width: 640px)").matches, () => false);
+
+function Film({ name, label, tall = false }: { name: string; label: string; tall?: boolean }) {
   return (
-    <video controls playsInline preload="none" poster={`/59/${name}.jpg`} src={`/59/${name}.mp4`} aria-label={label}
+    <video key={name} controls playsInline preload="none" poster={`/59/${name}.jpg`} src={`/59/${name}.mp4`} aria-label={label}
       onPlay={(e) => document.querySelectorAll("video").forEach((v) => { if (v !== e.currentTarget) v.pause(); })}
-      style={{ display: "block", width: "100%", minWidth: 0, aspectRatio: "16 / 9", borderRadius: 14, border: "1px solid var(--line)", background: "#fff" }} />
+      style={{ display: "block", width: "100%", minWidth: 0, aspectRatio: tall ? "9 / 16" : "16 / 9", borderRadius: 14, border: "1px solid var(--line)", background: "#fff" }} />
   );
 }
 
 /** From circle, triangle and square to reading a syllable, in the order the author gave. */
 export default function View() {
   const { ko, tt } = useLang();
+  const phone = usePhone();
   const book = ko ? "『한글정음』" : "HANGUL, The Cosmic Philosophy";
   const pages: [n: string, koPage: number, enPage: number, title: string][] = [
     ["01", 361, 407, tt("동그라미, 세모, 네모", "Circle, triangle, square")],
@@ -72,7 +77,8 @@ export default function View() {
     <div className="container" style={{ maxWidth: 960, paddingTop: 32, paddingBottom: 24 }}>
       <h1 className="serif" style={{ fontSize: "clamp(2rem, 6vw, 3rem)", fontWeight: 800, lineHeight: 1.15, margin: "0 0 10px" }}>{tt("59초 한글", "Hangul in 59 seconds")}</h1>
       <p style={soft}>{tt("동그라미, 세모, 네모. 오징어 게임에서 많이 보셨지요? 이 셋에서 한글이 모두 나옵니다.", "Circle, triangle, square. You know them from Squid Game. All of Hangul grows from these three.")}</p>
-      <div style={{ ...sheet, display: "flex", justifyContent: "center", gap: "clamp(18px, 6vw, 56px)", padding: "32px 14px" }}>{[0, 1, 2].map((i) => <Shape key={i} i={i} size={84} />)}</div>
+      <Film name={`shapes-${ko ? "ko" : "en"}-${phone ? "tall" : "wide"}`} tall={phone} label={tt("동그라미 세모 네모에서 한글까지 (한국어 자막, 소리 있음)", "From circle, triangle and square to Hangul (English captions, with sound)")} />
+      <p style={{ margin: "10px 0 0", color: "var(--ink-soft)", fontSize: "0.9rem" }}>{tt("2분 32초 · 소리가 나옵니다", "2 min 32 s · with sound")}</p>
 
       <Part t={tt("이 셋이 그대로 한글입니다", "They are already Korean letters")} d={tt("ㅇ은 첫소리일 때 소리가 없고, 받침일 때 ng 소리가 납니다.", "ㅇ is silent at the start of a syllable and sounds like ng at the end.")}>
         <Turn to="ㅇㅅㅁ" />
