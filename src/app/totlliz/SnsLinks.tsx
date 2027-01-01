@@ -49,6 +49,7 @@ export default function SnsLinks({ url, words, lead }: { url: string | null; wor
         ),
       )}
       <button type="button" className="btn btn-ghost" style={style} disabled={!url} onClick={copy}>{copied ? t("링크 복사됨", "Link copied") : t("링크 복사", "Copy link")}</button>
+      <p style={{ flexBasis: "100%", margin: 0, fontSize: "0.88rem", color: "var(--ink-soft)" }}>{t("링크를 복사해 친구에게 보내 보세요.", "Copy the link and send it to a friend.")}</p>
     </div>
   );
 }

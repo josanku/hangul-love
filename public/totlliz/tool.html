@@ -62,7 +62,7 @@ h1{font-size:34px}h2{font-size:28px}p{margin:8px 0 0;max-width:44em}
 #wall{padding:0;border-block:1px solid var(--line);position:relative}
 #cv{display:block;width:100%}
 #by,#at{position:absolute;bottom:3px;font-size:min(11px,2.3vw);line-height:1.2;white-space:nowrap;color:#d0d2d6}#by{right:10px;text-align:right}#at{left:10px}@media(max-width:479px){#at{bottom:calc(3px + 1.4em)}}
-.top{padding-bottom:16px}#mean{padding-block:12px;max-width:none;margin:0;text-align:center;font-size:18px}
+.top{padding-bottom:16px}#tip{margin:-6px 0 8px;max-width:none;font-size:14px;opacity:.75}#mean{padding-block:12px;max-width:none;margin:0;text-align:center;font-size:18px}
 textarea{display:block;width:100%;margin:0 0 18px;padding:12px 14px;font:inherit;font-size:20px;line-height:1.4;border:2px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);resize:vertical}
 .base{background:var(--ink);color:#fff}
 .o{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 18px}.o>span{padding-top:10px;font-weight:800}[hidden]{display:none!important}
@@ -103,7 +103,7 @@ button.sw{width:44px;padding:0;background:var(--s);border-color:#8b8f99}button.s
 <textarea id="t" rows="3" aria-label="한글 입력" spellcheck="false">새해 복 많이 
 받으세요
 2027</textarea>
-<div class="r" id="sh" role="group" aria-label="공유"><button id="link" class="go">현재 화면 공유</button><button id="site">토틀리즈 공유</button><button id="film" hidden>동영상 만들기</button><button id="sns" hidden>SNS에 올리기</button><button id="share">그림 공유</button><button id="post" hidden>모두에게 올리기</button></div>
+<p id="tip">링크를 복사해 친구에게 보내 보세요.</p><div class="r" id="sh" role="group" aria-label="공유"><button id="link" class="go">현재 화면 공유</button><button id="site">토틀리즈 공유</button><button id="film" hidden>동영상 만들기</button><button id="sns" hidden>SNS에 올리기</button><button id="share">그림 공유</button><button id="post" hidden>모두에게 올리기</button></div>
 <div class="r" id="quiz" role="group" aria-label="영문 글자 복사"><span id="plain" dir="ltr"></span><button id="qa">영문만 복사</button><button id="qb">한글 정답까지 복사</button></div>
 <p id="msg" role="status" hidden></p>
 <div class="o"><span>전체</span><div class="r"><label>크게·작게 <input type="range" id="size" min="50" max="260" value="120"></label></div>
