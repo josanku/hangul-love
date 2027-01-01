@@ -131,3 +131,14 @@ a { color: inherit; }
 /* Korean keeps words whole; Japanese, Chinese and Thai write without spaces, so their lines must be free to break. */
 html[lang="ja"] body *, html[lang="zh"] body *, html[lang="th"] body * { word-break: normal !important; overflow-wrap: anywhere; }
 html[lang] body [lang="ko"], html[lang] body [lang="ko"] * { word-break: keep-all !important; }
+
+/* 한글정음 장별 영상: 가로와 쇼츠를 같은 높이로 나란히, 좁은 화면에서는 위아래로 */
+.book-films { display: grid; gap: 12px; grid-template-columns: 256fr 81fr; }
+.book-films figure { margin: 0; min-width: 0; }
+.book-films video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+.book-films .book-film-v video { aspect-ratio: 9 / 16; }
+.book-films figcaption { margin-top: 4px; font-size: 0.85rem; color: var(--ink-soft); }
+@media (max-width: 640px) {
+  .book-films { grid-template-columns: 1fr; }
+  .book-films .book-film-v { width: min(64%, 260px); }
+}

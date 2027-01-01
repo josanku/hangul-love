@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { useLang, tr } from "@/lib/i18n";
 import Community from "@/components/Community";
+import ChapterFilms from "./ChapterFilms";
 
 export default function ChapterReader({
+  slug,
   koTitle,
   enTitle,
   koHtml,
@@ -12,6 +14,7 @@ export default function ChapterReader({
   prev,
   next,
 }: {
+  slug: string;
   koTitle: string;
   enTitle: string;
   koHtml: string;
@@ -51,6 +54,8 @@ export default function ChapterReader({
       </div>
 
       <h1 className="serif" style={{ fontSize: "2rem", fontWeight: 800, marginBottom: 24 }}>{title}</h1>
+
+      <ChapterFilms slug={slug} />
 
       {hasLang ? (
         <article className="prose serif" dangerouslySetInnerHTML={{ __html: html }} />

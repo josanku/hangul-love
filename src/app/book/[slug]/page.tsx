@@ -36,6 +36,7 @@ export default async function ChapterPage({
 
   return (
     <ChapterReader
+      slug={ch.slug}
       koTitle={ch.koTitle}
       enTitle={ch.enTitle}
       koHtml={renderKo(ch)}

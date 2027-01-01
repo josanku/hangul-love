@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useLang, tr } from "@/lib/i18n";
 import { TOC, coverSrc, BOOK_TITLE, BOOK_DOWNLOAD } from "@/lib/bookPages";
+import { BOOK_FILMS } from "@/lib/bookFilms";
 
 export default function BookIndex() {
   const { lang, tt } = useLang();
@@ -55,6 +56,7 @@ export default function BookIndex() {
             <span className="serif" style={{ color: "var(--ink-soft)", minWidth: 26 }}>{String(i).padStart(2, "0")}</span>
             <span style={{ fontWeight: 600, flex: 1, minWidth: 180 }}>{tt(e.koTitle, e.enTitle)}</span>
             <span style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              {BOOK_FILMS[e.slug] && <Link href={`/book/${e.slug}#film`} className="btn btn-ghost" style={{ padding: "0.25em 0.7em", fontSize: "0.8rem" }}>▶ {tt("영상", "Film")}</Link>}
               <Link href={`/book/read/ko?page=${e.koStart}`} className="btn btn-ghost" style={{ padding: "0.25em 0.7em", fontSize: "0.8rem" }}>한글 p.{e.koStart}</Link>
               <Link href={`/book/read/en?page=${e.enStart}`} className="btn btn-ghost" style={{ padding: "0.25em 0.7em", fontSize: "0.8rem" }}>EN p.{e.enStart}</Link>
               <Link href={`/book/${e.slug}`} className="btn btn-ghost" style={{ padding: "0.25em 0.7em", fontSize: "0.8rem" }}>{tt("텍스트", "Text")}</Link>
