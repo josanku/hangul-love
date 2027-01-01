@@ -13,7 +13,7 @@ const MAX = 5; // the same as MAX in public/totlliz/film.js
  * `small` shows many at once: square pictures, three in a row on a phone. They stay folded behind a
  * button until asked for (`open`, `onOpen`), so that the picture in the tool is not lost among them.
  */
-export default function Looks({ looks, names, means, notes, chosen, onChoose, min = 240, small, open = true, onOpen }: { looks: Look[]; /** Written under the picture when it differs from the text, such as a word broken over two lines. */ names?: string[]; /** What each one says, in the visitor's language. */ means?: string[]; notes?: string[]; chosen: number | null; onChoose: (i: number) => void; min?: number; small?: boolean; open?: boolean; onOpen?: (on: boolean) => void }) {
+export default function Looks({ looks, names, means, notes, chosen, onChoose, min = 240, small, open = true, onOpen, nameFont }: { looks: Look[]; /** Written under the picture when it differs from the text, such as a word broken over two lines. */ names?: string[]; /** What each one says, in the visitor's language. */ means?: string[]; notes?: string[]; chosen: number | null; onChoose: (i: number) => void; min?: number; nameFont?: string; small?: boolean; open?: boolean; onOpen?: (on: boolean) => void }) {
   const [shots, setShots] = useState<Record<string, string>>({});
   const { tt } = useLang();
   const [picked, setPicked] = useState<string[] | null>(null); // looks going into one film, in order; null while not choosing
@@ -93,7 +93,7 @@ export default function Looks({ looks, names, means, notes, chosen, onChoose, mi
             {shots[keys[i]] && <img src={shots[keys[i]]} alt="" width={600} height={height} style={{ display: "block", width: "100%", height: "auto" }} />}
           </span>
           <span style={{ display: "block", padding: small ? "6px 8px" : "8px 10px", fontSize: small ? "0.8rem" : "0.92rem", lineHeight: small ? 1.35 : undefined, wordBreak: "keep-all", overflowWrap: "anywhere" }}>
-            <strong style={{ display: "block", fontWeight: 700 }}>{names?.[i] ?? l.text.replace(/\s+/g, " ").trim()}</strong>
+            <strong style={{ display: "block", fontWeight: nameFont ? 400 : 700, ...(nameFont && { fontFamily: nameFont, fontSize: "1.45rem", lineHeight: 1.5 }) }}>{names?.[i] ?? l.text.replace(/\s+/g, " ").trim()}</strong>
             {means?.[i] && <span dir="auto" style={{ display: "block", marginTop: 1 }}>{means[i]}</span>}
             {notes?.[i] && <span style={{ display: "block", color: "var(--ink-soft)", fontSize: "0.85rem" }}>{notes[i]}</span>}
           </span>

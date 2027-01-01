@@ -9,6 +9,7 @@
 - [Web tool](https://hangul.love/totlliz): type Korean and choose from 45 English fonts
 - [Fonts and styles](https://hangul.love/totlliz/samples): the same words in every font, color, background and layout of the tool
 - [Hangul in other scripts](https://hangul.love/totlliz/scripts): write Hangul with Japanese kana, Arabic, Hebrew, Thai, Tamil, Devanagari, Canadian Aboriginal syllabics or Unicode shapes
+- [Old Hangul in TOTL LIZ](https://hangul.love/totlliz/old): 15th-century Korean words and the preface to Hunminjeongeum written with English capitals, with meanings and sources
 - [TOTL LIZ films](https://hangul.love/totlliz/films): short and long films that show and teach TOTL LIZ
 - [Write a name](https://hangul.love/totlliz/name): a name in any language, turned into Hangul by its sound
 

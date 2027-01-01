@@ -21,17 +21,17 @@ const RARE = [
   { ko: "정치음", en: "Back", set: "\u113e\u113f\u1150\u1151\u1155" },
   { ko: "그 밖", en: "Others", set: "ㆅㆀㅥ\u111b" },
 ];
-const VOWELS = "ㆍㅣㅡㅏㅓㅑㅕㅗㅜㅛㅠ";
+export const VOWELS = "ㆍㅣㅡㅏㅓㅑㅕㅗㅜㅛㅠ";
 const tint = (c: string) => ("ㅇㅎㆁㆆㆍㆅㆀ".includes(c) ? "o" : "ㅅㅈㅊㅿㅣㅏㅓㅑㅕ".includes(c) ? "v" : "c");
 
-const coarseQuery = "(pointer: coarse)";
+export const coarseQuery = "(pointer: coarse)";
 const watchCoarse = (f: () => void) => { const m = matchMedia(coarseQuery); m.addEventListener("change", f); return () => m.removeEventListener("change", f); };
 const useCoarse = () => useSyncExternalStore(watchCoarse, () => matchMedia(coarseQuery).matches, () => false);
 
 /** 누르는 동안 글 쓰는 곳의 깜빡이가 사라지지 않게 함 */
 const keep = { onPointerDown: (e: React.PointerEvent) => e.preventDefault(), onMouseDown: (e: React.MouseEvent) => e.preventDefault() };
 
-function Board({ which, onKey }: { which: "a" | "b"; onKey: (c: string) => void }) {
+export function Board({ which, onKey }: { which: "a" | "b"; onKey: (c: string) => void }) {
   const { tt } = useLang();
   const say: Record<string, string> = { 1: tt("방점 한 점", "One tone dot"), 2: tt("방점 두 점", "Two tone dots") };
   const word: Record<string, string> = { 1: tt("한 점", "1 dot"), 2: tt("두 점", "2 dots"), 3: tt("다음 글자", "Next letter"), 4: tt("지우기", "Delete") };
@@ -134,7 +134,7 @@ export default function View() {
             <div className="ime-ex">
               <button type="button" {...keep} onClick={() => example(WORDS)}>{tt("옛 낱말 넣기", "Add an old word")}</button>
               <button type="button" {...keep} onClick={() => example(LINES)}>{tt("옛 글월 넣기", "Add an old line")}</button>
-              <span role="status">{ex ? tt(ex.ko, ex.en) : ""}</span>
+              <span role="status">{ex ? `${tt(ex.now, ex.mean)} · ${tt(...ex.src)}` : ""}</span>
             </div>
           </div>
 

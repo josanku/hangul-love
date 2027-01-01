@@ -26,6 +26,6 @@ const SRC: Record<string, string> = {
   "용비어천가 2장": "Songs of the Dragons, verse 2", "월인천강지곡 첫째": "Songs of the Moon on a Thousand Rivers, 1", "월인천강지곡 둘째": "Songs of the Moon on a Thousand Rivers, 2",
 };
 
-export type Example = { text: string; ko: string; en: string };
-const make = (rows: string[][]): Example[] => rows.map(([text, m, s]) => ({ text, ko: `${m} · ${s}`, en: `${EN[m] ?? m} · ${SRC[s] ?? s}` }));
+export type Example = { text: string; /** The meaning alone, in English. */ mean: string; /** The same in the Korean of today. */ now: string; src: [ko: string, en: string] };
+const make = (rows: string[][]): Example[] => rows.map(([text, m, s]) => ({ text, mean: EN[m] ?? "", now: m, src: [s, SRC[s] ?? s] }));
 export const WORDS = make(EX.w), LINES = make(EX.s);

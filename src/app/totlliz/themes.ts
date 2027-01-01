@@ -3,7 +3,7 @@ export type Look = { text: string; pick?: [number, number]; font?: string; lay?:
 /** A sample as the tool writes it: `f` is the font's name, the rest are the tool's own settings. */
 export type Sample = { f: string; lay?: number; col?: number; same?: boolean; oh?: number; tri?: number; sq?: number; fl?: number; mf?: number; mx?: number; fs?: number; amt?: number; mid?: number; seed?: number; tone?: number; ink?: string; bg?: string };
 type Kit = { fonts: string[]; /** Fonts before this one are Latin, the rest Hangul. */ latin: number; pal: number; cols: number; bgs: string[]; looks: Sample[]; made(): Sample };
-type Tool = { text(): string; mean(s: string): void; draw(o: Look, height?: number): Promise<string>; open(o: Look, from: number, to: number, quiet?: boolean): void;
+type Tool = { text(): string; write(text: string): void; mean(s: string): void; draw(o: Look, height?: number): Promise<string>; open(o: Look, from: number, to: number, quiet?: boolean): void;
   filmMax: number; arm(): void;
   kit(): Kit; snap(o: Sample, text: string): Promise<string>; wear(o: Sample, text: string): void;
   film(o: { looks?: Look[]; caps?: string[]; by?: string; tick?: (done: number) => void; stop?: AbortSignal }): Promise<FilmFile> };
@@ -22,7 +22,7 @@ export const STYLES: Omit<Look, "text">[] = [
   { font: "Times", ...PLAIN, col: 0 },
 ];
 
-export type Theme = "newyear" | "birthday" | "name" | "idol" | "oed" | "words";
+export type Theme = "newyear" | "birthday" | "name" | "idol" | "oed" | "words" | "old";
 export const THEMES: { id: Theme; href: string; ko: string; en: string; sample: Look; /** What the sample says. */ means?: string }[] = [
   { id: "newyear", href: "/totlliz/newyear", ko: "새해 인사 쓰기", en: "New Year greetings", sample: { text: "새해 복 많이 \n받으세요\n2027" }, means: "Happy New Year 2027" },
   { id: "birthday", href: "/totlliz/birthday", ko: "생일 축하 쓰기", en: "Birthday greetings", sample: { text: "생일\n축하해", font: "Cherry", col: 5, oh: 5 }, means: "Happy birthday" },
@@ -30,6 +30,7 @@ export const THEMES: { id: Theme; href: string; ko: string; en: string; sample: 
   { id: "idol", href: "/totlliz/idol", ko: "나의 아이돌에게 쓰기", en: "Write to my idol", sample: { text: "우리 별\n사랑해", font: "Rye", col: 9, oh: 2 }, means: "I love you, my star" },
   { id: "oed", href: "/totlliz/oed", ko: "옥스퍼드 사전 속 한국말", en: "Korean words in the Oxford dictionary", sample: { text: "대박", ...STYLES[3] }, means: "jackpot, awesome" },
   { id: "words", href: "/totlliz/words", ko: "인기 한국 단어", en: "Popular Korean words", sample: { text: "사랑해", font: "Lobster", col: 12, oh: 2 }, means: "I love you" },
+  { id: "old", href: "/totlliz/old", ko: "옛한글 쓰기", en: "Old Hangul", sample: { text: "\u1106\u119e\u1140\u119e\u11b7", ...STYLES[5] }, means: "heart, mind" },
 ];
 
 export const frame = () => document.querySelector<HTMLIFrameElement>("#try iframe");
