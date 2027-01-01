@@ -44,7 +44,7 @@ export default function SearchPage() {
   };
 
   return (
-    <div className="container-narrow" style={{ padding: "40px 0" }}>
+    <div className="container-narrow" style={{ paddingTop: 40, paddingBottom: 40 }}>
       <h1 className="serif" style={{ fontSize: "2.2rem", fontWeight: 800, marginBottom: 8 }}>
         {t("본문 검색", "Search the Books")}
       </h1>

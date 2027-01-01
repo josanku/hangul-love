@@ -24,7 +24,7 @@ const RUNNING: Project[] = [
   { img: "/pages/ko/p-339.jpg", href: "https://www.hangulart.com", name: ["한글아트", "Hangul Art"],
     hook: ["글자가 그림이 되고 춤을 춘다", "Letters turn into pictures and dance"],
     text: ["한글 낱자로 그리는 생성 예술입니다. 화면을 열 때마다 글자들이 새로운 그림을 만듭니다.", "Generative art drawn with the letters of Hangul. The letters make new pictures as you watch."] },
-  { img: "/ashimeu-hangul.png", href: "/learn", name: ["아시므", "Ashimeu"],
+  { img: "/ashimeu-hangul.png", href: "/learn", name: ["ᄋᆞ시므 AhSiMeu", "AhSiMeu"],
     hook: ["한글을 59초 만에", "Hangul in 59 seconds"],
     text: ["하늘(ㆍ), 사람(ㅣ), 땅(ㅡ) 세 점에서 시작해 한글의 원리를 깨치는 배움입니다.", "Learn the logic of Hangul from three marks: sky (ㆍ), person (ㅣ) and earth (ㅡ)."] },
 ];

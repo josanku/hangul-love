@@ -54,7 +54,7 @@ export const TOC: TocEntry[] = [
   { slug: "more-see", koTitle: "보탬 · 더보기", enTitle: "Appendix · Supplementary", koStart: 277, enStart: 316 },
   { slug: "origin", koTitle: "보탬 · 한글 원형", enTitle: "Appendix · Hangul Origin", koStart: 313, enStart: 349 },
   { slug: "art", koTitle: "보탬 · 한글아트", enTitle: "Appendix · Hangul Art", koStart: 327, enStart: 364 },
-  { slug: "ashimeu", koTitle: "보탬 · 시므 스스로 (아시므)", enTitle: "Appendix · Sime Self-Hangul (Ashimeu)", koStart: 355, enStart: 391 },
+  { slug: "ashimeu", koTitle: "보탬 · 시므 스스로 (ᄋᆞ시므 AhSiMeu)", enTitle: "Appendix · Sime Self-Hangul (AhSiMeu)", koStart: 355, enStart: 391 },
   { slug: "closing", koTitle: "보탬 · 연혁 · 닫는 글", enTitle: "References · Editor's Closing", koStart: 369, enStart: 404 },
 ];
 

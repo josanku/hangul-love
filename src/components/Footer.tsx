@@ -18,6 +18,7 @@ export default function Footer() {
         <nav style={{ display: "flex", gap: 18, flexWrap: "wrap", fontSize: "0.9rem" }}>
           <Link href="/book" style={{ textDecoration: "none" }}>{tr("nav.book", lang)}</Link>
           <Link href="/learn" style={{ textDecoration: "none" }}>{tr("nav.learn", lang)}</Link>
+          <Link href="/59" style={{ textDecoration: "none" }}>{tr("nav.59", lang)}</Link>
           <Link href="/art" style={{ textDecoration: "none" }}>{tr("nav.art", lang)}</Link>
           <Link href="/totlliz" style={{ textDecoration: "none" }}>{tr("nav.totlliz", lang)}</Link>
           <Link href="/propose" style={{ fontWeight: 700 }}>{tr("nav.propose", lang)}</Link>

@@ -17,7 +17,7 @@ export default function About() {
         <li><strong>『한글정음 — 우주비밀코드』</strong> ({tt("한국어", "Korean")})</li>
         <li><strong>『HANGUL, The Cosmic Philosophy』</strong> ({tt("영어", "English")})</li>
       </ul>
-      <p>{tt("훈민정음의 창제 원리부터 첫소리·가운뎃소리·끝소리의 풀이, 정인지 서문, 그리고 한글 원형·한글아트·아시므(시므 스스로)까지, 원전을 오늘의 언어로 풀어냅니다.", "From the creation principles of Hunminjeongeum through the initial, medial, and final sounds, Jeong In-ji's postscript, and on to Hangul's archetypes, Hangul art, and Ashimeu, the original text is retold for today.")}</p>
+      <p>{tt("훈민정음의 창제 원리부터 첫소리·가운뎃소리·끝소리의 풀이, 정인지 서문, 그리고 한글 원형·한글아트·ᄋᆞ시므(AhSiMeu, 시므 스스로)까지, 원전을 오늘의 언어로 풀어냅니다.", "From the creation principles of Hunminjeongeum through the initial, medial, and final sounds, Jeong In-ji's postscript, and on to Hangul's archetypes, Hangul art, and AhSiMeu, the original text is retold for today.")}</p>
       <h2>{tt("함께 즐기기", "Keep exploring")}</h2>
       <ul>
         <li><a href="https://hangulart.com" target="_blank" rel="noopener">hangulart.com</a> — {tt("한글 생성 예술", "generative Hangul art")}</li>

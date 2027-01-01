@@ -33,7 +33,7 @@ export default function Home() {
           </p>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", marginTop: 32, flexWrap: "wrap" }}>
             <Link href="/book" className="btn btn-primary">{T("home.readBook")}</Link>
-            <Link href="/learn" className="btn btn-ghost">{T("home.learn59")}</Link>
+            <Link href="/59" className="btn btn-ghost">{T("home.learn59")}</Link>
           </div>
         </div>
       </section>

@@ -33,13 +33,13 @@ export default function Botaem() {
     {
       href: "/learn",
       glyph: "ㆍㅣㅡ",
-      t: tt("아시므 · 시므 스스로", "Ashimeu"),
+      t: tt("ᄋᆞ시므 AhSiMeu · 시므 스스로", "AhSiMeu"),
       d: tt("세 점으로 59초 만에 깨치는 배움으로 뻗은 원리.", "The principle extended into a 59-second way to learn."),
     },
   ];
 
   return (
-    <div className="container-narrow" style={{ padding: "40px 0" }}>
+    <div className="container-narrow" style={{ paddingTop: 40, paddingBottom: 40 }}>
       <span style={{ display: "inline-block", padding: "4px 12px", borderRadius: 999, background: "var(--paper-2)", border: "1px solid var(--line)", fontSize: "0.8rem", color: "var(--blue)", fontWeight: 700 }}>
         보탬 · Extensions
       </span>

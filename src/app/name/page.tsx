@@ -7,7 +7,7 @@ export default function NamePage() {
   const T = (k: string) => tr(k, lang);
 
   return (
-    <div className="container-narrow" style={{ padding: "48px 0", textAlign: "center" }}>
+    <div className="container-narrow" style={{ paddingTop: 48, paddingBottom: 48, textAlign: "center" }}>
       <div className="serif" style={{ fontSize: "clamp(3rem,12vw,6rem)", fontWeight: 800, lineHeight: 1 }}>
         <span style={{ color: "var(--red)" }}>이</span>
         <span style={{ color: "var(--blue)" }}>름</span>

@@ -21,7 +21,7 @@ export default function Art() {
   const [active, setActive] = useState<Piece | null>(null);
 
   return (
-    <div className="container" style={{ padding: "40px 0" }}>
+    <div className="container" style={{ paddingTop: 40, paddingBottom: 40 }}>
       <h1 className="serif" style={{ fontSize: "2.4rem", fontWeight: 800, margin: "0 0 8px" }}>{T("nav.art")}</h1>
       <p style={{ color: "var(--ink-soft)", marginBottom: 8, maxWidth: 640 }}>
         {tt("한글의 자모가 살아 움직이는 생성 예술입니다. 작품을 눌러 감상하고, 더 많은 작품은 hangulart.com 에서 만나세요.", "Generative art where Hangul's letters come alive. Tap a piece to view; find more at hangulart.com.")}

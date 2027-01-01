@@ -28,6 +28,7 @@ export const t: Dict = {
   },
   "nav.home": { ko: "홈", en: "Home" },
   "nav.book": { ko: "책", en: "The Book" },
+  "nav.59": { ko: "59초 한글", en: "Hangul in 59 seconds" },
   "nav.learn": { ko: "배우기", en: "Learn" },
   "nav.art": { ko: "한글아트", en: "Hangul Art" },
   "nav.totlliz": { ko: "토틀리즈 한글", en: "TOTL LIZ" },
@@ -50,7 +51,7 @@ export const t: Dict = {
     ko: "『한글정음』(한국어)과 『HANGUL, The Cosmic Philosophy』(영어) 전문을 챕터별로.",
     en: "Full text of Hangul Jeongeum (Korean) and HANGUL, The Cosmic Philosophy (English), chapter by chapter.",
   },
-  "home.cardLearnT": { ko: "아시므 · 59초", en: "Ashimeu · 59s" },
+  "home.cardLearnT": { ko: "ᄋᆞ시므 AhSiMeu · 59초", en: "AhSiMeu · 59s" },
   "home.cardLearnD": {
     ko: "하늘(ㆍ)·사람(ㅣ)·땅(ㅡ) 세 점으로 한글의 원리를 순식간에.",
     en: "Sky (ㆍ), Person (ㅣ), Earth (ㅡ) — three strokes that unlock all of Hangul.",
@@ -80,8 +81,8 @@ export const t: Dict = {
 
   "learn.title": { ko: "한글 배우기", en: "Learn Hangul" },
   "learn.ashimeuTitle": {
-    ko: "아시므 — 한글 59초 만에 깨우치기",
-    en: "Ashimeu — Learn Hangul in 59 Seconds",
+    ko: "ᄋᆞ시므(AhSiMeu) — 한글 59초 만에 깨우치기",
+    en: "AhSiMeu — Learn Hangul in 59 Seconds",
   },
   "learn.ashimeuLead": {
     ko: "한글은 외우는 글자가 아니라 이해하는 글자입니다. 단 세 점에서 모든 것이 나옵니다.",

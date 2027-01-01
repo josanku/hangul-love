@@ -7,6 +7,7 @@ import { LANGS, useLang, tr, type Lang } from "@/lib/i18n";
 const LINKS = [
   { href: "/book", key: "nav.book" },
   { href: "/learn", key: "nav.learn" },
+  { href: "/59", key: "nav.59" },
   { href: "/art", key: "nav.art" },
   { href: "/totlliz", key: "nav.totlliz" },
   { href: "/name", key: "nav.name" },
@@ -36,7 +37,7 @@ export default function Nav() {
         <Link
           href="/"
           onClick={() => setOpen(false)}
-          style={{ textDecoration: "none", fontWeight: 800, fontSize: "1.1rem", letterSpacing: "-0.01em", display: "flex", alignItems: "center", gap: 8 }}
+          style={{ textDecoration: "none", fontWeight: 800, fontSize: "1.1rem", letterSpacing: "-0.01em", whiteSpace: "nowrap", display: "flex", alignItems: "center", gap: 8 }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/hasattang.svg" alt="" width={30} height={30} style={{ display: "block" }} />
@@ -90,11 +91,11 @@ export default function Nav() {
       </div>
 
       <style>{`
-        @media (max-width: 1020px) {
+        @media (max-width: 1180px) {
           .hl-nav { display: none; }
           .hl-burger { display: inline-flex !important; }
         }
-        @media (min-width: 1021px) {
+        @media (min-width: 1181px) {
           .hl-nav { display: flex !important; position: static !important; flex-direction: row !important; }
         }
       `}</style>

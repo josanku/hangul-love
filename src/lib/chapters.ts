@@ -27,7 +27,7 @@ export const CHAPTERS: Chapter[] = [
   { slug: "more-see", num: "12", koTitle: "보탬 · 더보기", enTitle: "Appendix · Supplementary", koFile: "12-botaem-deobogi.md", enFile: "12-appendix-supplementary.txt" },
   { slug: "origin", num: "13", koTitle: "보탬 · 한글 원형", enTitle: "Appendix · Hangul Origin", koFile: "13-botaem-hangul-wonhyeong.md", enFile: "13-appendix-origin.txt" },
   { slug: "art", num: "14", koTitle: "보탬 · 한글아트", enTitle: "Appendix · Hangul Art", koFile: "14-botaem-hangul-art.md", enFile: "14-appendix-hangul-art.txt" },
-  { slug: "ashimeu", num: "15", koTitle: "보탬 · 시므 스스로 (아시므)", enTitle: "Appendix · Sime Self-Hangul (Ashimeu)", koFile: "15-botaem-sime-seuseuro.md", enFile: "15-appendix-sime-self-hangul.txt" },
+  { slug: "ashimeu", num: "15", koTitle: "보탬 · 시므 스스로 (ᄋᆞ시므 AhSiMeu)", enTitle: "Appendix · Sime Self-Hangul (AhSiMeu)", koFile: "15-botaem-sime-seuseuro.md", enFile: "15-appendix-sime-self-hangul.txt" },
   { slug: "closing", num: "16", koTitle: "보탬 · 연혁 · 닫는 글", enTitle: "References · Editor's Closing", koFile: "16-botaem-yeonhyeok-closing.md", enFile: "16-references-editor-closing.txt" },
 ];
 
