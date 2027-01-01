@@ -59,6 +59,11 @@ function Film({ name, label, tall = false, at = "", tail }: { name: string; labe
 /** Words heard in songs, song by song under each artist. The names only say which song it is: no logos, photos, lyrics or offers beside them. */
 const SONGS: { artist: [string, string]; songs: { file: string; name: [string, string]; year: number; wide: string; tall: string }[] }[] = [
   { artist: ["트레저", "TREASURE"], songs: [{ file: "song-treasure-nallina", name: ["난리나", "NALLY-NA"], year: 2026, wide: "2:17", tall: "0:38" }] },
+  { artist: ["코르티스", "CORTIS"], songs: [{ file: "song-cortis-redred", name: ["REDRED", "REDRED"], year: 2026, wide: "2:25", tall: "0:40" }] },
+];
+/** Short phrases heard in a drama, each with its episode on screen. No photos or logos here either. */
+const DRAMAS: { file: string; name: [string, string]; year: number; wide: string; tall: string }[] = [
+  { file: "drama-tantara", name: ["천천히 강렬하게", "Tantara"], year: 2026, wide: "3:14", tall: "0:53" },
 ];
 
 /** From circle, triangle and square to reading a syllable, in the order the author gave. */
@@ -105,10 +110,11 @@ export default function View() {
       </div>
 
       <Part id="songs" t={tt("노래 속 한글", "Hangul in K-pop")} d={tt("노래에 나오는 낱말로 한글을 읽습니다.", "Learn to read Hangul with words you hear in songs.")}>
+        <div style={{ display: "grid", gap: "30px 18px", gridTemplateColumns: "repeat(auto-fill, minmax(min(340px, 100%), 1fr))" }}>
         {SONGS.map(({ artist, songs }) => (
-          <section key={artist[1]}>
+          <section key={artist[1]} style={{ minWidth: 0 }}>
             <h3 style={{ margin: "0 0 10px", fontSize: "1.15rem" }}>{ko ? artist[0] : artist[1]}</h3>
-            <div style={{ display: "grid", gap: "26px 18px", gridTemplateColumns: "repeat(auto-fill, minmax(min(340px, 100%), 1fr))" }}>
+            <div style={{ display: "grid", gap: 26 }}>
               {songs.map((s) => (
                 <div key={s.file}>
                   <h4 style={{ margin: "0 0 8px", fontSize: "1.05rem" }}>{tt("〈{song}〉 속 낱말", "Words in “{song}”", { song: s.name[ko ? 0 : 1] })} · {phone ? s.tall : s.wide}</h4>
@@ -119,8 +125,23 @@ export default function View() {
             </div>
           </section>
         ))}
+        </div>
         <p style={{ ...soft, margin: "14px 0", fontSize: "0.9rem" }}>{tt("아티스트, 소속사와 관계없는 한글 학습 영상입니다.", "Hangul lessons, not affiliated with the artists or their labels.")}</p>
         <a href={`${front59(lang)}#test`} className="btn btn-ghost">{tt("가수와 노래를 골라 읽기 시험 보기", "Pick an artist or a song and test your reading")}</a>
+      </Part>
+
+      <Part id="dramas" t={tt("드라마 말로 한글 익히기", "Hangul from K-drama lines")} d={tt("드라마에 나온 짧은 말을 이야기를 따라가며 읽습니다.", "Follow the story and read short lines from a K-drama.")}>
+        <div style={{ display: "grid", gap: "30px 18px", gridTemplateColumns: "repeat(auto-fill, minmax(min(340px, 100%), 1fr))" }}>
+          {DRAMAS.map((s) => (
+            <section key={s.file} style={{ minWidth: 0 }}>
+              <h3 style={{ margin: "0 0 8px", fontSize: "1.15rem" }}>{ko ? s.name[0] : s.name[1]} · {phone ? s.tall : s.wide}</h3>
+              <Film name={`${s.file}-${ko ? "ko" : "en"}-${phone ? "tall" : "wide"}`} tall={phone} at="#dramas" tail="#한글 #hangul" label={ko ? `드라마 말로 한글 익히기: ${s.name[0]}` : `Hangul from K-drama lines: ${s.name[1]}`} />
+              <p style={{ ...soft, margin: "10px 0 0" }}>{tt("넷플릭스 시리즈 『{show}』({year})에 나온 말입니다.", "Lines heard in “{show}” (Netflix, {year}).", { show: s.name[ko ? 0 : 1], year: s.year })}</p>
+            </section>
+          ))}
+        </div>
+        <p style={{ ...soft, margin: "14px 0", fontSize: "0.9rem" }}>{tt("드라마, 제작사, 넷플릭스와 관계없는 영상입니다.", "Not affiliated with the drama, its producers or Netflix.")}</p>
+        <a href={`${front59(lang)}#drama`} className="btn btn-ghost">{tt("드라마에서 자주 들리는 말 맞히기", "Play with lines you often hear in K-dramas")}</a>
       </Part>
 
       <Part t={tt("이 셋이 그대로 한글입니다", "They are already Korean letters")} d={tt("ㅇ은 첫소리일 때 소리가 없고, 받침일 때 ng 소리가 납니다.", "ㅇ is silent at the start of a syllable and sounds like ng at the end.")}>

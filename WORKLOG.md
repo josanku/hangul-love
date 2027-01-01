@@ -1,7 +1,8 @@
 # WORKLOG — hangul.love
 
 ## 2027-01-02 노래 속 한글, 59한글 2판
-- `/59/films#songs` '노래 속 한글': 가수 아래에 곡별로 놓음. 새 곡은 `public/59/song-<가수>-<곡>-{ko,en}-{wide,tall}.mp4/.jpg`를 넣고 `films/View.tsx`의 `SONGS`, `seo.ts`의 `FILMS_59`, `admin/FilmTalks.tsx`의 `NAMES`에 한 줄씩. 첫 곡은 트레저 〈난리나〉.
+- `/59/films#songs` '노래 속 한글': 가수 아래에 곡별로 놓음. 새 곡은 `public/59/song-<가수>-<곡>-{ko,en}-{wide,tall}.mp4/.jpg`를 넣고 `films/View.tsx`의 `SONGS`, `seo.ts`의 `FILMS_59`, `admin/FilmTalks.tsx`의 `NAMES`에 한 줄씩. 트레저 〈난리나〉, 코르티스 〈REDRED〉.
+- `/59/films#dramas` '드라마 말로 한글 익히기': `DRAMAS`에 한 줄. 첫 편은 『천천히 강렬하게』(`drama-tantara-*`). 드라마 사진과 로고를 붙이지 않고 '관계없음' 문구를 둠.
 - 가수 이름은 어느 노래인지 알리는 데만 씀. 곁에 위홈 로고, 예약, 할인 안내를 두지 않고, 사진과 가사도 쓰지 않음. '관계없음' 문구를 둠.
 - 59한글 2판: 레벨 테스트, 인증서(`#c=2.안나`), 아리랑, 드라마에서 들리는 말, 꼭 필요한 말과 고운 우리말 59, 달력 구독(`/59/59-letter-ko.ics` 등 네 파일, `next.config.ts`에서 text/calendar). 인증서의 이름은 # 뒤에만 있어 서버로 오지 않음.
 

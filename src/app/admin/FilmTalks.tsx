@@ -6,7 +6,7 @@ import { BOOK_FILMS } from "@/lib/bookFilms";
 import { filmId, TAG, TAGS, type FilmReport } from "@/lib/filmTalk";
 
 const NAMES: Record<string, string> = {
-  fast: "1편 한글의 짜임", read: "2편 읽기 연습", along: "3편 따라 읽기", street: "4편 거리에서 한글 찾기", "song-treasure-nallina": "노래 속 한글 · 트레저 난리나", shapes: "천천히 보기", vowels59: "홀소리의 짝", miso59: "미소 읽기",
+  fast: "1편 한글의 짜임", read: "2편 읽기 연습", along: "3편 따라 읽기", street: "4편 거리에서 한글 찾기", "song-treasure-nallina": "노래 속 한글 · 트레저 난리나", "song-cortis-redred": "노래 속 한글 · 코르티스 REDRED", "drama-tantara": "드라마 말 · 천천히 강렬하게", shapes: "천천히 보기", vowels59: "홀소리의 짝", miso59: "미소 읽기",
   ...Object.fromEntries(Object.values(BOOK_FILMS).flat().map((f) => [f.key, `책 · ${f.title[0]}`])),
 };
 function nameOf(film: string) {
