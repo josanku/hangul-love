@@ -8,7 +8,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/totlliz/hanja" },
-  openGraph: { title, description, url: "/totlliz/hanja" },
+  openGraph: { title, description, url: "/totlliz/hanja", images: [{ url: "/totlliz/og-hanja.jpg", width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image", images: ["/totlliz/og-hanja.jpg"] },
 };
 
 export default function HanjaPage() {

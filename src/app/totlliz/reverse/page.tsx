@@ -8,7 +8,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/totlliz/reverse" },
-  openGraph: { title, description, url: "/totlliz/reverse" },
+  openGraph: { title, description, url: "/totlliz/reverse", images: [{ url: "/totlliz/og-reverse.jpg", width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image", images: ["/totlliz/og-reverse.jpg"] },
 };
 
 export default function ReversePage() {
