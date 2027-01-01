@@ -69,11 +69,24 @@ export default function View() {
     <div className="container" style={{ maxWidth: 960, paddingTop: 32, paddingBottom: 24 }}>
       <h1 className="serif" style={{ fontSize: "clamp(2rem, 6vw, 3rem)", fontWeight: 800, lineHeight: 1.15, margin: "0 0 10px" }}>{tt("59초 한글", "Hangul in 59 seconds")}</h1>
       <p style={soft}>{tt("동그라미, 세모, 네모. 오징어 게임에서 많이 보셨지요? 이 셋에서 한글이 모두 나옵니다.", "Circle, triangle, square. You know them from Squid Game. All of Hangul grows from these three.")}</p>
+      <h2 className="serif" style={h2}>{tt("1편 한글의 짜임 · 59초", "Part 1. How Hangul works · 59 sec")}</h2>
       <Film name={`fast-${ko ? "ko" : "en"}-${phone ? "tall" : "wide"}`} tall={phone} label={tt("59초 영상, 동그라미 세모 네모에서 한글까지 (한국어 자막, 소리 있음)", "59-second film: from circle, triangle and square to Hangul (English captions, with sound)")} />
-      <p style={{ margin: "10px 0 0", color: "var(--ink-soft)", fontSize: "0.9rem" }}>{tt("59초 · 소리가 나옵니다", "59 seconds · with sound")}</p>
+      <p style={{ margin: "10px 0 0", color: "var(--ink-soft)", fontSize: "0.9rem" }}>{tt("소리가 나옵니다.", "With sound.")}</p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 14 }}>
         <a href="#slow" className="btn btn-primary">{tt("천천히 보기 · 2분 32초", "Watch it slowly · 2 min 32 s")}</a>
         <Link href="/59/about" className="btn btn-ghost">{tt("59초 한글 소개", "About Hangul in 59 seconds")}</Link>
+      </div>
+      <div style={{ display: "grid", gap: "30px 18px", gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))", marginTop: 34 }}>
+        {([
+          ["read", tt("2편 읽기 연습 · 2분 39초", "Part 2. Reading practice · 2 min 39 sec"), tt("낱말을 먼저 읽어 보세요. 잠시 뒤 답이 나옵니다.", "Read each word out loud, then check the answer.")],
+          ["along", tt("3편 따라 읽기 · 59초", "Part 3. Read along · 59 sec"), tt("낱말 서른 개를 쉬지 않고 읽습니다.", "30 words, no stopping.")],
+        ] as const).map(([name, title, about]) => (
+          <section key={name}>
+            <h2 className="serif" style={{ ...h2, fontSize: "1.3rem" }}>{title}</h2>
+            <Film name={`${name}-${ko ? "ko" : "en"}-${phone ? "tall" : "wide"}`} tall={phone} label={title} />
+            <p style={{ ...soft, margin: "10px 0 0" }}>{about}</p>
+          </section>
+        ))}
       </div>
 
       <Part t={tt("이 셋이 그대로 한글입니다", "They are already Korean letters")} d={tt("ㅇ은 첫소리일 때 소리가 없고, 받침일 때 ng 소리가 납니다.", "ㅇ is silent at the start of a syllable and sounds like ng at the end.")}>
