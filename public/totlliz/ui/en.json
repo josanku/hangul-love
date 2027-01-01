@@ -110,5 +110,8 @@
 "먼저 글을 써 주세요.": "Type something first.",
 "저장이 취소되었거나 되지 않았습니다. 다시 눌러 주세요.": "Not saved. Please try again.",
 "여기서는 공유 창을 바로 열 수 없어 그림을 저장했습니다. 저장한 그림을 사진이나 파일 앱에서 공유해 주세요.": "The share window cannot open here, so the picture was saved. Share it from your photos or files.",
-"주소를 복사하지 못했습니다.": "Could not copy the link."
+"주소를 복사하지 못했습니다.": "Could not copy the link.",
+"영문 글자 복사": "Copy the English letters",
+"영문만 복사": "Copy letters only",
+"한글 정답까지 복사": "Copy with the Hangul answer"
 }

@@ -75,6 +75,7 @@ label{display:inline-flex;align-items:center;gap:10px;min-height:44px}
 input[type=range]{width:170px;accent-color:#e0732f}
 .floor{background:var(--floor)}
 #read{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 16px;font-size:19px}
+#plain{font:17px/1.35 Tinos,serif;letter-spacing:.06em;white-space:pre-wrap;flex:1 1 100%;max-height:4.1em;overflow:auto}#plain:empty{display:none}
 #read b{font-weight:800;margin-right:6px}#read span{font-family:Tinos,serif;letter-spacing:.06em}
 .g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:solid var(--line);border-width:1px 0 0 1px;margin-top:20px}
 .g>*{position:relative;display:block;border:solid var(--line);border-width:0 1px 1px 0;padding:10px 6px 12px;text-align:center;min-height:0}
@@ -102,6 +103,7 @@ button.sw{width:44px;padding:0;background:var(--s);border-color:#8b8f99}button.s
 받으세요
 2027</textarea>
 <div class="r" id="sh" role="group" aria-label="공유"><button id="link" class="go">현재 화면 공유</button><button id="site">토틀리즈 공유</button><button id="sns" hidden>SNS에 올리기</button><button id="share">그림 공유</button><button id="post" hidden>모두에게 올리기</button></div>
+<div class="r" id="quiz" role="group" aria-label="영문 글자 복사"><span id="plain" dir="ltr"></span><button id="qa">영문만 복사</button><button id="qb">한글 정답까지 복사</button></div>
 <p id="msg" role="status" hidden></p>
 <div class="o"><span>전체</span><div class="r"><label>크게·작게 <input type="range" id="size" min="50" max="260" value="120"></label></div>
 <span id="sl" hidden>저장</span><div class="r" id="sr" hidden><span class="r" id="shape" role="group" aria-label="그림 크기"></span><span class="r"><button id="save" class="go">PNG 저장</button></span></div>
@@ -234,6 +236,8 @@ function half(ch,s){const A=syl(ch),B=lin(ch),k=s*(S.same?.42:.5);if(!/[가-힣]
 const letters=(ch,i=-1)=>{si=i;const t=syl(ch).a.map(p=>p.c).join('');si=-1;return t};
 // 글을 낱말로 나누어 온글자마다 영문을 적는다. 낱말은 {w,t}, 사이 빈칸은 글자 그대로
 const spell=()=>{let i=0;return S.text.split(/(\s+)/).map(w=>w.trim()?{w,t:[...w].map(c=>letters(c,i++)).join(' ')}:(i+=w.replace(/\n/g,'').length,w))};
+// 바로 쓴 영문을 글로. 문제만(qa), 한글 정답까지(qb). 댓글이나 카톡에 붙여 퀴즈로 쓴다
+const plain=()=>spell().map(o=>o.t??(o.includes('\n')?o.replace(/[^\n]/g,''):o&&'   ')).join('').replace(/ ([!?.,~])/g,'$1').trim();
 const rnd=(a,b)=>{const x=Math.sin(a*127.1+b*311.7+7)*43758.5453;return x-Math.floor(x)};
 // ㅇ 모양: 1 미소, 2 하트, 3 꽃 하나, 5 꽃 여러 개 섞기, 4 전체 섞기, 6 태양. S.ohc 0 이모티콘 색, 1 글자 색. S.ohw 0 모든 ㅇ, 1 첫소리 ㅇ만. S.fl 꽃 하나에서 쓰는 꽃(누를 때마다 다른 꽃)
 const OHC=['#FFC91F','#FF4B7D'];
@@ -320,7 +324,7 @@ function phone(){const a=Math.min(screen.width,screen.height),b=Math.max(screen.
 // 저장용 화면 그대로
 function asis(){const W=$('cv').clientWidth,c=document.createElement('canvas'),o=layout(W),k=Math.min(4,2400/W,8000/o.H);c.width=W*k;c.height=o.H*k;const x=c.getContext('2d');wall(x,W,k,o);sign(x,W,o.H-6,Math.min(11,W*.023),10,W<480);return c}
 function draw(){const cv=$('cv'),W=cv.clientWidth;if(!W)return;const o=layout(W),d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=o.H*d;cv.style.height=o.H+'px';wall(g,W,d,o);cv.setAttribute('aria-label','영문 글자로 쓴 한글: '+S.text);
- $('read').replaceChildren(...spell().filter(o=>o.t).slice(0,60).map(({w,t})=>{const e=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=w;s.textContent=t;e.append(b,s);return e}))}
+ $('plain').textContent=plain();$('read').replaceChildren(...spell().filter(o=>o.t).slice(0,60).map(({w,t})=>{const e=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=w;s.textContent=t;e.append(b,s);return e}))}
 const RT=['','오른쪽 90°','180°','왼쪽 90°'];
 const recipe=j=>X[j]&&!S.ex.includes(j)?[...X[j]].join(' + '):V2[j]?[...V2[j]].join(' + '):pick(j).p.map(([c,r])=>(c=='.'?'마침표':c)+(c=='I'&&r==1?' 눕힘':RT[r]?' '+RT[r]:'')).join(' + ');
 const G0=[...'ㅇㅅㅁㅂㅍㅎㅈㄴㄷㅌㆍㅊㄱㅋㄹㅣㅏㅓㅑㅕㅡㅗㅜㅛㅠ'],Q={q1:['ㅇㅎ','ㅅㅈㅊ','ㅁㅂㅍ','ㄴㄷㅌㄹ','ㄱㅋ'],q2:['ㆍㅣㅡ','ㅏㅓㅑㅕ','ㅗㅜㅛㅠ']};
@@ -348,6 +352,8 @@ $('ex').onclick=e=>{const j=e.target.dataset?.j;if(j){S.ex=S.ex.includes(j)?S.ex
 $('rieul').onclick=e=>{const i=[...$('rieul').children].indexOf(e.target);if(i>=0){if(i==3){const N=[...S.text].reduce((a,c)=>a+nR(c),0),p=v=>{let r='';for(let n=0;n<N;n++)r+=rMix(n,v);return r},o=S.alt['ㄹ']==3?p(S.rv):'';for(let q=0;q<40;q++){S.rv=S.rv%997+1;if(!N||p(S.rv)!=o)break}}S.alt['ㄹ']=RO[i];all()}};
 $('g1').onclick=$('g2').onclick=e=>{const b=e.target.closest('button');if(b){const j=b.dataset.j;if(S.ex.includes(j))S.ex=S.ex.replace(j,'');else S.alt[j]=((S.alt[j]|0)+1)%M[j].length;all()}};
 const say=t=>{$('msg').hidden=!t;$('msg').textContent=t};
+for(const[id,all]of[['qa',0],['qb',1]])$(id).onclick=async e=>{const b=e.currentTarget,o=all?'한글 정답까지 복사':'영문만 복사',q=plain(),a=S.text.replace(/\s+/g,' ').trim();if(!a)return say('먼저 글을 써 주세요.');
+ try{await navigator.clipboard.writeText(all?q+((document.documentElement.lang||'ko')=='ko'?`\n한글로는 ‘${a}’입니다.`:`\n= ${a}`):q);b.textContent='복사했습니다'}catch(x){b.textContent='복사하지 못했습니다'}setTimeout(()=>b.textContent=o,1800)};
 $('copy').onclick=async e=>{const b=e.target,o='풀어 쓴 글 복사';try{await navigator.clipboard.writeText(spell().map(o=>o.t??(o.includes('\n')?o.replace(/[^\n]/g,''):o&&'   ')).join(''));b.textContent='복사했습니다'}catch(x){b.textContent='복사하지 못했습니다'}setTimeout(()=>b.textContent=o,1800)};
 // 한글.love: 쓴 말과 고른 모양까지 그대로 열리는 주소를 복사한다
 // 짧은 주소(hangul.love/t/…)를 만들지 못하면 내용이 다 담긴 긴 주소를 쓴다. 사파리는 누른 순간에 복사를 시작해야 하므로 약속(Promise)째 넘긴다
