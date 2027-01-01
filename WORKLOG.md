@@ -1,13 +1,5 @@
 # WORKLOG — hangul.love
 
-## 2027-01-01 새해 인사 전하기, 새 색과 그림, 뜻 적기, 쓴 글 통계, AI 검색용 소개
-- 도구: 사진 색 단추를 빼고(옛 링크는 그대로 그림) 한국 전통색, 단청색, 서울색, 여의도색, BTS색, 블랙핑크색, 캔디색을 더함(`PAL`, `S.col` 6~12). 서울색은 seoul.go.kr의 2024~2027 값, 나머지는 눈으로 고른 값.
-- 도구: 세모 ㅅ(`S.tri`)과 네모 ㅁ(`S.sq`) 자리에 그림을 넣음(`TRI`, `SQ`).
-- 뜻: 쓴 글을 `meaning.ts`의 목록(인사, 응원, 단어)에서 찾아 방문자 언어로 그림 아래에 적음. 번역기는 없어 목록에 없는 글은 비워 둠.
-- 새해 인사 42개. 카드와 ZIP은 `public/totlliz/cards`. 첫 화면과 도구 첫 화면에 `NewYearBanner`. 영상은 모두 v3.
-- 쓴 글 통계: `/api/totlliz/wrote` → `/admin`. 저장, 공유, 복사, 올리기를 누른 글만 이름 없이 셈. 메일 주소와 긴 번호가 든 글은 버림.
-- AI 검색: `/totlliz/about` 아래 서버가 그리는 글(`about/facts.ts`), `/totlliz/about/en`, `llms.txt`, 화면별 제목과 설명. `scripts/indexnow.mjs`는 아직 돌리지 않음.
-
 ## 2026-07-11
 - 리소스 조사 완료.
   - 책 원본: `/Users/skyblue/hangul/` (repo josanku/hangul, GitHub Pages, CNAME=hangul.hangulmadang.com).
@@ -143,3 +135,16 @@
 - 도구에 '영문만 복사'와 '한글 정답까지 복사' 단추(퀴즈용). 소개의 글꼴 수를 45가지로 고침.
 - `/propose` 협력 제안: KV(`hl:prop:*`, 1년 보관) + `/admin` 목록. 메일 알림은 Resend, 환경 변수 `RESEND_API_KEY`와 `PROPOSAL_TO`가 있어야 감(사용자가 넣어야 함). 도메인 인증 없이는 Resend 계정 주인의 메일로만 감.
 - 『한글정음』 검색: 그림 위주 쪽(한국어 197, 영어 128)에 설명을 써서 `src/content/captions/{ko,en}.json`에 둠. 쪽 페이지의 alt, 설명, JSON-LD, og:image(그 쪽 그림), 사이트맵 이미지, 본문 검색에 함께 쓰임.
+
+## 2027-01-01 새해 인사 전하기, 새 색과 그림, 뜻 적기, 쓴 글 통계, AI 검색용 소개
+- 도구: 사진 색 단추를 빼고(옛 링크는 그대로 그림) 한국 전통색, 단청색, 서울색, 여의도색, BTS색, 블랙핑크색, 캔디색을 더함(`PAL`, `S.col` 6~12). 서울색은 seoul.go.kr의 2024~2027 값, 나머지는 눈으로 고른 값.
+- 도구: 세모 ㅅ(`S.tri`)과 네모 ㅁ(`S.sq`) 자리에 그림을 넣음(`TRI`, `SQ`).
+- 뜻: 쓴 글을 `meaning.ts`의 목록(인사, 응원, 단어)에서 찾아 방문자 언어로 그림 아래에 적음. 번역기는 없어 목록에 없는 글은 비워 둠.
+- 새해 인사 42개. 카드와 ZIP은 `public/totlliz/cards`. 첫 화면과 도구 첫 화면에 `NewYearBanner`. 영상은 모두 v3.
+- 쓴 글 통계: `/api/totlliz/wrote` → `/admin`. 저장, 공유, 복사, 올리기를 누른 글만 이름 없이 셈. 메일 주소와 긴 번호가 든 글은 버림.
+- AI 검색: `/totlliz/about` 아래 서버가 그리는 글(`about/facts.ts`), `/totlliz/about/en`, `llms.txt`, 화면별 제목과 설명. `scripts/indexnow.mjs`는 아직 돌리지 않음.
+
+## 2027-01-01 14개 언어와 실험작 두 가지
+- 화면과 도구의 글을 열두 언어로 더 씀(`src/locales`, `public/totlliz/ui`). 고르기 목록은 `LANGS` 전체. 새 글을 `tt()`로 더하면 열두 언어 파일에도 더해야 하고, 없으면 영어가 나옴. 책 본문, `intro.html`, `/totlliz/about` 아래 글은 한국어와 영어만. 원어민 검수는 받지 않음.
+- 일본어, 중국어, 태국어는 띄어쓰기가 없어 `keep-all`을 풀어 줌(`globals.css`).
+- 실험작: `/totlliz/reverse`(한글 낱자로 영어), `/totlliz/hanja`(영문 대문자로 한자). 소개 맨 아래에만 링크. 한자 획 자료는 Arphic Public License라 `ARPHICPL.TXT`와 출처 줄을 지우지 말고 CC BY-NC-ND를 붙이지 않음.

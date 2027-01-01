@@ -54,7 +54,7 @@ export default function View() {
           <label><b>{tt("이름", "Name")}</b><input name="name" required maxLength={60} autoComplete="name" style={{ ...box, marginTop: 6 }} /></label>
           <label><b>{tt("답을 받을 이메일", "Email for our reply")}</b><input name="email" type="email" required maxLength={120} autoComplete="email" style={{ ...box, marginTop: 6 }} /></label>
           <label><b>{tt("소속(선택)", "Organization (optional)")}</b><input name="org" maxLength={80} autoComplete="organization" style={{ ...box, marginTop: 6 }} /></label>
-          <input name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: -9999, width: 1, height: 1 }} />
+          <input name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", width: 1, height: 1, opacity: 0, pointerEvents: "none" }} />
           <label style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: "0.92rem", color: "var(--ink-soft)", wordBreak: "keep-all" }}>
             <input name="agree" type="checkbox" required style={{ marginTop: 5 }} />
             <span>{tt("이름, 이메일, 소속과 제안 내용을 위홈이 답변과 협의에만 쓰고 1년 뒤 사이트에서 지우는 데 동의합니다. 동의하지 않으면 제안을 보낼 수 없습니다.", "I agree that Wehome may use my name, email, organization and message only to reply and discuss this proposal. They are removed from the site after one year. Without consent the form cannot be sent.")}</span>

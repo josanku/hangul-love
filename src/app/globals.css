@@ -118,3 +118,7 @@ a { color: inherit; }
 .btn-primary { background: var(--accent); color: #fff; }
 .btn-ghost { background: transparent; border-color: var(--line); color: var(--ink); }
 .btn:hover { opacity: 0.92; }
+
+/* Korean keeps words whole; Japanese, Chinese and Thai write without spaces, so their lines must be free to break. */
+html[lang="ja"] body *, html[lang="zh"] body *, html[lang="th"] body * { word-break: normal !important; overflow-wrap: anywhere; }
+html[lang] body [lang="ko"], html[lang] body [lang="ko"] * { word-break: keep-all !important; }

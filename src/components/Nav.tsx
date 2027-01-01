@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { READY, useLang, tr, type Lang } from "@/lib/i18n";
+import { LANGS, useLang, tr, type Lang } from "@/lib/i18n";
 
 const LINKS = [
   { href: "/book", key: "nav.book" },
@@ -77,7 +77,7 @@ export default function Nav() {
         <div style={{ marginInlineStart: "auto", display: "flex", gap: 8, alignItems: "center" }}>
           <select value={lang} onChange={(e) => setLang(e.target.value as Lang)} className="btn btn-ghost" aria-label={tt("언어", "Language")}
             style={{ padding: "0.35em 0.6em", fontSize: "0.85rem", maxWidth: 130, background: "var(--paper)", color: "var(--ink)" }}>
-            {READY.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
+            {LANGS.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
           </select>
           <button
             onClick={() => setOpen((v) => !v)}

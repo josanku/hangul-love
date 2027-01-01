@@ -98,8 +98,7 @@ export const t: Dict = {
 
 // Filled before a language is shown, so that looking a text up stays synchronous.
 const words: Partial<Record<Lang, Record<string, string>>> = {};
-export const READY = LANGS.slice(0, 2); // languages whose translation is finished
-const isLang = (x: unknown): x is Lang => READY.some(([l]) => l === x);
+const isLang = (x: unknown): x is Lang => LANGS.some(([l]) => l === x);
 
 async function learn(lang: Lang) {
   if (lang === "ko" || lang === "en" || words[lang]) return;

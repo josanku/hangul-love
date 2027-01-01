@@ -23,7 +23,7 @@ export default function NameField({ label, value, placeholder, onChange }: { lab
   };
   return (
     <form onSubmit={(e) => { e.preventDefault(); go(); }} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10 }}>
-      <label style={{ display: "flex", alignItems: "center", gap: 10 }}>
+      <label style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10 }}>
         <span style={{ whiteSpace: "nowrap" }}>{label}</span>
         <input value={value} maxLength={20} placeholder={placeholder} disabled={busy} onChange={(e) => onChange(e.target.value)} autoComplete="off" style={{ ...field, width: 170 }} />
       </label>
