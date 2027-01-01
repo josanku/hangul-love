@@ -159,7 +159,10 @@ const COL={O:'#4b942c',Q:'#4b942c',T:'#74141f',F:'#3b8a3a',L:'#5aa9dc',V:'#9a3d7
 const HB='#0095E0',HG='#00994D',HR='#E5202B',INK='#17171a';
 const root=j=>'ㅇㅎㆍ'.includes(j)?HB:'ㅅㅈㅊㅏㅑㅓㅕㅣㅐ'.includes(j)?HG:HR;
 const form=c=>'OQCSUDBP.'.includes(c)?HB:'AVKZMNWY'.includes(c)?HG:HR;
-const hue=p=>!p.j?INK:[root(p.j),form(p.c),p.c=='O'&&p.f?'#df6f2b':COL[p.c]||INK,S.ink,FAM[part(p)][0],shade(part(p),p.i),S.col>5?pal(part(p),p.i):0][Math.min(S.col,6)];
+// 그대로 쓴 영문과 숫자, 기호: 낱자가 없으므로 하초빨은 영문 꼴로, 첫가끝은 글자 차례대로 하늘색·초록·빨강을 돌려 쓰고, 색 묶음은 앞 글자와 다른 색을 고른다
+const plainHue=p=>{const c=p.c.toUpperCase(),i=p.i??0,k=i%3,f='GJ035689'.includes(c)?HB:'X247'.includes(c)?HG:form(c);if(S.col<2)return f;if(S.col==2)return COL[c]||['#4b942c','#b8392b','#17205f','#df6f2b','#5aa9dc','#9a3d72'][i%6];if(S.col==3)return S.ink;if(S.col==4)return FAM[k][0];if(S.col==5)return shade(k,i);
+ const q=PAL[S.col-6],L=q.length,m=mix['n'+S.col+'_'+S.tone]??=[];while(m.length<=i){const n=m.length;let c=rnd(n*3+S.col,S.tone*13+7)*L|0;while(c==m[n-1]||c==m[n-2])c=(c+1)%L;m.push(c)}return q[m[i]]};
+const hue=p=>!p.j?plainHue(p):[root(p.j),form(p.c),p.c=='O'&&p.f?'#df6f2b':COL[p.c]||INK,S.ink,FAM[part(p)][0],shade(part(p),p.i),S.col>5?pal(part(p),p.i):0][Math.min(S.col,6)];
 // 첫가끝: 첫소리 하늘색, 가온소리 초록, 끝소리 빨강. 섞기는 같은 계열 안에서 고르되 이웃한 글자와 겹치지 않게 한다
 const FAM=[['#0095E0','#0067B8','#1B3F94','#35B4E8','#00A3C4'],['#00994D','#00703C','#5DAE2E','#12A583','#3F7D20'],['#E5202B','#B0142B','#F0563A','#E23E6D','#C93A1E']];
 const part=p=>p.f?2:/[ㅏ-ㅣ]/.test(p.j)?1:0;let mix={};
