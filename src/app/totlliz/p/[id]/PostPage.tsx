@@ -6,13 +6,14 @@ import { useEffect, useState } from "react";
 import Comments from "@/components/Comments";
 import LikeButton from "@/components/LikeButton";
 import { useLang } from "@/lib/i18n";
+import { meaningOf } from "../../meaning";
 import SnsLinks from "../../SnsLinks";
 import { postPath } from "../../paths";
 
 type Props = { id: string; s: string; text: string; name: string; note: string; ts: string };
 
 export default function PostPage({ id, s, text, name, note, ts }: Props) {
-  const { lang, tt } = useLang();
+  const { ko, lang, tt } = useLang();
   const t = tt;
   const router = useRouter();
   const [key, setKey] = useState<string | null>(null);
@@ -67,6 +68,7 @@ export default function PostPage({ id, s, text, name, note, ts }: Props) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={src} alt={text} width={1200} height={630} style={{ width: "100%", height: "auto", display: "block", margin: "12px 0 16px", border: "1px solid var(--line)", borderRadius: 14, background: "#fff" }} />
       <h1 style={{ fontSize: "1.4rem", fontWeight: 800, margin: 0, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{note || text.trim()}</h1>
+      {!ko && meaningOf(text) && <p style={{ margin: "2px 0 0" }}>{tt("", meaningOf(text))}</p>}
       <p style={{ color: "var(--ink-soft)", margin: "4px 0 18px" }}>
         {name} · <time dateTime={ts} suppressHydrationWarning>{new Date(ts).toLocaleDateString(lang, { timeZone: "Asia/Seoul" })}</time>
       </p>

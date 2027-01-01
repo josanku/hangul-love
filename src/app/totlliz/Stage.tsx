@@ -2,13 +2,16 @@
 
 import { useEffect, useState } from "react";
 import { useLang } from "@/lib/i18n";
+import { meaningOf } from "./meaning";
+import { tool, toolReady } from "./themes";
 import FullFrame from "./FullFrame";
 import PostDialog, { type Draft } from "./PostDialog";
 import ShareDialog, { type Work } from "./ShareDialog";
 
 /** The writing tool with its sharing and posting windows. `gift` is the friend's name while a gift is on screen. */
 export default function Stage({ gift }: { gift?: string }) {
-  const { tt } = useLang();
+  const { ko, tt } = useLang();
+  const [text, setText] = useState("");
   const [draft, setDraft] = useState<Draft | null>(null);
   const [work, setWork] = useState<Work | null>(null);
 
@@ -16,11 +19,17 @@ export default function Stage({ gift }: { gift?: string }) {
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== location.origin) return;
       if (e.data?.totlliz === "post") setDraft({ s: e.data.s, img: e.data.img });
+      if (e.data?.totlliz === "text") setText(String(e.data.text));
       if (e.data?.totlliz === "sns") setWork(e.data);
     };
     window.addEventListener("message", onMessage);
+    toolReady().then((t) => t && setText(t.text())); // it may have spoken before we listened
     return () => window.removeEventListener("message", onMessage);
   }, []);
+
+  // What the words mean, under the picture, in the visitor's language. Korean readers do not need it.
+  const en = ko ? "" : meaningOf(text), said = en && tt("", en);
+  useEffect(() => { tool()?.mean(said); }, [said, text]);
 
   return (
     <section id="try" style={{ scrollMarginTop: 60 }}>

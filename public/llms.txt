@@ -1,0 +1,21 @@
+# Hangul Love (한글.love)
+
+> A free site for reading, learning and enjoying Hangul, the Korean alphabet, by Hangul artist Jo SanKu (조산구). It holds two books on Hunminjeongeum, a short lesson on how Hangul works, generative Hangul art, and TOTL LIZ, a typeface and web tool that writes Hangul with turned and stacked English capital letters.
+
+## TOTL LIZ (토틀리즈 한글)
+
+- [What is TOTL LIZ?](https://hangul.love/totlliz/about/en): definition, letter table, examples, earlier work, license (English)
+- [토틀리즈 한글이란?](https://hangul.love/totlliz/about): 정의, 낱자표, 예시, 앞선 작업, 저작권 (한국어)
+- [Web tool](https://hangul.love/totlliz): type Korean and choose from 45 English fonts
+- [Write a name](https://hangul.love/totlliz/name): a name in any language, turned into Hangul by its sound
+
+## Books and learning
+
+- [The books](https://hangul.love/book): 『한글정음』 (Korean) and HANGUL, The Cosmic Philosophy (English), free to read
+- [Learn Hangul](https://hangul.love/learn): three marks, sky, person and earth
+- [Hangul art](https://hangul.love/art): generative art made of Hangul letters
+
+## About
+
+- [About this site](https://hangul.love/about)
+- [Wehome and Hangul](https://hangul.love/wehome): the company whose Social Value Creation project this is

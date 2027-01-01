@@ -21,11 +21,26 @@ export function IntroFilm() {
   );
 }
 
-export default function Films({ only }: { only?: number }) {
+/** New Year greetings of 2027, tall for phones and wide for computers. */
+export function NewYearFilms() {
+  const { tt } = useLang();
+  const film = { display: "block", width: "100%", borderRadius: 14, border: "1px solid var(--line)", background: "#fff" } as const;
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "flex-start", maxWidth: 900 }}>
+      {(["tall", "wide"] as const).map((k) => (
+        <video key={k} controls playsInline preload="none" poster={`/totlliz/film/newyear-${k}.jpg`} src={`/totlliz/film/newyear-${k}.mp4`} onPlay={(e) => pauseOthers(e.currentTarget)}
+          aria-label={k === "tall" ? tt("새해 인사 세로 영상", "New Year film, tall") : tt("새해 인사 가로 영상", "New Year film, wide")}
+          style={{ ...film, aspectRatio: k === "tall" ? "9 / 16" : "16 / 9", flex: k === "tall" ? "0 1 230px" : "1 1 300px" }} />
+      ))}
+    </div>
+  );
+}
+
+export default function Films() {
   const { tt } = useLang();
   return (
-    <div style={{ display: "grid", gap: 16, gridTemplateColumns: `repeat(auto-fill, minmax(min(200px, 45%), ${only ? "260px" : "1fr"}))`, maxWidth: 820 }}>
-      {FILMS.filter((f) => !only || f.n === only).map((f) => (
+    <div style={{ display: "grid", gap: 16, gridTemplateColumns: `repeat(auto-fill, minmax(min(200px, 45%), 1fr))`, maxWidth: 820 }}>
+      {FILMS.map((f) => (
         <figure key={f.n} style={{ margin: 0 }}>
           <video controls playsInline preload="none" poster={`/totlliz/film/short${f.n}.jpg`} src={`/totlliz/film/short${f.n}.mp4`} aria-label={tt(...f.name)}
             onPlay={(e) => pauseOthers(e.currentTarget)}

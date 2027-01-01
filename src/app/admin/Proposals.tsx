@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ABOUT_KO, type Proposal } from "@/lib/proposals";
+import { ABOUTS, ABOUT_KO, type Proposal } from "@/lib/proposals";
 
 /** Proposals from /propose, newest first. */
 export default function Proposals({ adminKey }: { adminKey: string }) {
@@ -27,7 +27,7 @@ export default function Proposals({ adminKey }: { adminKey: string }) {
   return (
     <section style={{ marginBottom: 32 }}>
       <h2 className="serif" style={{ fontSize: "1.5rem", fontWeight: 800, margin: "8px 0 12px" }}>협력 제안 {data.list.length}건</h2>
-      {!data.mail && <p style={{ color: "var(--red)" }}>메일 알림이 아직 연결되지 않았습니다. 들어온 제안은 여기에서 볼 수 있습니다.</p>}
+      <p style={{ margin: "0 0 12px" }}>{ABOUTS.map((a) => `${ABOUT_KO[a]} ${data.list.filter((p) => p.about === a).length}`).join(" · ")}</p>
       <div style={{ display: "grid", gap: 10 }}>
         {data.list.map((p) => (
           <div key={p.id} className="card" style={{ padding: 14 }}>

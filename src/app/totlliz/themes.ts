@@ -1,15 +1,16 @@
 /** Settings of the drawing tool; anything left out keeps its first-screen value. `pick` is the part of `text` selected for editing. */
-export type Look = { text: string; pick?: [number, number]; font?: string; lay?: number; col?: number; oh?: number; ohw?: number; ink?: string; same?: boolean; fl?: number };
-type Tool = { draw(o: Look, height?: number): Promise<string>; open(o: Look, from: number, to: number, quiet?: boolean): void };
+export type Look = { text: string; pick?: [number, number]; font?: string; lay?: number; col?: number; oh?: number; ohw?: number; tri?: number; sq?: number; ink?: string; same?: boolean; fl?: number };
+type Tool = { text(): string; mean(s: string): void; draw(o: Look, height?: number): Promise<string>; open(o: Look, from: number, to: number, quiet?: boolean): void };
 
-// col: 0 root colors, 2 photo colors, 4 by sound, 5 mixed. oh: 2 heart, 3 flower, 5 flowers, 6 sun.
+// col: 0 root colors, 2 photo colors (no button any more), 4 by sound, 5 mixed, 6 traditional, 7 dancheong, 8 Seoul, 9 Yeouido, 10 BTS, 11 Blackpink, 12 candy.
+// oh (circle ㅇ): 2 heart, 3 flower, 5 flowers, 6 sun. tri (triangle ㅅ): 1 tent ... 6 mountain, 7 mixed. sq (square ㅁ): 1 gift ... 6 TV, 7 mixed.
 const PLAIN = { lay: 0, same: false, oh: 0 } as const;
 export const STYLES: Omit<Look, "text">[] = [
   { col: 5, oh: 3 },
   { font: "Bodoni", ...PLAIN, col: 0 },
-  { font: "Lobster", col: 2, oh: 2 },
+  { font: "Lobster", col: 12, oh: 2 },
   { font: "Limelight", col: 4, oh: 6 },
-  { font: "Abril", col: 2, oh: 5 },
+  { font: "Abril", col: 7, oh: 5 },
   { font: "Times", ...PLAIN, col: 0 },
 ];
 
@@ -18,9 +19,9 @@ export const THEMES: { id: Theme; href: string; ko: string; en: string; sample: 
   { id: "newyear", href: "/totlliz/newyear", ko: "새해 인사 쓰기", en: "New Year greetings", sample: { text: "새해 복 많이 \n받으세요\n2027" } },
   { id: "birthday", href: "/totlliz/birthday", ko: "생일 축하 쓰기", en: "Birthday greetings", sample: { text: "생일\n축하해", font: "Cherry", col: 5, oh: 5 } },
   { id: "name", href: "/totlliz/name", ko: "내 이름 쓰기", en: "Write my name", sample: { text: "하늘", ...STYLES[5] } },
-  { id: "idol", href: "/totlliz/idol", ko: "나의 아이돌에게 쓰기", en: "Write to my idol", sample: { text: "우리 별\n사랑해", font: "Rye", col: 2, oh: 2 } },
+  { id: "idol", href: "/totlliz/idol", ko: "나의 아이돌에게 쓰기", en: "Write to my idol", sample: { text: "우리 별\n사랑해", font: "Rye", col: 9, oh: 2 } },
   { id: "oed", href: "/totlliz/oed", ko: "옥스퍼드 사전 속 한국말", en: "Korean words in the Oxford dictionary", sample: { text: "대박", ...STYLES[3] } },
-  { id: "words", href: "/totlliz/words", ko: "인기 한국 단어", en: "Popular Korean words", sample: { text: "사랑해", font: "Lobster", col: 2, oh: 2 } },
+  { id: "words", href: "/totlliz/words", ko: "인기 한국 단어", en: "Popular Korean words", sample: { text: "사랑해", font: "Lobster", col: 12, oh: 2 } },
 ];
 
 export const frame = () => document.querySelector<HTMLIFrameElement>("#try iframe");

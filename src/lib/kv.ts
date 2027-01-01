@@ -27,6 +27,9 @@ export const K = {
   proposals: `${P}prop:ids`, // list of proposal ids, newest first
   proposal: (id: string) => `${P}prop:${id}`, // one proposal (expires after a year)
   reports: `${P}t:reports`, // hash: post id -> count
+  wrote: (month: string) => `${P}t:wrote:${month}`, // hash: words -> how many times they were saved, shared or copied
+  looks: `${P}t:looks`, // hash: "font|Rye", "col|5" -> count
+  wroteLast: `${P}t:wrote:last`, // list of the newest words (JSON)
   events: `${P}t:events`, // hash: "YYYY-MM-DD|event" -> count (Korean day)
   commentList: (path: string) => `${P}comments:${encodeURIComponent(path)}`,
 };
@@ -143,6 +146,11 @@ export async function jsonGetMany<T>(keys: string[]): Promise<(T | null)[]> {
     const v = mem.str.get(k);
     return v ? (JSON.parse(v) as T) : null;
   });
+}
+
+export async function hcount(key: string): Promise<number> {
+  const kv = await kvClient();
+  return kv ? kv.hlen(key) : memHash(key).size;
 }
 
 export async function hgetMany(key: string, fields: string[]): Promise<number[]> {

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useLang, tr } from "@/lib/i18n";
 import { coverSrc } from "@/lib/bookPages";
+import NewYearBanner from "./totlliz/NewYearBanner";
 import Community from "@/components/Community";
 
 export default function Home() {
@@ -36,6 +37,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <NewYearBanner />
 
       {/* Book covers */}
       <section style={{ padding: "8px 0 24px" }}>

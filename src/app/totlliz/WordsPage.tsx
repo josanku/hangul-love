@@ -10,8 +10,8 @@ import ThemePage from "./ThemePage";
 export type Group = { ko: string; en: string; words: [hangul: string, latin: string, ko: string, en: string][] };
 const UP = { lay: 0, same: false, oh: 0 } as const;
 const MORE: Omit<Look, "text">[] = [
-  ...STYLES, { font: "Cherry", col: 5, oh: 5 }, { font: "Futura", ...UP, col: 4, oh: 6 }, { font: "Rampart", ...UP, col: 2, oh: 3 },
-  { font: "Bubbles", col: 5, oh: 1 }, { font: "Candy", col: 2, oh: 2 }, { font: "Playfair", ...UP, col: 0, oh: 1 },
+  ...STYLES, { font: "Cherry", col: 5, oh: 5 }, { font: "Futura", ...UP, col: 4, oh: 6 }, { font: "Rampart", ...UP, col: 8, oh: 3 },
+  { font: "Bubbles", col: 5, oh: 1 }, { font: "Candy", col: 12, oh: 2 }, { font: "Playfair", ...UP, col: 0, oh: 1 },
 ];
 
 /** Words to choose from, in groups. Each picture shows how the word is read and what it means. */

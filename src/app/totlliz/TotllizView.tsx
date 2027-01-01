@@ -8,6 +8,7 @@ import LikeButton from "@/components/LikeButton";
 import { useLang } from "@/lib/i18n";
 import Films from "./Films";
 import Gallery from "./Gallery";
+import NewYearBanner from "./NewYearBanner";
 import Promo from "./Promo";
 import Rights from "./Rights";
 import Stage from "./Stage";
@@ -53,7 +54,7 @@ export default function TotllizView() {
           {gift && <Link href="/totlliz/name#gift" className="btn btn-primary" style={{ padding: "0.45em 1em" }}>{tt("나도 선물하기", "Send one too")}</Link>}
         </div>
       )}
-      {!shared && <Promo />}
+      {!shared && <><NewYearBanner /><Promo /></>}
       <Stage />
       {shared && <div style={{ paddingTop: 28 }}><Promo /></div>}
       <section id="gallery" className="container" style={{ scrollMarginTop: 60, paddingTop: 36, paddingBottom: 40 }}>

@@ -1,5 +1,13 @@
 # WORKLOG — hangul.love
 
+## 2027-01-01 새해 인사 전하기, 새 색과 그림, 뜻 적기, 쓴 글 통계, AI 검색용 소개
+- 도구: 사진 색 단추를 빼고(옛 링크는 그대로 그림) 한국 전통색, 단청색, 서울색, 여의도색, BTS색, 블랙핑크색, 캔디색을 더함(`PAL`, `S.col` 6~12). 서울색은 seoul.go.kr의 2024~2027 값, 나머지는 눈으로 고른 값.
+- 도구: 세모 ㅅ(`S.tri`)과 네모 ㅁ(`S.sq`) 자리에 그림을 넣음(`TRI`, `SQ`).
+- 뜻: 쓴 글을 `meaning.ts`의 목록(인사, 응원, 단어)에서 찾아 방문자 언어로 그림 아래에 적음. 번역기는 없어 목록에 없는 글은 비워 둠.
+- 새해 인사 42개. 카드와 ZIP은 `public/totlliz/cards`. 첫 화면과 도구 첫 화면에 `NewYearBanner`. 영상은 모두 v3.
+- 쓴 글 통계: `/api/totlliz/wrote` → `/admin`. 저장, 공유, 복사, 올리기를 누른 글만 이름 없이 셈. 메일 주소와 긴 번호가 든 글은 버림.
+- AI 검색: `/totlliz/about` 아래 서버가 그리는 글(`about/facts.ts`), `/totlliz/about/en`, `llms.txt`, 화면별 제목과 설명. `scripts/indexnow.mjs`는 아직 돌리지 않음.
+
 ## 2026-07-11
 - 리소스 조사 완료.
   - 책 원본: `/Users/skyblue/hangul/` (repo josanku/hangul, GitHub Pages, CNAME=hangul.hangulmadang.com).
