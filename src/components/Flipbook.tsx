@@ -98,6 +98,9 @@ export default function Flipbook({
       {/* TOC drawer */}
       {tocOpen && (
         <div style={{ borderBottom: "1px solid var(--line)", background: "var(--paper-2)", maxHeight: "50vh", overflowY: "auto" }}>
+          <Link href="/book/contents" style={{ display: "block", padding: "12px 20px 4px", color: "var(--accent)", fontWeight: 600 }}>
+            {t("전체 차례 (부록까지)", "Full contents (with the appendix)")} →
+          </Link>
           <ul style={{ listStyle: "none", margin: 0, padding: "8px 0" }}>
             {TOC.map((e) => {
               const start = tocStart(lang, e);

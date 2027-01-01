@@ -1,7 +1,6 @@
 // Flipbook page manifest for both books.
 // KO page ranges are the book's own "원본 페이지" (authoritative, 388p).
-// EN page ranges are computed from the split chapter PDFs (428p; slight drift
-// in later chapters — good enough to jump near a chapter start).
+// EN page ranges are the chapter title pages of the 428p edition. Every heading: bookIndex.ts.
 
 export type Lang = "ko" | "en";
 
@@ -49,13 +48,13 @@ export const TOC: TocEntry[] = [
   { slug: "harmony", koTitle: "정음 풀이 5 · 첫가끝 어울림", enTitle: "Explanation 5 · Three-Sound Harmony", koStart: 179, enStart: 207 },
   { slug: "usage", koTitle: "정음 풀이 6 · 낱글자 쓰임", enTitle: "Explanation 6 · Example Usage", koStart: 195, enStart: 227 },
   { slug: "jeong-inji", koTitle: "마무리 · 정인지 서", enTitle: "Postscript · Jeong In-ji", koStart: 213, enStart: 243 },
-  { slug: "guide", koTitle: "보탬 · 일러두기", enTitle: "Appendix · Guide & Notice", koStart: 227, enStart: 254 },
-  { slug: "more-explain", koTitle: "보탬 · 덧풀이", enTitle: "Appendix · Additional Notes", koStart: 243, enStart: 275 },
-  { slug: "more-see", koTitle: "보탬 · 더보기", enTitle: "Appendix · Supplementary", koStart: 277, enStart: 316 },
-  { slug: "origin", koTitle: "보탬 · 한글 원형", enTitle: "Appendix · Hangul Origin", koStart: 313, enStart: 349 },
-  { slug: "art", koTitle: "보탬 · 한글아트", enTitle: "Appendix · Hangul Art", koStart: 327, enStart: 364 },
-  { slug: "ashimeu", koTitle: "보탬 · 시므 스스로 (ᄋᆞ시므 AhSiMeu)", enTitle: "Appendix · Sime Self-Hangul (AhSiMeu)", koStart: 355, enStart: 391 },
-  { slug: "closing", koTitle: "보탬 · 연혁 · 닫는 글", enTitle: "References · Editor's Closing", koStart: 369, enStart: 404 },
+  { slug: "guide", koTitle: "보탬 · 일러두기", enTitle: "Appendix · Guide & Notice", koStart: 227, enStart: 259 },
+  { slug: "more-explain", koTitle: "보탬 · 덧풀이", enTitle: "Appendix · Additional Notes", koStart: 243, enStart: 281 },
+  { slug: "more-see", koTitle: "보탬 · 더보기", enTitle: "Appendix · Supplementary", koStart: 277, enStart: 323 },
+  { slug: "origin", koTitle: "보탬 · 한글 원형", enTitle: "Appendix · Hangul Origin", koStart: 313, enStart: 359 },
+  { slug: "art", koTitle: "보탬 · 한글아트", enTitle: "Appendix · Hangul Art", koStart: 327, enStart: 373 },
+  { slug: "ashimeu", koTitle: "보탬 · 시므 스스로 (ᄋᆞ시므 AhSiMeu)", enTitle: "Appendix · Sime Self-Hangul (AhSiMeu)", koStart: 355, enStart: 401 },
+  { slug: "closing", koTitle: "보탬 · 연혁 · 닫는 글", enTitle: "References · Editor's Closing", koStart: 371, enStart: 415 },
 ];
 
 export function tocStart(lang: Lang, e: TocEntry): number {

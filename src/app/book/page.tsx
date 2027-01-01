@@ -16,6 +16,9 @@ export default function BookIndex() {
         {tt("표지를 눌러 실제 책처럼 좌우로 넘겨 보세요. 각 페이지의 본문 텍스트도 함께 볼 수 있고, 전체 검색이 됩니다.", "Tap a cover to flip through the real pages. Each page's full text is available too, and everything is searchable.")}
       </p>
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 28 }}>
+        <Link href="/book/contents" className="btn btn-primary">
+          ☰ {tt("전체 차례 (부록까지)", "Full contents (with the appendix)")}
+        </Link>
         <Link href="/search" className="btn btn-ghost">
           🔍 {tt("본문 전체 검색", "Search the full text")}
         </Link>
@@ -50,6 +53,9 @@ export default function BookIndex() {
       <h2 className="serif" style={{ fontSize: "1.5rem", fontWeight: 800, margin: "44px 0 16px", color: "var(--accent)" }}>
         {tt("목차", "Contents")}
       </h2>
+      <p style={{ margin: "-6px 0 16px", color: "var(--ink-soft)" }}>
+        <Link href="/book/contents" style={{ color: "var(--accent)" }}>{tt("작은 제목, 표, 그림까지 모두 보기", "See every heading, table and picture")} →</Link>
+      </p>
       <ol style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 8, maxWidth: 820 }}>
         {TOC.map((e, i) => (
           <li key={e.slug} className="card" style={{ padding: "12px 18px", display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
