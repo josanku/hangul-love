@@ -23,4 +23,5 @@
 ## About
 
 - [About this site](https://hangul.love/about)
+- [Onsul and Hansul](https://hangul.love/onsul): proposed native Korean names for AI and superintelligence (온슬) and for "AI for everyone" (한슬), with Korean words for AI terms
 - [Wehome and Hangul](https://hangul.love/wehome): the company whose Social Value Creation project this is

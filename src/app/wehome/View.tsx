@@ -31,9 +31,9 @@ const RUNNING: Project[] = [
 ];
 
 const PROPOSED: Project[] = [
-  { img: "/wehome/hansul.jpg", href: "https://hansul.wehome.me", name: ["한슬", "Hansul"],
+  { img: "/onsul/og.jpg", href: "/onsul", name: ["온슬과 한슬", "Onsul and Hansul"],
     hook: ["AI를 우리말로 부르면?", "What should AI be called in Korean?"],
-    text: ["‘모두의 AI’를 부를 우리말 이름입니다. ‘한’은 크고 밝음, ‘슬’은 슬기를 뜻합니다. 처음에는 ‘온 누리’의 ‘온’을 붙인 온슬기를 생각했다가, ‘크다’는 뜻을 담으려고 한슬로 정했습니다. 더 좋은 이름이 나오면 그 이름으로 하자며 의견을 받고 있습니다.", "A Korean name for “AI for everyone”. Han means great and bright, and seul comes from seulgi, wisdom. An earlier idea was Onseulgi, wisdom of the whole world; Hansul was chosen to add the sense of greatness. Wehome is collecting opinions and is open to a better name."] },
+    text: ["온슬은 온 세상의 슬기, 인공지능과 슈퍼지능을 부르는 우리말입니다. 한슬은 모두의 AI입니다. 더 좋은 이름이 나오면 그 이름으로 하자며 의견을 받고 있습니다.", "Onsul, the wisdom of the whole world, is a Korean name for AI and superintelligence. Hansul is AI for everyone. Opinions are welcome, and so is a better name."] },
 ];
 
 const SIGNS: [string, string][] = [["光化門", "한자"], ["광화문", "한글"], ["GWANGHWAMUN", "English"], ["ようこそ", "日本語"], ["WELCOME", "Welcome"]];

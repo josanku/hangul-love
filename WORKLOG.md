@@ -1,5 +1,9 @@
 # WORKLOG — hangul.love
 
+## 2027-01-01 온슬과 한슬
+- `/onsul`(`/hansul`도 이곳으로): 온슬(온 세상의 슬기, 인공지능과 슈퍼지능)을 앞에, 한슬(모두의 AI)을 뒤에. 사용자: "온슬이 제일 중요하지", "아름다운 한글로 다듬는 거". 밑줄 친 AI 말을 누르면 우리말로 바뀜. 14개 언어.
+- 뜻은 hansul.wehome.me의 그림, 12월 15일 보도자료, 드라이브 '온슬 낱말 말모이'에서. 보도자료의 슬기샘은 온슬로, 슬기일꾼은 온슬이로 바뀜.
+
 ## 2027-01-01 ᄋᆞ시므 서명과 새 위홈 로고
 - 모든 화면 맨 아래에 'ᄋᆞ시므 powered by 위홈'(`Signature.tsx`). 사용자: "위홈이 강조돼야 돼". ᄋᆞ시므는 hangulart.com/ahsimeu(영어 /en), 로고는 wehome.me로. 한글아트와 같은 모양(드라이브 ahsimeu-site-v2.zip).
 - 위홈 로고(`WehomeLogo.tsx`, `public/wehome/logo-*.svg`): 한국어는 여행 살다, 그 밖은 K-LIVE. `/wehome` 맨 위에도. 영상 끝의 로고는 그대로 K-LIVE(이미 새 로고).

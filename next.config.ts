@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
     const to = "https://www.hangulart.com/pulche";
     return [
       { source: "/pulche", destination: to, permanent: false },
+      { source: "/hansul", destination: "/onsul", permanent: false },
     ];
   },
   async rewrites() {
