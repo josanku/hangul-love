@@ -1,5 +1,11 @@
 # WORKLOG — hangul.love
 
+## 2027-01-01 다른 문자로 한글 써 보기, 풀체는 한글아트로
+- 사용자: "여기에 다 올려주면 너무 복잡해." 토틀리즈 아래 메뉴에 '다른 문자로 써 보기' 하나만 두고 `/totlliz/scripts` 안에 모두 넣음: 가나, 아랍, 히브리, 태국, 타밀, 데바나가리, 캐나다 원주민, 유니코드 도형(단순한 판과 복잡한 판), 그리고 전에 있던 한자와 거꾸로(주소는 그대로).
+- 목록은 `src/app/totlliz/scripts/list.ts`, 글자판은 `public/totlliz/scripts/<id>.html`(아티팩트에서 옮김: 저장 단추용 window.claude 대신과 ui.js만 더함), 영어 낱말은 `scripts/en.json`(ui.js의 data-more). 글자판 속 설명은 한국어와 영어, 나머지 언어는 영어로 보임. 글꼴 출처는 `scripts/LICENSES.txt`.
+- 가나와 도형, 한자, 거꾸로 말고는 '실험판'. 그 글자를 쓰는 사람의 확인을 아직 받지 않음.
+- 조산구 풀체는 hangulart.com/pulche로 옮김. 메뉴와 아래쪽 링크, `/pulche`(307 임시 이동). 되돌리려면 앞 커밋의 `src/app/pulche`, `public/pulche/index.html`.
+
 ## 2027-01-01 토틀리즈 영상 모음과 공유하기
 - 사용자: "예, 다 넣어주세요." `/totlliz/films`(모음), `/totlliz/films/<id>`(영상마다 주소와 미리보기 그림). 목록은 `src/lib/films.ts` 한 곳이고, 새 영상은 `public/totlliz/film`에 mp4, jpg를 넣고 한 줄 더한다.
 - 새 영상 일곱: 쇼츠 voice, names, pictures, twelve, 긴 영상 learn(3분 12초), day-wide, day-tall(1분 28초).

@@ -4,7 +4,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { useLang } from "@/lib/i18n";
 import { IntroFilm } from "../Films";
-import { EXPERIMENTS } from "../experiments";
 import FullFrame from "../FullFrame";
 import Rights from "../Rights";
 import SubNav from "../SubNav";
@@ -20,8 +19,7 @@ export default function AboutView({ ko, en }: { ko?: ReactNode; en: ReactNode })
       {ko && lang === "ko" ? ko : en}
       <Rights />
       <p className="container" style={{ maxWidth: 1000, paddingTop: 20, paddingBottom: 40 }}>
-        {tt("실험작", "Experiment")}
-        {Object.entries(EXPERIMENTS).map(([id, e]) => <span key={id} style={{ display: "block", marginTop: 6 }}><Link href={`/totlliz/${id}`} style={{ textDecoration: "underline" }}>{tt(...e.name)}</Link></span>)}
+        <Link href="/totlliz/scripts" style={{ textDecoration: "underline" }}>{tt("다른 문자로 한글 써 보기", "Hangul in other scripts")}</Link>
       </p>
     </>
   );

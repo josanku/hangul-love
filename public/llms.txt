@@ -8,6 +8,7 @@
 - [토틀리즈 한글이란?](https://hangul.love/totlliz/about): 정의, 낱자표, 예시, 앞선 작업, 저작권 (한국어)
 - [Web tool](https://hangul.love/totlliz): type Korean and choose from 45 English fonts
 - [Fonts and styles](https://hangul.love/totlliz/samples): the same words in every font, color, background and layout of the tool
+- [Hangul in other scripts](https://hangul.love/totlliz/scripts): write Hangul with Japanese kana, Arabic, Hebrew, Thai, Tamil, Devanagari, Canadian Aboriginal syllabics or Unicode shapes
 - [TOTL LIZ films](https://hangul.love/totlliz/films): short and long films that show and teach TOTL LIZ
 - [Write a name](https://hangul.love/totlliz/name): a name in any language, turned into Hangul by its sound
 
@@ -15,7 +16,7 @@
 
 - [The books](https://hangul.love/book): 『한글정음』 (Korean) and HANGUL, The Cosmic Philosophy (English), free to read
 - [Learn Hangul](https://hangul.love/learn): three marks, sky, person and earth
-- [JoSanKu Pulche](https://hangul.love/pulche): 조산구 풀체, Hangul written out in one line in the artist's own handwriting; type and save as a picture
+- [JoSanKu Pulche](https://www.hangulart.com/pulche): 조산구 풀체, Hangul written out in one line in the artist's own handwriting; type and save as a picture
 - [Hangul art](https://hangul.love/art): generative art made of Hangul letters
 
 ## About

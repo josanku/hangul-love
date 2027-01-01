@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>히브리 글자로 쓴 한글</title>
+<meta name="robots" content="noindex">
+<script>window.claude={use:async n=>n==='downloads'?{save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}}:null}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;800&family=Heebo:wght@500&family=Frank+Ruhl+Libre:wght@500&family=Rubik:wght@500&family=Suez+One&family=Secular+One&family=Varela+Round&family=Amatic+SC:wght@700&family=Bellefair&family=Karantina&family=Alef&family=David+Libre&family=Miriam+Libre&display=swap">
+<style>
+:root{--ink:#15161a;--line:#c9cbcd;--floor:#dcdad6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);color-scheme:light;font:500 16px/1.5 "Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+.b{padding:24px max(16px,calc(50vw - 620px))}
+h1,h2{font-weight:800;line-height:1.1;margin:0}h1{font-size:34px}h2{font-size:28px}p{margin:8px 0 0;max-width:44em}
+#wall{border-block:1px solid var(--line)}canvas{display:block;width:100%}
+.base{background:var(--ink);color:#fff}.floor{background:var(--floor)}
+textarea{display:block;width:100%;margin:0 0 12px;padding:12px 14px;font:inherit;font-size:20px;line-height:1.4;border:0;border-radius:0;background:#fff;color:var(--ink);resize:vertical}
+.o{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 18px}.o>span{padding-top:10px;font-weight:800}
+[hidden]{display:none!important}
+.r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;min-height:44px;padding:6px 14px;border:1px solid currentColor;background:none;color:inherit;border-radius:0;cursor:pointer}
+button:hover{text-decoration:underline}button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.go{background:#ec7b34;border-color:#ec7b34;color:var(--ink);font-weight:800}
+#font button{font-size:22px;line-height:1.1}
+:focus-visible{outline:3px solid #e0732f;outline-offset:2px}
+label{display:inline-flex;align-items:center;gap:10px;min-height:44px}input{width:190px;accent-color:#e0732f}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));margin-top:20px;border:solid var(--line);border-width:1px 0 0 1px}
+.g>div{border:solid var(--line);border-width:0 1px 1px 0;padding:10px 8px;text-align:center}
+.g b{font-size:24px;line-height:1.2;font-weight:800}.g canvas{max-width:96px;margin:4px auto}.g small{font-size:14px;line-height:1.35;display:block}
+.gap{margin-top:36px}
+@media(max-width:620px){.o{grid-template-columns:minmax(0,1fr);gap:6px}.b{padding-block:18px}h1{font-size:30px}.g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head><body>
+<div class="b"><h1>히브리 글자로 쓴 한글</h1><p>히브리 글자를 돌리고 쌓아 한글을 씁니다. 소리가 아니라 모양을 빌립니다.</p><p lang="he" dir="rtl" style="text-align:left;max-width:none">הנגול באותיות עבריות</p></div>
+<div id="wall"><canvas id="cv" role="img"></canvas></div>
+<div class="b base">
+<textarea id="t" rows="2" aria-label="한글 입력" spellcheck="false"></textarea>
+<div class="r" id="eg" role="group" aria-label="보기 글" style="margin-bottom:18px"></div>
+<div class="o">
+<span>크기</span><div class="r"><label><input type="range" id="size" min="50" max="260" aria-label="크기"></label></div>
+<span id="sl" hidden>저장</span><div class="r" id="sr" hidden><button class="go" id="save">PNG 저장</button></div>
+<span>배치</span><div class="r"><span class="r" id="lay"></span><button id="again">다시 놓기</button></div>
+<span>히브리 글꼴</span><div class="r" id="font"></div>
+<span>색</span><div class="r" id="col"></div>
+<span>홀소리</span><div class="r" id="vow"></div>
+<span>ㄱ 글자</span><div class="r" id="gi"></div>
+<span>ㅂ 글자</span><div class="r" id="bi"></div>
+<span>ㅌ 글자</span><div class="r" id="ti"></div>
+<span>아래 글</span><div class="r"><button id="cap">히브리 글자</button></div>
+</div><p id="msg" role="status" hidden></p></div>
+<div class="b"><h2>닿소리</h2><p>그림 아래는 쓰인 히브리 글자와 그 이름입니다.</p><div class="g" id="g1"></div><h2 class="gap">홀소리</h2><div class="g" id="g2"></div></div>
+<div class="b floor"><h2>글자를 고를 때 지킨 것</h2><p>하느님의 이름과 그 줄임말에 쓰이는 글자 י ה א ל ש ד는 쓰지 않습니다. 그래서 무엇을 쳐도 그런 이름은 나타나지 않습니다.</p><p>두루마리 성경을 적는 글씨체는 글꼴 목록에서 뺐습니다.</p></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const F=[['Heebo',500],['Frank Ruhl Libre',500],['Rubik',500],['Suez One'],['Secular One'],['Varela Round'],['Amatic SC',700],['Bellefair'],['Karantina'],['Alef'],['David Libre'],['Miriam Libre']];
+const NAME={'ר':'레시','ך':'끝 카프','כ':'카프','פ':'페','ף':'끝 페','ם':'끝 멤','ס':'사메크','ע':'아인','ח':'헤트','ט':'테트','ז':'자인','ו':'바브','ן':'끝 눈'};
+// 조각 = [글자, 오른쪽으로 90° 돌린 횟수, x, y, 너비, 높이]. 낱자 상자를 1×1로 본 자리
+const A=[['ע',2,0,.3,1,.7]],BAR=(y,h=.16)=>['ן',1,0,y,1,h];
+const M={
+'ㄱ':[[['ר',0,0,0,1,1]],[['ך',0,0,0,1,1]]],'ㄴ':[[['ר',2,0,0,1,1]]],'ㄷ':[[['כ',2,0,0,1,1]]],
+'ㄹ':[[['ר',0,0,0,1,.47],['כ',2,0,.5,1,.5]]],'ㅁ':[[['ם',0,0,0,1,1]]],
+'ㅂ':[[['ח',2,0,0,1,1],['ו',1,.24,.36,.52,.16]],[['ט',0,0,0,1,1]]],
+'ㅅ':[[['ע',2,0,0,1,1]]],'ㅇ':[[['ס',0,0,0,1,1]]],
+'ㅈ':[[BAR(0),['ע',2,0,.23,1,.77]]],'ㅊ':[[['ו',0,.3,0,.4,.2],BAR(.24,.14),['ע',2,0,.43,1,.57]]],
+'ㅋ':[[['ף',0,0,0,1,1]]],'ㅌ':[[['כ',2,0,0,1,1],['ו',1,.24,.42,.62,.16]],[['פ',2,0,0,1,1]]],
+'ㅍ':[[BAR(0),['ו',0,.14,.21,.26,.58],['ו',0,.6,.21,.26,.58],BAR(.84)]],
+'ㅎ':[[['ז',2,.15,0,.7,.34],['ס',0,.05,.4,.9,.6]]]};
+// 홀소리: 긴 획은 끝 눈(ן), 짧은 획은 바브(ו). 둘째 벌은 ㅏㅓㅗㅜ를 자인(ז) 하나로
+const I=x=>['ן',0,x,0,.3,1],D=(x,y,w=.42)=>['ו',1,x,y,w,.2],U=(x,y)=>['ו',0,x,y,.24,.55],H=y=>['ן',1,0,y,1,.34];
+const V={'ㅣ':[I(.35)],'ㅡ':[H(.33)],
+'ㅏ':[I(.1),D(.46,.4)],'ㅑ':[I(.1),D(.46,.22),D(.46,.58)],'ㅓ':[D(.08,.4),I(.58)],'ㅕ':[D(.08,.22),D(.08,.58),I(.58)],
+'ㅐ':[I(-.05),D(.3,.4,.36),I(.72)],'ㅒ':[I(-.05),D(.3,.22,.36),D(.3,.58,.36),I(.72)],'ㅔ':[D(-.08,.4,.36),I(.3),I(.74)],'ㅖ':[D(-.08,.22,.36),D(-.08,.58,.36),I(.3),I(.74)],
+'ㅗ':[U(.38,0),H(.62)],'ㅛ':[U(.2,0),U(.56,0),H(.62)],'ㅜ':[H(.04),U(.38,.45)],'ㅠ':[H(.04),U(.2,.45),U(.56,.45)]};
+const Z={'ㅏ':[['ז',3,.05,0,.95,1]],'ㅓ':[['ז',1,0,0,.95,1]],'ㅗ':[['ז',2,0,0,1,1]],'ㅜ':[['ז',0,0,0,1,1]]};
+const X={'ㄲ':'ㄱㄱ','ㄸ':'ㄷㄷ','ㅃ':'ㅂㅂ','ㅆ':'ㅅㅅ','ㅉ':'ㅈㅈ','ㄳ':'ㄱㅅ','ㄵ':'ㄴㅈ','ㄶ':'ㄴㅎ','ㄺ':'ㄹㄱ','ㄻ':'ㄹㅁ','ㄼ':'ㄹㅂ','ㄽ':'ㄹㅅ','ㄾ':'ㄹㅌ','ㄿ':'ㄹㅍ','ㅀ':'ㄹㅎ','ㅄ':'ㅂㅅ'};
+const V2={'ㅘ':'ㅗㅏ','ㅙ':'ㅗㅐ','ㅚ':'ㅗㅣ','ㅝ':'ㅜㅓ','ㅞ':'ㅜㅔ','ㅟ':'ㅜㅣ','ㅢ':'ㅡㅣ'};
+const CH=[...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'],JU=[...'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'],JO=['',...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'];
+const FLAT='ㅗㅛㅜㅠㅡ',B='#0095E0',G='#00994D',R='#E5202B';
+const OPT={lay:['정자','삐뚤빼뚤'],font:F.map(f=>f[0]),col:['검정','하초빨 (한글 뿌리)','첫가끝 하초빨'],vow:['ן과 ו 둘로','ㅏㅓㅗㅜ는 ז 하나로'],gi:['ר','ך'],bi:['ח와 ו','ט 하나'],ti:['כ와 ו','פ 하나']};
+const EG=['안녕하세요\n사랑해요 한글','훈민정음','샬롬','토틀리즈 한글','새해 복 많이 받으세요'];
+const S={text:EG[0],size:130,lay:0,font:0,col:0,vow:0,gi:0,bi:0,ti:0,cap:true,seed:1};
+const load=o=>{if(o&&typeof o=='object')for(const k in S)if(typeof o[k]==typeof S[k])S[k]=o[k];for(const k in OPT)if(!OPT[k][S[k]])S[k]=0};
+try{load(JSON.parse(localStorage.getItem('hebhg')))}catch(e){}
+const c0=document.createElement('canvas').getContext('2d');let cache={};
+const ff=(q,i=S.font)=>`${F[i][1]||400} ${q}px "${F[i][0]}",Arial,sans-serif`;
+function glyph(c){return cache[S.font+c]??=(()=>{c0.font=ff(200);const m=c0.measureText(c),l=m.actualBoundingBoxLeft,r=m.actualBoundingBoxRight,a=m.actualBoundingBoxAscent,d=m.actualBoundingBoxDescent;return{w:(l+r)/200,h:(a+d)/200,x:(r-l)/400,y:(d-a)/400}})()}
+const rnd=(a,b)=>{const x=Math.sin(a*127.1+b*311.7+7)*43758.5453;return x-Math.floor(x)};
+const form=j=>S.vow&&Z[j]||V[j]||M[j]?.[({'ㄱ':S.gi,'ㅂ':S.bi,'ㅌ':S.ti})[j]|0]||[];
+// 낱자를 상자(x,y,w,h)에 놓는다. part 0 첫소리 1 가온소리 2 끝소리
+const put=(j,x,y,w,h,part)=>X[j]?[...X[j]].flatMap((q,i)=>put(q,x+i*w*.53,y,w*.47,h,part)):form(j).map(p=>({c:p[0],r:p[1],x:x+p[2]*w,y:y+p[3]*h,w:p[4]*w,h:p[5]*h,j,part}));
+function syl(ch){const n=ch.charCodeAt(0)-0xAC00;
+ if(!(n>=0&&n<11172)){if(V2[ch])return[...put(V2[ch][0],0,.5,.64,.34,1),...put(V2[ch][1],.68,0,.32,1,1)];return V[ch]?FLAT.includes(ch)?put(ch,0,.3,1,.4,1):put(ch,.3,0,.4,1,1):M[ch]||X[ch]?put(ch,.1,.1,.8,.8,0):null}
+ const a=CH[n/588|0],v=JU[(n%588)/28|0],f=JO[n%28],q=[];
+ if(V2[v]){const k=f?.6:1;q.push(...put(a,.03,.02*k,.58,.48*k,0),...put(V2[v][0],0,.55*k,.66,.34*k,1),...put(V2[v][1],.7,0,.32,k,1))}
+ else if(FLAT.includes(v))q.push(...(f?[...put(a,.19,0,.62,.35,0),...put(v,0,.39,1,.24,1)]:[...put(a,.15,.02,.7,.52,0),...put(v,0,.6,1,.36,1)]));
+ else q.push(...(f?[...put(a,.02,.02,.56,.52,0),...put(v,.63,0,.37,.59,1)]:[...put(a,0,.12,.55,.74,0),...put(v,.61,0,.39,1,1)]));
+ if(f)q.push(...put(f,.14,.67,.74,.33,2));return q}
+const hue=p=>S.col==0?'#000':S.col==2?[B,G,R][p.part]:'ㅇㅎ'.includes(p.j)?B:'ㅅㅈㅊㅏㅑㅓㅕㅣㅐㅒㅔㅖ'.includes(p.j)?G:R;
+// 글자를 자리에 맞춘다. 가로세로 비율은 ST 배까지만 늘여 글꼴의 맛을 지킨다
+const ST=1.8;
+function one(c,p,X0,Y0,s,i=0,k=0){const g=glyph(p.c),od=p.r%2,gw=od?g.h:g.w,gh=od?g.w:g.h;let sx=p.w*s/gw,sy=p.h*s/gh;const m=Math.min(sx,sy);sx=Math.min(sx,m*ST);sy=Math.min(sy,m*ST);
+ c.save();c.translate(X0+(p.x+p.w/2)*s,Y0+(p.y+p.h/2)*s);
+ if(S.lay){const e=i*31+k*7+S.seed*97,a=(rnd(e,1)-.5)*(p.w<.3||p.h<.2?.22:.42);c.rotate(a);c.translate((rnd(e,2)-.5)*.05*s,(rnd(e,3)-.5)*.05*s);sx*=.95;sy*=.95}
+ c.scale(sx/200,sy/200);c.rotate(p.r*Math.PI/2);c.font=ff(200);c.fillStyle=hue(p);c.fillText(p.c,-g.x*200,-g.y*200);c.restore()}
+const draw1=(c,ch,x,y,s,i)=>syl(ch)?.forEach((p,k)=>one(c,p,x,y,s,i,k));
+const spell=ch=>syl(ch)?.map(p=>p.c)??[ch];
+function scene(c,W,paint,s=S.size){s=Math.min(s,(W-40)/3.5);const gap=s*.17,lines=[],max=W-40;let n=0;
+ for(const para of S.text.split('\n')){let L=[],x=0;for(const word of para.split(/(\s+)/)){if(!word)continue;const cs=[...word];if(!word.trim()){x+=x?s*.45:0;n+=cs.length;continue}
+   const ww=cs.length*(s+gap)-gap;if(x&&x+ww>max){lines.push(L);L=[];x=0}
+   for(const ch of cs){if(x&&x+s>max){lines.push(L);L=[];x=0}L.push([ch,x,n++]);x+=s+gap}}
+  lines.push(L);n++}
+ const q=Math.max(15,Math.min(24,s*.15)),lh=s*1.25+(S.cap?q*2:0);let y=s*.35;
+ for(const L of lines){const w=L.length?L.at(-1)[1]+s:0,x0=(W-w)/2;if(paint)for(const[ch,x,i]of L){if(syl(ch))draw1(c,ch,x0+x,y,s,i);else{c.font=`800 ${s*.7}px "Gothic A1",sans-serif`;c.fillStyle='#000';c.textAlign='center';c.fillText(ch,x0+x+s/2,y+s*.8);c.textAlign='left'}
+   // 글자를 하나씩 떼어 왼쪽부터 그린다. 이어 쓰면 히브리말 낱말처럼 읽힐 수 있다
+   if(S.cap&&syl(ch)){const t=spell(ch);let z=q;c.font=ff(z);let ws=t.map(a=>c.measureText(a).width+z*.16),tw=ws.reduce((a,b)=>a+b);if(tw>s*1.08){z*=s*1.08/tw;c.font=ff(z);ws=t.map(a=>c.measureText(a).width+z*.16);tw=ws.reduce((a,b)=>a+b)}let u=x0+x+(s-tw)/2;c.fillStyle='#55585f';t.forEach((a,k)=>{c.fillText(a,u,y+s*1.1+q);u+=ws[k]})}}y+=lh}
+ return y+s*.15}
+function draw(){const W=$('wall').clientWidth,d=Math.min(3,devicePixelRatio||1),c=$('cv').getContext('2d'),h=Math.max(200,scene(c0,W,false));$('cv').width=W*d;$('cv').height=h*d;$('cv').style.height=h+'px';c.setTransform(d,0,0,d,0,0);c.direction='ltr';c.fillStyle='#fff';c.fillRect(0,0,W,h);scene(c,W,true);$('cv').setAttribute('aria-label','히브리 글자로 쓴 한글: '+S.text)}
+const G1=[...'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ'],G2=[...'ㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣㅐㅔ'];
+function grids(){for(const[id,js]of[['g1',G1],['g2',G2]]){$(id).innerHTML=js.map(j=>{const n={};form(j).forEach(p=>n[p[0]]=(n[p[0]]||0)+1);return`<div><b>${j}</b><canvas width="220" height="220"></canvas><small>${Object.keys(n).map(c=>`<bdi lang="he">${c}</bdi> ${NAME[c]}${n[c]>1?' '+n[c]+'개':''}`).join('<br>')}</small></div>`}).join('');
+ const l=S.lay;S.lay=0;[...$(id).querySelectorAll('canvas')].forEach((v,i)=>draw1(v.getContext('2d'),js[i],20,20,180,0));S.lay=l}}
+const ui=()=>{for(const k in OPT)[...$(k).children].forEach((b,i)=>b.setAttribute('aria-pressed',i==S[k]));$('cap').setAttribute('aria-pressed',S.cap);$('again').hidden=!S.lay};
+const keep=()=>{try{localStorage.setItem('hebhg',JSON.stringify(S))}catch(e){}window.claude?.hot?.snapshot?.(()=>S)};
+const all=()=>{ui();draw();grids();keep()};
+const need=async()=>{all();await document.fonts.load(ff(40),'אעס').catch(()=>{});cache={};all()};
+for(const k in OPT){$(k).setAttribute('role','group');$(k).setAttribute('aria-label',$(k).closest('.o>div').previousElementSibling.textContent);$(k).innerHTML=OPT[k].map((t,i)=>k=='font'?`<button title="${t}" aria-label="${t}" lang="he" style='font:${ff(24,i)}'>סעםר</button>`:`<button>${t}</button>`).join('');$(k).onclick=e=>{const i=[...$(k).children].indexOf(e.target);if(i>=0){S[k]=i;k=='font'?need():all()}}}
+$('eg').innerHTML=EG.map(t=>`<button>${t.replace('\n',' ')}</button>`).join('');$('eg').onclick=e=>{const i=[...$('eg').children].indexOf(e.target);if(i>=0){S.text=$('t').value=EG[i];draw();keep()}};
+$('t').oninput=e=>{S.text=e.target.value.normalize('NFC');draw();keep()};$('size').oninput=e=>{S.size=+e.target.value;draw();keep()};
+$('cap').onclick=()=>{S.cap=!S.cap;all()};$('again').onclick=()=>{S.seed=S.seed%997+1;draw();keep()};
+document.fonts.addEventListener('loadingdone',()=>{cache={};draw();grids()});
+window.claude?.use?.('downloads').then(d=>{if(!d)return;$('sl').hidden=$('sr').hidden=false;$('save').onclick=async()=>{const b=await new Promise(r=>$('cv').toBlob(r,'image/png'));try{await d.save({filename:'히브리글자한글.png',data:b});$('msg').hidden=true}catch(e){$('msg').hidden=false;$('msg').textContent='저장하지 못했습니다. 다시 눌러 주세요.'}}}).catch(()=>{});
+window.T={S,syl,spell,all,need};
+const start=d=>{load(d);$('t').value=S.text;$('size').value=S.size;need();const ro=new ResizeObserver(draw);ro.observe($('wall'))};
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
+}
+</script><script src="/totlliz/ui.js" data-more="/totlliz/scripts/en.json"></script>
+</body></html>

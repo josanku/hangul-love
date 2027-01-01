@@ -11,7 +11,7 @@ const LINKS = [
   { href: "/ime", key: "nav.ime" },
   { href: "/art", key: "nav.art" },
   { href: "/totlliz", key: "nav.totlliz" },
-  { href: "/pulche", key: "nav.pulche" },
+  { href: "https://www.hangulart.com/pulche", key: "nav.pulche" },
   { href: "/name", key: "nav.name" },
   { href: "/search", key: "nav.search" },
   { href: "/about", key: "nav.about" },
@@ -69,7 +69,7 @@ export default function Nav() {
           {LINKS.map((l) => (
             <Link
               key={l.href}
-              href={l.href}
+              href={l.key === "nav.pulche" && lang !== "ko" ? `${l.href}?en` : l.href}
               onClick={() => setOpen(false)}
               style={{ textDecoration: "none", whiteSpace: "nowrap", fontWeight: 600, padding: open ? "8px 4px" : 0 }}
             >

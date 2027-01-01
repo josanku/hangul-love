@@ -2,12 +2,13 @@ import type { MetadataRoute } from "next";
 import { BOOK_TOTAL, type Lang, pageSrc } from "@/lib/bookPages";
 import { NEW_YEAR } from "./totlliz/greetings";
 import { FILMS } from "@/lib/films";
+import { SCRIPTS } from "./totlliz/scripts/list";
 import { CHAPTERS } from "@/lib/chapters";
 
 const BASE = "https://hangul.love";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPages = ["", "/book", "/book/contents", "/book/jeoma", "/learn", "/59", "/59/about", "/ime", "/art", "/totlliz", "/totlliz/newyear", "/totlliz/newyear/pictures", "/totlliz/birthday", "/totlliz/oed", "/totlliz/name", "/totlliz/idol", "/totlliz/words", "/totlliz/samples", "/totlliz/gallery", "/totlliz/films", "/totlliz/about", "/totlliz/about/en", "/pulche", "/name", "/wehome", "/propose", "/search", "/about"].map((p) => ({
+  const staticPages = ["", "/book", "/book/contents", "/book/jeoma", "/learn", "/59", "/59/about", "/ime", "/art", "/totlliz", "/totlliz/newyear", "/totlliz/newyear/pictures", "/totlliz/birthday", "/totlliz/oed", "/totlliz/name", "/totlliz/idol", "/totlliz/words", "/totlliz/samples", "/totlliz/scripts", ...SCRIPTS.map((s) => s.href), "/totlliz/gallery", "/totlliz/films", "/totlliz/about", "/totlliz/about/en", "/name", "/wehome", "/propose", "/search", "/about"].map((p) => ({
     url: `${BASE}${p}`,
     changeFrequency: "weekly" as const,
     priority: p === "" ? 1 : 0.7,
