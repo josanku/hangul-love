@@ -78,6 +78,8 @@ export const METRICS = ["views", "likes", "comments"] as const;
 
 /** Already posted before this page existed. */
 const FIRST: PromoPost[] = [
+  { id: "brunch-idol", src: "brunch", title: "KI DIL, 이 영어가 읽히면 아미입니다", url: "https://brunch.co.kr/@josanku/100", day: "2027-01-01" },
+  { id: "brunch-newyear", src: "brunch", title: "2027 새해 인사 이미지, 이 영어가 읽히나요?", url: "https://brunch.co.kr/@josanku/99", day: "2027-01-01" },
   { id: "yt-short-newyear", src: "youtube", title: "쇼츠: 이 영어, 무슨 뜻일까요?", url: "https://www.youtube.com/shorts/0mHLTbS2zJE", day: "2027-01-01" },
   { id: "yt-wide-newyear", src: "youtube", title: "가로 영상: 영어로 쓴 한글 새해 인사", url: "https://youtu.be/8NSVnRu3zug", day: "2027-01-01" },
   { id: "x-newyear", src: "x", title: "새해 인사", url: "https://x.com/JoSanKu/status/2138824537143955823", day: "2027-01-01" },
@@ -130,14 +132,34 @@ async function refreshYouTube(posts: PromoPost[]): Promise<"off" | "ok" | "faile
   } catch { return "failed"; }
 }
 
+export type Said = { title: string; url: string; who: string; text: string; ts: string };
+/** The newest comments on our videos, read live and not stored. Needs YOUTUBE_API_KEY. */
+async function youtubeComments(posts: PromoPost[]): Promise<Said[]> {
+  const key = process.env.YOUTUBE_API_KEY;
+  if (!key) return [];
+  const all = await Promise.all(posts.map(async (p) => {
+    const v = youtubeId(p.url);
+    if (!v) return [];
+    try {
+      const r = await fetch(`https://www.googleapis.com/youtube/v3/commentThreads?part=snippet&videoId=${v}&maxResults=20&order=time&textFormat=plainText`, { headers: { "x-goog-api-key": key }, next: { revalidate: 600 } });
+      if (!r.ok) return []; // comments may be turned off
+      return ((await r.json()).items ?? []).map((c: { snippet: { topLevelComment: { snippet: { authorDisplayName: string; textDisplay: string; publishedAt: string } } } }) => {
+        const s = c.snippet.topLevelComment.snippet;
+        return { title: p.title, url: p.url, who: s.authorDisplayName, text: s.textDisplay, ts: s.publishedAt } satisfies Said;
+      }) as Said[];
+    } catch { return []; }
+  }));
+  return all.flat().sort((a, b) => b.ts.localeCompare(a.ts)).slice(0, 50);
+}
+
 export async function promoPosts() {
   const mine = await added(), posts = [...mine, ...FIRST];
-  const youtube = await refreshYouTube(posts);
+  const [youtube, said] = await Promise.all([refreshYouTube(posts), youtubeComments(posts)]);
   const raw = await hgetAll(K.promoNums);
   const seen: Record<string, Record<string, Record<string, number>>> = {};
   for (const [k, v] of Object.entries(raw)) { const [id, day, m] = k.split("|"); ((seen[id] ??= {})[day] ??= {})[m] = v; }
   return {
-    youtube,
+    youtube, said,
     posts: posts.map((p) => ({
       ...p, place: SOURCE_NAMES[p.src], fixed: !mine.includes(p),
       // oldest first; each entry is what the place showed that day

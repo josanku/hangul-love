@@ -6,6 +6,7 @@ type Seen = { day: string; views?: number; likes?: number; comments?: number };
 type Post = { id: string; place: string; title: string; url: string; day: string; fixed: boolean; history: Seen[] };
 type Data = {
   names: Record<string, string>; days: string[]; tags: [string, number][]; youtube: "off" | "ok" | "failed"; posts: Post[];
+  said: { title: string; url: string; who: string; text: string; ts: string }[];
   sources: { id: string; name: string; visit: number[]; make: number[]; share: number[] }[];
 };
 
@@ -128,6 +129,18 @@ export default function Promo({ adminKey }: { adminKey: string }) {
       <p style={{ color: "var(--ink-soft)", fontSize: "0.88rem", margin: 0 }}>
         {data.youtube === "ok" ? "유튜브 숫자는 이 화면을 열 때 저절로 들어옵니다." : data.youtube === "off" ? "유튜브 숫자를 저절로 받으려면 Vercel에 YOUTUBE_API_KEY를 넣어야 합니다." : "유튜브 숫자를 받지 못했습니다. YOUTUBE_API_KEY를 확인해 주세요."} 다른 곳은 각 앱에서 본 숫자를 적어 두면 늘어난 만큼이 함께 나옵니다.
       </p>
+
+      {data.said.length > 0 && <>
+        <h3 style={{ fontWeight: 800, margin: "20px 0 10px" }}>영상에 달린 댓글</h3>
+        <div className="card" style={{ padding: 4, maxHeight: 480, overflow: "auto", transform: "none" }}>
+          {data.said.map((c, i) => (
+            <div key={i} style={{ ...line, padding: 12, overflowWrap: "anywhere" }}>
+              <div style={{ whiteSpace: "pre-wrap" }}>{c.text}</div>
+              <div style={{ color: "var(--ink-soft)", fontSize: "0.88rem" }}>{c.who} · {new Date(c.ts).toLocaleString("ko-KR")} · <a href={c.url} target="_blank" rel="noopener">{c.title}</a></div>
+            </div>
+          ))}
+        </div>
+      </>}
     </section>
   );
 }
