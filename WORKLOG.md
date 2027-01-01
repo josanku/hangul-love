@@ -115,3 +115,6 @@
   - 단어: 앞의 세 갈래는 옥스퍼드 영어사전 2021년 9월, 2024년 12월 갱신에 오른 말(언론 보도로 확인).
   - 주의: 마이한글네임은 처음 보는 이름을 하루 200개까지만 바꾼다(`DAILY_LLM_CALL_CAP`). 홍보로 방문이 늘면 올려야 한다.
 - 사용자 요청: 새해 인사 화면(`newyear/View.tsx`)에 감성적인 인사말 24개를 저마다 다른 영문 글꼴로 놓음. 정사각형 작은 그림으로 컴퓨터는 한 줄에 여섯, 휴대폰은 셋(`Looks`의 `small`). 도구의 `window.totlliz.draw` 둘째 값은 그림 높이(기본 315, 새 판에 다시 적용).
+- 사용자 요청: 글꼴이 없는 기기에서도 똑같이 보이게, 독특한 글꼴 더하기. 도구의 영문 글꼴 45가지를 모두 `public/totlliz/fonts/`에 싣고 기기에 깔린 글꼴(Times New Roman, Helvetica, Apple Chancery, Phosphate, Papyrus)은 쓰지 않는다. 그래서 이름도 실제 글꼴에 맞춰 Chancery(Quintessential), Inline(Bungee Inline), Almendra로 바꿈. 허가문은 `fonts/LICENSES.txt`.
+  - 새 글꼴은 `F` 맨 뒤에만 더한다(링크에 번호로 담김). 섞기는 `mx`(섞을 글꼴 수, 기본 25)로 전에 보낸 링크의 그림을 지킨다. 글꼴 파일은 1년 보관하므로 바꿀 때는 파일 이름을 바꾼다.
+  - 새해 인사는 30개, 글꼴 30가지.

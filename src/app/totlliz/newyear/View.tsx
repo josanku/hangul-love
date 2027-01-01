@@ -22,9 +22,9 @@ const GREETINGS: Look[] = [
   { text: "네가\n나의\n새해야", font: "Rye", col: 5, oh: 3 },
   { text: "다\n잘될 거야", font: "Oswald", ...UPRIGHT, col: 0, oh: 6 },
   { text: "좋은 일만\n가득하기를", font: "Cinzel", ...UPRIGHT, col: 4 },
-  { text: "보고 싶은\n얼굴\n꼭 만나요", font: "Papyrus", col: 2 },
-  { text: "너의 봄이\n되어 줄게", font: "Apple Chancery", col: 4, oh: 3 },
-  { text: "새날\n새 꿈\n새 마음", font: "Phosphate", ...UPRIGHT, col: 0 },
+  { text: "보고 싶은\n얼굴\n꼭 만나요", font: "Almendra", col: 2 },
+  { text: "너의 봄이\n되어 줄게", font: "Chancery", col: 4, oh: 3 },
+  { text: "새날\n새 꿈\n새 마음", font: "Inline", ...UPRIGHT, col: 0 },
   { text: "늘\n건강하세요", font: "Slab", ...UPRIGHT, col: 2, oh: 1 },
   { text: "함께라서\n고마워요", font: "Courier", col: 5, oh: 2 },
   { text: "소원\n이루세요", font: "Shade", col: 2 },
@@ -34,6 +34,12 @@ const GREETINGS: Look[] = [
   { text: "오늘도\n내일도\n행복", font: "Pixel", ...UPRIGHT, col: 5, oh: 6 },
   { text: "그대\n마음에\n해가 뜨길", font: "Blackletter", ...UPRIGHT, col: 3, ink: "#B0142B", oh: 6 },
   { text: "새해에는\n더 자주\n봐요", font: "Glitch", col: 4, oh: 5 },
+  { text: "너라는\n별을\n만난 해", font: "Codystar", ...UPRIGHT, col: 3, ink: "#1B3F94", oh: 6 },
+  { text: "달콤한\n새해\n보내요", font: "Candy", col: 2, oh: 2 },
+  { text: "몽글몽글\n설레는\n새해", font: "Bubbles", col: 5, oh: 1 },
+  { text: "힘차게\n달려요", font: "Faster", ...UPRIGHT, col: 0 },
+  { text: "내 마음\n활짝\n피어나", font: "Cherry", col: 4, oh: 5 },
+  { text: "추억은\n오래오래", font: "Rampart", ...UPRIGHT, col: 2, oh: 3 },
 ];
 
 export default function View() {
@@ -44,7 +50,7 @@ export default function View() {
   const looks = GREETINGS.map((l) => (who ? { ...l, text: `${who}\n${l.text}` } : l));
   return (
     <ThemePage id="newyear" title={ko ? "영문으로 한글 새해 인사 쓰기" : "New Year greetings in Hangul"}
-      lead={ko ? "마음에 드는 말과 글꼴을 고르세요. 영문 글꼴 24가지로 썼습니다. 아래 글자판에서 말과 모양을 바꿔 보낼 수 있습니다." : "24 greetings in 24 English fonts. Pick one, change it below, and send it."}>
+      lead={ko ? "마음에 드는 말과 글꼴을 고르세요. 영문 글꼴 30가지로 썼습니다. 아래 글자판에서 말과 모양을 바꿔 보낼 수 있습니다." : "30 greetings in 30 English fonts. Pick one, change it below, and send it."}>
       <div style={{ marginBottom: 14 }}>
         <NameField label={ko ? "받는 사람(선택)" : "To (optional)"} value={to} placeholder={ko ? "엄마" : "Emma"} onChange={setTo} />
       </div>
