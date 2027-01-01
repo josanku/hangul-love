@@ -392,7 +392,7 @@ for(const[id,all]of[['qa',0],['qb',1]])$(id).onclick=async e=>{const b=e.current
 $('copy').onclick=async e=>{const b=e.target,o='풀어 쓴 글 복사';try{await navigator.clipboard.writeText(spell().map(o=>o.t??(o.includes('\n')?o.replace(/[^\n]/g,''):o&&'   ')).join(''));b.textContent='복사했습니다'}catch(x){b.textContent='복사하지 못했습니다'}setTimeout(()=>b.textContent=o,1800)};
 // 한글.love: 쓴 말과 고른 모양까지 그대로 열리는 주소를 복사한다
 // 짧은 주소(hangul.love/t/…)를 만들지 못하면 내용이 다 담긴 긴 주소를 쓴다. 사파리는 누른 순간에 복사를 시작해야 하므로 약속(Promise)째 넘긴다
-const short=async()=>{const s=pack();try{const r=await fetch('/api/short',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({s,img:card()}),signal:AbortSignal.timeout(6000)}),{id}=await r.json();if(r.ok&&id)return'https://hangul.love/t/'+id}catch(e){}return'https://hangul.love/totlliz#s='+s};
+const short=async()=>{const s=pack();try{const r=await fetch('/api/short',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({s,img:card()}),signal:AbortSignal.timeout(6000)}),{id}=await r.json();if(r.ok&&id){const l=document.documentElement.lang||'ko';return'https://hangul.love/t/'+id+(l=='ko'?'':'?l='+l)}}catch(e){}return'https://hangul.love/totlliz#s='+s};
 // 휴대폰에서는 공유 창을 열고, 컴퓨터이거나 공유 창을 열 수 없으면 주소를 복사한다
 const send=async(b,p)=>{const o=b.dataset.o??=b.textContent,done=t=>{b.textContent=t;setTimeout(()=>b.textContent=o,1800)};
  if(touch&&navigator.share){try{await navigator.share({title:'토틀리즈 한글 TOTL LIZ',url:await p});return say('')}catch(e){if(e.name=='AbortError')return say('')}}

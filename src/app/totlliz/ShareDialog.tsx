@@ -8,7 +8,7 @@ import SnsLinks from "./SnsLinks";
 export type Work = { s: string; img: string; text: string; name: string; file: Blob };
 
 export default function ShareDialog({ work, gift, onClose }: { work: Work; gift?: string; onClose: () => void }) {
-  const { tt } = useLang();
+  const { lang, tt } = useLang();
   const t = tt;
   const box = useRef<HTMLDialogElement>(null);
   const [url, setUrl] = useState<string | null>(null);
@@ -24,6 +24,7 @@ export default function ShareDialog({ work, gift, onClose }: { work: Work; gift?
   // The link is made first, so that the buttons open at the moment they are pressed.
   useEffect(() => {
     let live = true;
+    const q = [gift && "g=1", lang !== "ko" && `l=${lang}`].filter(Boolean).join("&"); // the preview speaks the sender's language
     fetch("/api/short", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -32,9 +33,9 @@ export default function ShareDialog({ work, gift, onClose }: { work: Work; gift?
     })
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => null)
-      .then((d) => live && setUrl(d?.id ? `https://hangul.love/t/${d.id}${gift ? "?g=1" : ""}` : `https://hangul.love/totlliz#s=${work.s}`));
+      .then((d) => live && setUrl(d?.id ? `https://hangul.love/t/${d.id}${q && `?${q}`}` : `https://hangul.love/totlliz#s=${work.s}`));
     return () => { live = false; };
-  }, [work, gift]);
+  }, [work, gift, lang]);
 
   const picture = async () => {
     navigator.sendBeacon?.("/api/totlliz/event", JSON.stringify({ e: "share_sns", src: sessionStorage.getItem("hl.src") }));
