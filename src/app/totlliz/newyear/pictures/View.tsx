@@ -6,6 +6,7 @@ import { useLang } from "@/lib/i18n";
 import { NEW_YEAR } from "../../greetings";
 import Rights from "../../Rights";
 import SubNav from "../../SubNav";
+import { savePictureLink } from "../../photo";
 import { hit } from "../../themes";
 
 const small = { padding: "0.4em 0.8em", fontSize: "0.9rem" } as const;
@@ -37,7 +38,7 @@ export default function View() {
                 <div style={{ padding: "10px 12px 12px", display: "flex", flexDirection: "column", gap: 8, flex: 1, wordBreak: "keep-all" }}>
                   <span style={{ flex: 1 }}>{words}{!ko && <span style={{ display: "block", color: "var(--ink-soft)", fontSize: "0.85rem" }}>{tt("", l.en)}</span>}</span>
                   <span style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-                    <a href={src} download={`totlliz-newyear-${n}.jpg`} className="btn btn-primary" style={small} onClick={save}>{tt("내려받기", "Download")}</a>
+                    <a href={src} download={`totlliz-newyear-${n}.jpg`} className="btn btn-primary" style={small} onClick={(e) => { save(); savePictureLink(e); }}>{tt("내려받기", "Download")}</a>
                     <Link href={`/totlliz/newyear?n=${i + 1}`} className="btn btn-ghost" style={small}>{tt("바꿔 쓰기", "Edit")}</Link>
                     <Link href={`/totlliz/newyear/pictures/${i + 1}`} className="btn btn-ghost" style={small}>{tt("공유", "Share")}</Link>
                   </span>

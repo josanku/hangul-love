@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/lib/i18n";
 import { meaningOf } from "./meaning";
+import { download, isApple } from "./photo";
 import { hit, toolReady, type FilmFile, type Look } from "./themes";
 
 /**
@@ -58,19 +59,21 @@ export default function FilmDialog({ looks, fans, onClose }: { looks?: Look[]; /
     return () => { stop.abort(); if (url) URL.revokeObjectURL(url); };
   }, [looks, fans, ko]);
 
-  const save = () => {
+  const keep = () => {
     if (!film) return;
-    hit("save_film");
-    const a = document.createElement("a");
-    a.href = film.url;
-    a.download = film.name;
-    a.click();
+    download(film.file);
     setSaid(tt("동영상을 저장했습니다.", "Video saved."));
   };
   const share = async () => {
     if (!film) return;
     hit("save_film");
-    try { await navigator.share({ files: [film.file] }); } catch (e) { if ((e as Error).name !== "AbortError") save(); }
+    try { await navigator.share({ files: [film.file] }); } catch (e) { if ((e as Error).name !== "AbortError") keep(); }
+  };
+  // iPhone puts downloads in Files. Its system sheet has "Save Video", which goes to the photos.
+  const save = () => {
+    if (film?.sheet && isApple()) return share();
+    hit("save_film");
+    keep();
   };
 
   return (

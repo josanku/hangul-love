@@ -426,7 +426,8 @@ var told;function tell(){if(parent!=window&&told!==S.text){told=S.text;parent.po
  window.totlliz={in:{S,mk,fam,put,glyph,hue,rnd,layout,fresh:()=>cache={}},text:()=>S.text,mean:t=>{$('mean').hidden=!t;$('mean').textContent=t},draw:async(o,h=315,w0=600,sig=false)=>{const n=mk(o),[w,f]=fam(n.font);await Promise.allSettled(f.split(',').slice(0,-1).map(x=>document.fonts.load(`${w} 40px ${x}`,'TFOL')));const was={...S};cache={};try{Object.assign(S,n,{sig});return fitted(w0,h,0,w0/60).toDataURL('image/jpeg',.86)}finally{Object.assign(S,was);cache={}}},
  open:(o,a,b,quiet)=>{const w=top_();guest=true;if(w.location.hash.startsWith('#s=')||w.location.search)w.history.replaceState(w.history.state,'',w.location.pathname);Object.assign(S,mk(o));for(const[i,k]of[['t','text'],['size','size'],['amt','amt'],['mid','mid'],['up','up']])$(i).value=S[k];need();if(quiet)return;const t=$('t');t.focus({preventScroll:true});t.setSelectionRange(a,b)}}}
 window.claude?.use?.('downloads').then(d=>{if(!d)return;$('sl').hidden=$('sr').hidden=false;
- const put=async(b,name,ok)=>{try{await d.save({filename:name,data:b});say(ok)}catch(e){say('저장이 취소되었거나 되지 않았습니다. 다시 눌러 주세요.')}};
+ // 휴대폰에서는 내려받은 그림이 사진첩에 들어가지 않아, 품은 페이지의 사진 저장 창(PhotoDialog)에 넘긴다
+ const put=async(b,name,ok)=>{if(touch&&parent!=window){say('');return parent.postMessage({totlliz:'photo',file:b,name},location.origin)}try{await d.save({filename:name,data:b});say(ok)}catch(e){say('저장이 취소되었거나 되지 않았습니다. 다시 눌러 주세요.')}};
  $('save').onclick=async()=>{const[b,name]=await pic();put(await b,name,'')};
  // 공유 창을 열 수 없는 화면에서는 저장으로 이어 준다
  $('share').onclick=async()=>{const[b,name]=await pic(),blob=await b,f=new File([blob],name,{type:'image/png'});

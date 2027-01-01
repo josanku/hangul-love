@@ -6,6 +6,7 @@ import { NEW_YEAR } from "../../../greetings";
 import Rights from "../../../Rights";
 import SnsLinks from "../../../SnsLinks";
 import SubNav from "../../../SubNav";
+import { savePictureLink } from "../../../photo";
 import { hit } from "../../../themes";
 
 /** One New Year picture with its own address, so that a shared link shows this very picture. */
@@ -22,7 +23,7 @@ export default function One({ n }: { n: number }) {
         <h1 style={{ fontSize: "1.4rem", fontWeight: 800, margin: "14px 0 0", wordBreak: "keep-all" }}>{words}</h1>
         {!ko && <p style={{ margin: "2px 0 0", color: "var(--ink-soft)" }}>{tt("", l.en)}</p>}
         <div style={{ display: "flex", flexWrap: "wrap", gap: 10, margin: "14px 0 18px" }}>
-          <a href={src} download={`totlliz-newyear-${id}.jpg`} className="btn btn-primary" onClick={() => hit("save_picture")}>{tt("내려받기", "Download")}</a>
+          <a href={src} download={`totlliz-newyear-${id}.jpg`} className="btn btn-primary" onClick={(e) => { hit("save_picture"); savePictureLink(e); }}>{tt("내려받기", "Download")}</a>
           <Link href={`/totlliz/newyear?n=${n}`} className="btn btn-ghost">{tt("나도 작성해 보기", "Write my own")}</Link>
         </div>
         <SnsLinks url={`https://hangul.love${go(n)}`} words={l.text} />
