@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useLang } from "@/lib/i18n";
 
-/** Invites visitors to write a New Year greeting. Shown on the home page and the tool's first screen. */
+/** Invites visitors to write a New Year greeting. Shown on the home page. */
 export default function NewYearBanner() {
   const { tt } = useLang();
   return (

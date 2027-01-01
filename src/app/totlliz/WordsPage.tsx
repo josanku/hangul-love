@@ -24,11 +24,12 @@ export default function WordsPage({ id, groups, title, lead, children }: { id: T
   const means = useMeans();
   const [g, setG] = useState(0);
   const [at, setAt] = useState<number | null>(0);
+  const [open, setOpen] = useState(false);
   const { words } = groups[g];
   return (
     <ThemePage id={id} title={title} lead={lead}>
-      <Pills label={tt("단어 갈래", "Word groups")} items={groups.map((x) => tt(x.ko, x.en))} at={g} onPick={(i) => { setG(i); setAt(null); }} />
-      <Looks small looks={words.map(([w], i) => ({ text: twoLines(w), ...MORE[(i + g * 5) % MORE.length] }))} names={words.map(([w]) => w)} means={words.map(([, , , e]) => means(e))} notes={words.map(([, r, k]) => (ko ? `${r} · ${k}` : r))} chosen={at} onChoose={setAt} />
+      <Pills label={tt("단어 갈래", "Word groups")} items={groups.map((x) => tt(x.ko, x.en))} at={g} onPick={(i) => { setG(i); setAt(null); setOpen(true); }} />
+      <Looks small open={open} onOpen={setOpen} looks={words.map(([w], i) => ({ text: twoLines(w), ...MORE[(i + g * 5) % MORE.length] }))} names={words.map(([w]) => w)} means={words.map(([, , , e]) => means(e))} notes={words.map(([, r, k]) => (ko ? `${r} · ${k}` : r))} chosen={at} onChoose={setAt} />
       {children}
     </ThemePage>
   );

@@ -39,7 +39,7 @@ export default function Stage({ gift, fans }: { gift?: string; fans?: boolean })
 
   return (
     <section id="try" style={{ scrollMarginTop: 60 }}>
-      <FullFrame src="/totlliz/tool.html" title={tt("토틀리즈 한글 써 보기", "Try TOTL LIZ")} minHeight={1600} />
+      <FullFrame src="/totlliz/tool.html" title={tt("토틀리즈 한글 써 보기", "Try TOTL LIZ")} minHeight={1000} />
       {work && <ShareDialog work={work} gift={gift} onClose={() => setWork(null)} />}
       {film && <FilmDialog looks={film.looks} fans={fans} onClose={() => setFilm(null)} />}
       {draft && <PostDialog draft={draft} onClose={() => setDraft(null)} />}

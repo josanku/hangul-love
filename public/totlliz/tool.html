@@ -109,7 +109,7 @@ input[type=range]{width:170px;accent-color:#e0732f}
 .base .go{background:#ec7b34;border-color:#ec7b34;color:#15161a;font-weight:800}
 button:hover{text-decoration:underline}
 button.sw{width:44px;padding:0;background:var(--s);border-color:#8b8f99}button.sw[aria-pressed=true]{background:var(--s);border-color:#fff;outline:3px solid #fff;outline-offset:2px}
-#lookb{display:block;width:100%;min-height:54px;margin:0 0 16px;font-size:20px}#looks{margin:-4px 0 18px}#looks p{margin:0 0 10px;max-width:none}
+#how2{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}#how2 button{flex:1 1 240px;min-height:54px;font-size:20px}#optb::after,#tabb::after{content:" ▾"}#optb[aria-expanded=true]::after,#tabb[aria-expanded=true]::after{content:" ▴"}#opts{margin-top:18px}#sr{margin-bottom:16px}.more{padding-block:12px}#looks{margin:-4px 0 18px}#looks p{margin:0 0 10px;max-width:none}
 #lk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,calc(50% - 4px)),1fr));gap:8px;margin-bottom:10px}#lk button{padding:0;border:0;aspect-ratio:1;background:#2a2c33;overflow:hidden}#lk img{display:block;width:100%;height:100%}#lk button[aria-pressed=true]{outline:4px solid #ec7b34;outline-offset:1px}
 #col2 button{display:inline-flex;align-items:center;gap:8px}#col2 i{display:flex;gap:3px;padding:5px 6px;background:var(--s);border:1px solid #8b8f99}#col2 u{width:10px;height:10px;border-radius:50%;background:var(--s)}
 .own input{width:52px;height:44px;padding:0;border:1px solid #8b8f99;background:none;cursor:pointer;vertical-align:middle}
@@ -128,13 +128,13 @@ button.sw{width:44px;padding:0;background:var(--s);border-color:#8b8f99}button.s
 <textarea id="t" rows="3" aria-label="한글 입력" spellcheck="false">새해 복 많이 
 받으세요
 2027</textarea>
-<button id="lookb" class="go" aria-expanded="false" aria-controls="looks">모양 보고 고르기</button>
+<div id="how2"><button id="lookb" class="go" aria-expanded="false" aria-controls="looks">모양 보고 고르기</button><button id="optb" aria-expanded="false" aria-controls="opts">글꼴·색·모양 바꾸기</button></div>
 <div id="looks" hidden><p>지금 쓴 글을 여러 모양으로 그렸습니다. 마음에 드는 그림을 누르세요.</p><div id="lk" role="group" aria-label="모양 보고 고르기"></div><div class="r"><button id="lmore">다른 모양 더 보기</button><button id="lshut">닫기</button></div></div>
 <p id="tip">링크를 복사해 친구에게 보내 보세요.</p><div class="r" id="sh" role="group" aria-label="공유"><button id="link" class="go">현재 화면 공유</button><button id="site">토틀리즈 공유</button><button id="film" hidden>동영상 만들기</button><button id="sns" hidden>SNS에 올리기</button><button id="share">그림 공유</button><button id="post" hidden>모두에게 올리기</button></div>
+<div class="r" id="sr" hidden><b id="sl" hidden>저장</b><span class="r" id="shape" role="group" aria-label="그림 크기"></span><span class="r"><button id="save" class="go">PNG 저장</button></span></div>
 <div class="r" id="quiz" role="group" aria-label="영문 글자 복사"><span id="plain" dir="ltr"></span><button id="qa">영문만 복사</button><button id="qb">한글 정답까지 복사</button></div>
 <p id="msg" role="status" hidden></p>
-<div class="o"><span>전체</span><div class="r"><label>크게·작게 <input type="range" id="size" min="50" max="260" value="120"></label></div>
-<span id="sl" hidden>저장</span><div class="r" id="sr" hidden><span class="r" id="shape" role="group" aria-label="그림 크기"></span><span class="r"><button id="save" class="go">PNG 저장</button></span></div>
+<div class="o" id="opts" hidden><span>전체</span><div class="r"><label>크게·작게 <input type="range" id="size" min="50" max="260" value="120"></label></div>
 <span>배치</span><div class="r"><span class="r" id="lay" role="group" aria-label="배치"></span><label id="la">삐뚤기 <input type="range" id="amt" min="20" max="160" value="100"></label><label id="lm" hidden>풀기 <input type="range" id="mid" min="0" max="100" value="50"></label><label id="lu" hidden>한글처럼 <input type="range" id="up" min="0" max="100" value="65" aria-label="영문 세우기"> 영문처럼</label><button id="again">다시 놓기</button></div>
 <span>영문 글꼴</span><div class="r" id="fonts" role="group" aria-label="영문 글꼴"></div>
 <span>글꼴 섞기</span><div class="r" id="mf" role="group" aria-label="글꼴 섞기"></div>
@@ -151,14 +151,15 @@ button.sw{width:44px;padding:0;background:var(--s);border-color:#8b8f99}button.s
 <span>네모 ㅁ 모양</span><div class="r" id="sq" role="group" aria-label="네모 ㅁ 모양"></div>
 <span>아래 글</span><div class="r" role="group" aria-label="아래 글"><button id="cap">영문</button><button id="how">돌린 영문</button><button id="sig">바이라인</button><span class="r" id="one" role="group" aria-label="아래 글 줄 나누기"></span></div></div>
 </div>
-<div class="b floor"><h2>영문으로 풀어 쓰면</h2><div id="read"></div><button id="copy">풀어 쓴 글 복사</button></div>
+<div class="b more"><button id="tabb" aria-expanded="false" aria-controls="tabs">영문 풀이와 한글표 보기</button></div>
+<div id="tabs" hidden><div class="b floor"><h2>영문으로 풀어 쓰면</h2><div id="read"></div><button id="copy">풀어 쓴 글 복사</button></div>
 <div class="b"><h2>5×5 원세네 한글표</h2><p>원·하늘은 파랑, 세모·사람은 초록, 네모·땅은 빨강입니다. 한글 아래에 그 글자를 쓰는 영문을 놓았습니다.</p>
 <div class="g w" id="g0"></div>
 <h2 class="gap">ㅇㅎ ㅅㅈㅊ 차례</h2><p>같은 표를 뿌리가 같은 글자끼리 모아 닿소리와 홀소리로 늘어놓았습니다.</p>
 <div class="q" id="q1" role="group" aria-label="닿소리"></div><div class="q" id="q2" role="group" aria-label="홀소리"></div>
 <h2 class="gap">ㄱㄴㄷ 차례 한글표 5×5</h2><p>닿소리 14자와 홀소리 10자에 하늘(ㆍ)을 더해 25칸입니다. ‘바꾸기’가 있는 칸은 누르면 다른 영문으로 바뀌고, 위 글자에도 바로 반영됩니다.</p>
 <div class="g" id="g1"></div>
-<h2 class="gap">겹글자</h2><p>5×5 표의 글자를 겹쳐서 만듭니다.</p><div class="g" id="g2"></div></div>
+<h2 class="gap">겹글자</h2><p>5×5 표의 글자를 겹쳐서 만듭니다.</p><div class="g" id="g2"></div></div></div>
 <script>
 // 한글.love: 그림 저장을 브라우저 내려받기로 잇는다 (도구 본문은 원본 v38 그대로)
 window.claude={use:async n=>n==='downloads'?{save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}}:null};
@@ -185,6 +186,11 @@ const M={'ㄱ':[P(['L',2])],'ㄴ':[P(['L',0])],'ㄷ':[P(['U',1]),P(['C',0])],'�
 'ㅋ':[{d:'k',p:[['L',2],['I',1,.62]]},P(['K',0])],'ㅌ':[P(['E',0])],'ㅍ':[{d:'p',p:[['T',0,.8],['T',0,.8],['I',1,1.15]]},P(['P',1])],'ㅎ':[C(['T',2,.55],['O',0,.9])],'ㆍ':[P(['.',0]),P(['O',0,.35])],
 'ㅏ':[P(['T',3])],'ㅑ':[P(['F',0])],'ㅓ':[P(['T',1])],'ㅕ':[P(['F',2])],'ㅗ':[P(['T',2])],'ㅛ':[P(['F',3])],'ㅜ':[P(['T',0])],'ㅠ':[P(['F',1])],'ㅡ':[P(['I',1,1.15])],'ㅣ':[P(['I',0,1.1])],
 'ㅐ':[P(['H',0])]};
+// 옛 낱자의 짝. ㅿ은 세모 밑을 가로줄로 막고, ㆁ은 ㅇ에 꼭지를, ㆆ은 ㅇ에 가로줄을 얹는다(ㅎ에서 꼭지를 뺀 꼴). ㅸㅱㆄㅹᄛ은 아래에 작은 ㅇ을 단다
+Object.assign(M,{'ㅿ':[{d:'c',g:.02,p:[['V',2],['I',1,.95]]}],'ㆁ':[{d:'c',g:-.02,p:[['I',0,.4],['O',0,.9]]}],'ㆆ':[C(['I',1,.8],['O',0,.85])]});
+const LT={'ㅸ':'ㅂ','ㅱ':'ㅁ','ㆄ':'ㅍ','ㅹ':'ㅃ','ᄛ':'ㄹ'};
+// 첫가끝과 옛 낱자를 기본 낱자의 나열로 푼다(유니코드 이름에서 만든 표). 치두음과 정치음은 영문 짝이 없어 비워 두고, 그 글자는 고듬으로 쓴다
+const OJ=new Map();for(const[a,s]of[[0x1100,'ㄱ ㄱㄱ ㄴ ㄷ ㄷㄷ ㄹ ㅁ ㅂ ㅂㅂ ㅅ ㅅㅅ ㅇ ㅈ ㅈㅈ ㅊ ㅋ ㅌ ㅍ ㅎ'],[0x1113,'ㄴㄱ ㄴㄴ ㄴㄷ ㄴㅂ ㄷㄱ ㄹㄴ ㄹㄹ ㄹㅎ ᄛ ㅁㅂ ㅱ ㅂㄱ ㅂㄴ ㅂㄷ ㅂㅅ ㅂㅅㄱ ㅂㅅㄷ ㅂㅅㅂ ㅂㅅㅅ ㅂㅅㅈ ㅂㅈ ㅂㅊ ㅂㅌ ㅂㅍ ㅸ ㅹ ㅅㄱ ㅅㄴ ㅅㄷ ㅅㄹ ㅅㅁ ㅅㅂ ㅅㅂㄱ ㅅㅅㅅ ㅅㅇ ㅅㅈ ㅅㅊ ㅅㅋ ㅅㅌ ㅅㅍ ㅅㅎ     ㅿ ㅇㄱ ㅇㄷ ㅇㅁ ㅇㅂ ㅇㅅ ㅇㅿ ㅇㅇ ㅇㅈ ㅇㅊ ㅇㅌ ㅇㅍ ㆁ ㅈㅇ     ㅊㅋ ㅊㅎ   ㅍㅂ ㆄ ㅎㅎ ㆆ ㄱㄷ ㄴㅅ ㄴㅈ ㄴㅎ ㄷㄹ'],[0x1161,'ㅏ ㅐ ㅑ ㅑㅣ ㅓ ㅓㅣ ㅕ ㅕㅣ ㅗ ㅗㅏ ㅗㅐ ㅗㅣ ㅛ ㅜ ㅜㅓ ㅜㅓㅣ ㅜㅣ ㅠ ㅡ ㅡㅣ ㅣ ㅏㅗ ㅏㅜ ㅑㅗ ㅑㅛ ㅓㅗ ㅓㅜ ㅓㅡ ㅕㅗ ㅕㅜ ㅗㅓ ㅗㅓㅣ ㅗㅕㅣ ㅗㅗ ㅗㅜ ㅛㅑ ㅛㅑㅣ ㅛㅕ ㅛㅗ ㅛㅣ ㅜㅏ ㅜㅐ ㅜㅓㅡ ㅜㅕㅣ ㅜㅜ ㅠㅏ ㅠㅓ ㅠㅓㅣ ㅠㅕ ㅠㅕㅣ ㅠㅜ ㅠㅣ ㅡㅜ ㅡㅡ ㅡㅣㅜ ㅣㅏ ㅣㅑ ㅣㅗ ㅣㅜ ㅣㅡ ㅣㆍ ㆍ ㆍㅓ ㆍㅜ ㆍㅣ ㆍㆍ ㅏㅡ ㅑㅜ ㅕㅑ ㅗㅑ ㅗㅑㅣ'],[0x11a8,'ㄱ ㄱㄱ ㄱㅅ ㄴ ㄴㅈ ㄴㅎ ㄷ ㄹ ㄹㄱ ㄹㅁ ㄹㅂ ㄹㅅ ㄹㅌ ㄹㅍ ㄹㅎ ㅁ ㅂ ㅂㅅ ㅅ ㅅㅅ ㅇ ㅈ ㅊ ㅋ ㅌ ㅍ ㅎ ㄱㄹ ㄱㅅㄱ ㄴㄱ ㄴㄷ ㄴㅅ ㄴㅿ ㄴㅌ ㄷㄱ ㄷㄹ ㄹㄱㅅ ㄹㄴ ㄹㄷ ㄹㄷㅎ ㄹㄹ ㄹㅁㄱ ㄹㅁㅅ ㄹㅂㅅ ㄹㅂㅎ ㄹㅸ ㄹㅅㅅ ㄹㅿ ㄹㅋ ㄹㆆ ㅁㄱ ㅁㄹ ㅁㅂ ㅁㅅ ㅁㅅㅅ ㅁㅿ ㅁㅊ ㅁㅎ ㅱ ㅂㄹ ㅂㅍ ㅂㅎ ㅸ ㅅㄱ ㅅㄷ ㅅㄹ ㅅㅂ ㅿ ㅇㄱ ㅇㄱㄱ ㅇㅇ ㅇㅋ ㆁ ㆁㅅ ㆁㅿ ㅍㅂ ㆄ ㅎㄴ ㅎㄹ ㅎㅁ ㅎㅂ ㆆ ㄱㄴ ㄱㅂ ㄱㅊ ㄱㅋ ㄱㅎ ㄴㄴ'],[0xa960,'ㄷㅁ ㄷㅂ ㄷㅅ ㄷㅈ ㄹㄱ ㄹㄱㄱ ㄹㄷ ㄹㄷㄷ ㄹㅁ ㄹㅂ ㄹㅂㅂ ㄹㅸ ㄹㅅ ㄹㅈ ㄹㅋ ㅁㄱ ㅁㄷ ㅁㅅ ㅂㅅㅌ ㅂㅋ ㅂㅎ ㅅㅅㅂ ㅇㄹ ㅇㅎ ㅈㅈㅎ ㅌㅌ ㅍㅎ ㅎㅅ ㆆㆆ'],[0xd7b0,'ㅗㅕ ㅗㅗㅣ ㅛㅏ ㅛㅐ ㅛㅓ ㅜㅕ ㅜㅣㅣ ㅠㅐ ㅠㅗ ㅡㅏ ㅡㅓ ㅡㅓㅣ ㅡㅗ ㅣㅑㅗ ㅣㅑㅣ ㅣㅕ ㅣㅕㅣ ㅣㅗㅣ ㅣㅛ ㅣㅠ ㅣㅣ ㆍㅏ ㆍㅓㅣ'],[0xd7cb,'ㄴㄹ ㄴㅊ ㄷㄷ ㄷㄷㅂ ㄷㅂ ㄷㅅ ㄷㅅㄱ ㄷㅈ ㄷㅊ ㄷㅌ ㄹㄱㄱ ㄹㄱㅎ ㄹㄹㅋ ㄹㅁㅎ ㄹㅂㄷ ㄹㅂㅍ ㄹㆁ ㄹㆆㅎ ᄛ ㅁㄴ ㅁㄴㄴ ㅁㅁ ㅁㅂㅅ ㅁㅈ ㅂㄷ ㅂㄹㅍ ㅂㅁ ㅂㅂ ㅂㅅㄷ ㅂㅈ ㅂㅊ ㅅㅁ ㅅㅸ ㅅㅅㄱ ㅅㅅㄷ ㅅㅿ ㅅㅈ ㅅㅊ ㅅㅌ ㅅㅎ ㅿㅂ ㅿㅸ ㆁㅁ ㆁㅎ ㅈㅂ ㅈㅂㅂ ㅈㅈ ㅍㅅ ㅍㅌ'],[0x3165,'ㄴㄴ ㄴㄷ ㄴㅅ ㄴㅿ ㄹㄱㅅ ㄹㄷ ㄹㅂㅅ ㄹㅿ ㄹㆆ ㅁㅂ ㅁㅅ ㅁㅿ ㅱ ㅂㄱ ㅂㄷ ㅂㅅㄱ ㅂㅅㄷ ㅂㅈ ㅂㅌ ㅸ ㅹ ㅅㄱ ㅅㄴ ㅅㄷ ㅅㅂ ㅅㅈ ㅿ ㅇㅇ ㆁ ㆁㅅ ㆁㅿ ㆄ ㅎㅎ ㆆ ㅛㅑ ㅛㅑㅣ ㅛㅣ ㅠㅕ ㅠㅕㅣ ㅠㅣ ㆍ ㆍㅣ']])s.split(' ').forEach((x,i)=>x&&OJ.set(String.fromCharCode(a+i),x));
 // 예외 모양: S.ex 에 든 낱자만 기본 대신 이 모양으로 쓴다. d:'f' 위아래 가로줄 사이에 세로줄 둘
 const EX={'ㅆ':P(['W',2]),'ㅅ':P(['Y',2]),'ㅍ':{d:'f',p:[['I',1,1],['I',0,.6],['I',0,.6],['I',1,1]]},'ㅎ':C(['I',1,.45],['I',1,.8],['O',0,.8])};
 const X={'ㄲ':'ㄱㄱ','ㄸ':'ㄷㄷ','ㅃ':'ㅂㅂ','ㅆ':'ㅅㅅ','ㅉ':'ㅈㅈ','ㅒ':'ㅑㅣ','ㅔ':'ㅓㅣ','ㅖ':'ㅕㅣ','ㄳ':'ㄱㅅ','ㄵ':'ㄴㅈ','ㄶ':'ㄴㅎ','ㄺ':'ㄹㄱ','ㄻ':'ㄹㅁ','ㄼ':'ㄹㅂ','ㄽ':'ㄹㅅ','ㄾ':'ㄹㅌ','ㄿ':'ㄹㅍ','ㅀ':'ㄹㅎ','ㅄ':'ㅂㅅ'};
@@ -194,7 +200,7 @@ const G1=[...'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎㆍㅏㅑㅓㅕㅗㅛㅜ
 const COL={O:'#4b942c',Q:'#4b942c',T:'#74141f',F:'#3b8a3a',L:'#5aa9dc',V:'#9a3d72',W:'#9a3d72',Y:'#9a3d72',Z:'#3b8a3a',S:'#3b8a3a',N:'#3b8a3a',H:'#b8392b',K:'#17171a',U:'#17171a',C:'#17171a',D:'#17205f',M:'#17205f',I:'#17205f',A:'#17205f',B:'#17205f',E:'#df6f2b',P:'#df6f2b','.':'#b8392b'};
 // 원세네 하초빨: 원·하늘 파랑, 세모·사람 초록, 네모·땅 빨강
 const HB='#0095E0',HG='#00994D',HR='#E5202B',INK='#17171a';
-const root=j=>'ㅇㅎㆍ'.includes(j)?HB:'ㅅㅈㅊㅏㅑㅓㅕㅣㅐ'.includes(j)?HG:HR;
+const root=j=>'ㅇㅎㆍㆁㆆ'.includes(j)?HB:'ㅅㅈㅊㅿㅏㅑㅓㅕㅣㅐ'.includes(j)?HG:HR;
 const form=c=>'OQCSUDBP.'.includes(c)?HB:'AVKZMNWY'.includes(c)?HG:HR;
 // 그대로 쓴 영문과 숫자, 기호: 낱자가 없으므로 하초빨은 영문 꼴로, 첫가끝은 글자 차례대로 하늘색·초록·빨강을 돌려 쓰고, 색 묶음은 앞 글자와 다른 색을 고른다
 const lead=c=>{const n=c.charCodeAt(0),k=n-0xAC00;return k>=0&&k<11172?CH[k/588|0]:n>=0x1100&&n<0x1113?CH[n-0x1100]:/[\u1140\u113c-\u113f\u114e-\u1155ㅿ]/.test(c)?'ㅅ':/[\u1147\u114c\u1158\u1159ㆀㆁㆅㆆ]/.test(c)?'ㅇ':/[ㄱ-ㆍ]/.test(c)?c[0]:old(c)?'ㅁ':0};
@@ -203,7 +209,7 @@ const plainHue=p=>{const c=p.c.toUpperCase(),i=p.i??0,k=i%3,f=lead(c)?root((X[le
 const hue=p=>see(hue0(p)),hue0=p=>!p.j?plainHue(p):[root(p.j),form(p.c),p.c=='O'&&p.f?'#df6f2b':COL[p.c]||INK,S.ink,FAM[part(p)][0],shade(part(p),p.i),S.col>5?pal(part(p),p.i):0][Math.min(S.col,6)];
 // 첫가끝: 첫소리 하늘색, 가온소리 초록, 끝소리 빨강. 섞기는 같은 계열 안에서 고르되 이웃한 글자와 겹치지 않게 한다
 const FAM=[['#0095E0','#0067B8','#1B3F94','#35B4E8','#00A3C4'],['#00994D','#00703C','#5DAE2E','#12A583','#3F7D20'],['#E5202B','#B0142B','#F0563A','#E23E6D','#C93A1E']];
-const part=p=>p.f?2:/[ㅏ-ㅣ]/.test(p.j)?1:0;let mix={};
+const part=p=>p.f?2:p.v||/[ㅏ-ㅣ]/.test(p.j)?1:0;let mix={};
 const shade=(k,i)=>{if(i==null)return FAM[k][0];const m=mix[k+'_'+S.tone]??=[];while(m.length<=i){const n=m.length,r=rnd(n*3+k+S.tone*53,k*7+S.tone);m.push(n?(m[n-1]+1+(r*4|0))%5:r*5|0)}return FAM[k][m[i]]};
 // 색 묶음(S.col 6부터). 서울색은 서울시가 정한 해마다의 서울색(2024 스카이코랄, 2025 그린오로라, 2026 모닝옐로우, 2027 블룸레드)과 하늘색. 나머지는 눈으로 고른 색이다
 const PAL=[
@@ -257,7 +263,7 @@ const unpack=z=>{const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(ato
  for(const k of['ink','bg'])if(!/^#[0-9a-f]{6}$/i.test(n[k]))n[k]=BASE[k];n.text=n.text.slice(0,500);n.alt=Object.fromEntries(Object.entries(n.alt).filter(([j,v])=>M[j]&&[0,1,2,3].includes(v)));return n};
 let guest=false;try{const z=shared();if(z){load(unpack(z));guest=true}}catch(e){}
 if(!guest)try{const o=JSON.parse(localStorage.getItem('ymhg'));if(!first(o))load(o)}catch(e){}
-const own=e=>{if(!guest||e.type=='click'&&(!e.target.closest('button')||e.target.closest('#sh,#save,#copy,#lookb,#lmore,#lshut')))return;guest=false;const w=top_();w.history.replaceState(w.history.state,'',w.location.pathname);if(w!==window)w.postMessage({totlliz:'own'},location.origin)};
+const own=e=>{if(!guest||e.type=='click'&&(!e.target.closest('button')||e.target.closest('#sh,#save,#copy,#lookb,#optb,#tabb,#lmore,#lshut')))return;guest=false;const w=top_();w.history.replaceState(w.history.state,'',w.location.pathname);if(w!==window)w.postMessage({totlliz:'own'},location.origin)};
 addEventListener('click',own,true);addEventListener('input',own,true);
 {const w=top_(),h=()=>{if(shared())location.reload()};w.addEventListener('hashchange',h);addEventListener('pagehide',()=>w.removeEventListener('hashchange',h))}
 const g=$('cv').getContext('2d');let cache={};
@@ -288,6 +294,7 @@ const rMix=(n,v)=>{let k=rnd(1,v*13+2)*3|0;for(let i=1;i<=n;i++)k=(k+1+(rnd(i+1,
 const pick=(j,n)=>S.ex.includes(j)?EX[j]:j=='ㄹ'&&S.alt[j]==3?M[j][si<0?0:rMix(rAt(si)+(n|0),S.rv)]:j=='ㅅ'&&S.alt[j]==2?M[j][((si<0?0:sMix(sAt(si)+Math.floor(n??0),S.sv))+(n%1>0))%2]:M[j][(S.alt[j]|0)%M[j].length];
 function jamo(j,o){o??=j=='ㅅ'||j=='ㅆ'?sn++:j=='ㄹ'?rn++:0;const n=jam(j,o);if(M[j]||S.ex.includes(j)){const g='kpf'.includes(pick(j,o).d)?{}:0;n.a.forEach(p=>{p.j=j=='ㅆ'?'ㅅ':j;p.u=g})}return n}
 function jam(j,o){
+ if(LT[j])return col([sc(jamo(LT[j]),.8),sc(jamo('ㅇ'),.5)],.05);
  if(X[j]&&!S.ex.includes(j))return row([...X[j]].map((q,i)=>j=='ㅆ'?jamo(q,o+(i&&!S.ss?.5:0)):jamo(q)),.06);
  if(V2[j]){const[a,b]=V2[j];return row([col([jamo(a)]),jamo(b)],.08)}
  const s=pick(j,o),n=s.p.map(j=='ㆍ'?q=>{const e=eq;eq=false;const b=piece(q);eq=e;return b}:q=>piece(q));
@@ -296,7 +303,19 @@ function jam(j,o){
  if(s.d=='f')return col([n[0],row(n.slice(1,3),.2),n[3]],-.04);
  if(s.d=='p')return col([row(n.slice(0,2),-.04),n[2]],-.03);
  return row(n)}
-function syl(ch){sn=pn=rn=0;const n=ch.charCodeAt(0)-0xAC00;
+// 옛한글 온글자를 [첫소리들, 가온소리들, 끝소리들, 방점 수]로 나눈다. 영문 짝이 없는 낱자가 있으면 null
+function split(ch){if(!old(ch))return null;const r=['','','',0];for(const c of ch){const k=c.charCodeAt(0),n=k-0xAC00;
+  if(n>=0&&n<11172){const v=JU[(n%588)/28|0];r[0]+=CH[n/588|0];r[1]+=V2[v]||v;r[2]+=JO[n%28]}
+  else if(k==0x302e||k==0x302f)r[3]=k-0x302d;else if(k==0x115f||k==0x1160);
+  else{const x=OJ.get(c);if(!x)return null;r[k>0x3130&&k<0x3200?/[ㅏ-ㅣㆍ]/.test(x)?1:0:k<0x1160||k>=0xa960&&k<0xa97d?0:k<0x11a8||k>=0xd7b0&&k<0xd7c7?1:2]+=x}}
+ return r[0]||r[1]?r:null}
+function ol(ch,flat){const[a,v,f,d]=split(ch),cl=s=>row([...s].map(j=>jamo(j)),.06),vs=[...v].map(j=>{const n=j=='ㆍ'?big(jamo(j),.27):jamo(j);n.a.forEach(p=>p.v=1);return n}),lo=vs.filter((_,i)=>'ㅗㅛㅜㅠㅡㆍ'.includes(v[i])),hi=vs.filter((_,i)=>!'ㅗㅛㅜㅠㅡㆍ'.includes(v[i]));let b;
+ const I=a?[cl(a)]:[],e=f?sc(cl(f),.9):0;if(e)e.a.forEach(p=>p.f=1);
+ if(flat)b=row([...I,...vs,...(e?[e]:[])],.17);else{b=lo.length?col([...I,...lo.map(n=>sc(n,.9))]):I[0];if(hi.length)b=row([...(b?[b]:[]),...hi.map(n=>sc(n,lo.length?1.25:1))],.12);if(e)b=col([b,e],.13)}
+ if(d){const t=col(Array.from({length:d},()=>big(jamo('ㆍ'),.22)),.16);b=row([t,b],.16)}return b}
+// 점은 글꼴마다 크기가 달라, 작으면 보일 만큼 키운다
+const big=(n,w)=>{const k=Math.max(1,w/n.w);return{w:n.w*k,h:n.h*k,a:n.a.map(p=>({...p,s:p.s*k,x:p.x*k,y:p.y*k}))}};
+function syl(ch){sn=pn=rn=0;if(split(ch)&&!M[ch])return ol(ch);const n=ch.charCodeAt(0)-0xAC00;
  if(n<0||n>11171||isNaN(n))return M[ch]||X[ch]||V2[ch]?jamo(ch):old(ch)?whole(ch):piece([ch,0]);
  const c=CH[n/588|0],v=JU[(n%588)/28|0],f=JO[n%28];let b;const I=jamo(c);
  if(V2[v]){const[h,w]=V2[v];const L=col([I,sc(jamo(h),h=='ㅡ'?1:.85)]);b=row([L,sc(jamo(w),1.35)],.12)}
@@ -305,11 +324,11 @@ function syl(ch){sn=pn=rn=0;const n=ch.charCodeAt(0)-0xAC00;
  if(f){const e=sc(jamo(f),.9);e.a.forEach(p=>p.f=1);b=col([b,e],.13)}
  return b}
 // 풀어쓰기: 낱자를 옆으로 늘어놓고 밑줄을 맞춘다
-function lin(ch){sn=pn=rn=0;const n=ch.charCodeAt(0)-0xAC00;if(!(n>=0&&n<=11171))return syl(ch);
+function lin(ch){sn=pn=rn=0;if(split(ch)&&!M[ch])return ol(ch,1);const n=ch.charCodeAt(0)-0xAC00;if(!(n>=0&&n<=11171))return syl(ch);
  const f=JO[n%28],js=[CH[n/588|0],JU[(n%588)/28|0],...(f?[f]:[])].flatMap(j=>V2[j]?[...V2[j]]:[j]).map(j=>jamo(j)).map(b=>sc(b,Math.min(1,1.3/b.h)));if(f)js.at(-1).a.forEach(p=>p.f=1);
  const H=Math.max(1,...js.map(b=>b.h));let x=0,a=[];for(const b of js){a.push(...at(b,x,b.h<.8?H-.5-b.h/2:H-b.h));x+=b.w+.17}return{w:x-.17,h:H,a}}
 // 반쯤 풀어쓰기: 모아쓴 자리와 풀어쓴 자리 사이에 낱자를 놓는다 (S.mid 0 모아쓰기, 100 풀어쓰기)
-function half(ch,s){const A=syl(ch),B=lin(ch),k=s*(S.same?.42:.5);if(!/[가-힣]/.test(ch))return A;
+function half(ch,s){const A=syl(ch),B=lin(ch),k=s*(S.same?.42:.5);if(!/^[가-힣]$/.test(ch))return A;
  const q=S.same?1:Math.min(s/A.w,s/A.h,s*.62)/k,t=S.mid/100,m=(a,b)=>a+(b-a)*t,w=m(A.w*q,B.w),h=m(A.h*q,B.h);
  return{w,h,a:A.a.map((p,i)=>{const b=B.a[i];return{...p,s:m(p.s*q,b.s),x:w/2+m((p.x-A.w/2)*q,b.x-B.w/2),y:h/2+m((p.y-A.h/2)*q,b.y-B.h/2)}})}}
 const letters=(ch,i=-1)=>{si=i;const t=syl(ch).a.map(p=>p.c).join('');si=-1;return t};
@@ -401,7 +420,7 @@ function under(W,y,s,q=Math.max(14,Math.min(24,s*.15)),fit=S.one){const[w,f]=fam
 const sigH=W=>S.sig?(W<480?34:26):0;
 const sign=(x,W,y,q,m,two)=>{if(!S.sig)return;x.fillStyle=see('#d0d2d6',1.7);x.font=`400 ${q}px "Gothic A1",sans-serif`;x.textAlign='right';x.fillText($('by').textContent,W-m,y);x.textAlign='left';x.fillText($('at').textContent,m,two?y-q*1.4:y)};
 function layout(W,fs){let cut=0;const s=fs||Math.min(S.size,W<600?W*S.size/520:W-40),cap=s*.42,pad=Math.max(20,s*.3),lines=[];eq=S.same;
- const K=isK(),item=(ch,i)=>{si=i;if(K||old(ch)&&!M[ch]){const n=whole(ch),q=s*.84;n.a[0].i=i;return{n,sx:q,sy:q,w:n.w*q,h:n.h*q,i,han:true,ch}}const n=S.lay==2?lin(ch):S.lay>2?half(ch,s):syl(ch);n.a.forEach(p=>p.i=i);const han=/[가-힣ㄱ-ㅣㆍ]/.test(ch);let sx,sy,w;if(S.lay>1){sx=sy=s*(S.lay>2&&S.same?.42:.5);w=n.w*sx}else if(S.same||!han){sx=sy=cap*(S.same?1:1.08);w=n.w*sx;if(han&&!S.lay)w=Math.max(w,s*.84)}else{[sx,sy]=fit(n,s);w=S.lay?Math.max(n.w*sx,s*.6):s}return{n,sx,sy,w,h:n.h*sy,i,han,ch}};
+ const K=isK(),item=(ch,i)=>{si=i;if(K||old(ch)&&!M[ch]&&!split(ch)){const n=whole(ch),q=s*.84;n.a[0].i=i;return{n,sx:q,sy:q,w:n.w*q,h:n.h*q,i,han:true,ch}}const n=S.lay==2?lin(ch):S.lay>2?half(ch,s):syl(ch);n.a.forEach(p=>p.i=i);const han=old(ch)||/[가-힣ㄱ-ㅣㆍ]/.test(ch);let sx,sy,w;if(S.lay>1){sx=sy=s*(S.lay>2&&S.same?.42:.5);w=n.w*sx}else if(S.same||!han){sx=sy=cap*(S.same?1:1.08);w=n.w*sx;if(han&&!S.lay)w=Math.max(w,s*.84)}else{[sx,sy]=fit(n,s);w=S.lay?Math.max(n.w*sx,s*.6):s}return{n,sx,sy,w,h:n.h*sy,i,han,ch}};
  let i=0;const gap=s*(K?.02:S.lay==2?.24:.16),sp=s*.42;
  for(const para of S.text.split('\n')){let L=[],x=0;const push=()=>{lines.push({L,w:Math.max(0,x-gap)});L=[];x=0};
   for(const word of para.split(/(\s+)/)){if(!word)continue;if(!word.trim()){if(L.length)x+=sp*word.length;i+=word.length;continue}
@@ -480,7 +499,10 @@ async function looks(from=0){const run=++lrun,el=$('lk');if(!S.text.trim())retur
  for(let i=from;i<lks.length;i++){const u=await shot(lks[i]).catch(()=>'');if(run!=lrun)return;const b=el.children[i];let m=b.firstChild;if(!m){m=new Image;m.alt='';b.append(m)}m.src=u;await new Promise(r=>setTimeout(r))}}
 const lopen=on=>{$('looks').hidden=!on;$('lookb').setAttribute('aria-expanded',on);if(on)looks();else lrun++};
 function relook(){if($('looks').hidden)return;clearTimeout(lwait);lwait=setTimeout(looks,450)}
-$('lookb').onclick=()=>lopen($('looks').hidden);$('lshut').onclick=()=>lopen(false);
+$('lookb').onclick=()=>lopen($('looks').hidden);
+// 첫 화면은 그림과 글 칸만 보이게, 나머지는 누르면 펼친다
+for(const[b,x]of[['optb','opts'],['tabb','tabs']])$(b).onclick=()=>{const on=$(x).hidden;$(x).hidden=!on;$(b).setAttribute('aria-expanded',on)};
+$('lshut').onclick=()=>lopen(false);
 $('lmore').onclick=()=>{const n=lks.length;lks=[...lks,...(n<LK.length?LK.slice(n,n+12):Array.from({length:12},made))];looks(n)};
 $('lk').onclick=e=>{const i=[...$('lk').children].indexOf(e.target.closest('button'));if(i<0)return;Object.assign(S,look(lks[i]));for(const k of['amt','mid','up'])$(k).value=S[k];[...$('lk').children].forEach((b,n)=>b.setAttribute('aria-pressed',n==i));need();
  const w=top_(),f=w===window?0:frameElement.getBoundingClientRect().top;w.scrollTo({top:w.scrollY+f+$('wall').offsetTop-64,behavior:'smooth'})};
@@ -521,7 +543,7 @@ if(parent!=window){$('film').hidden=false;$('film').onclick=()=>{if(!S.text.trim
 // 지금 쓴 글을 품은 페이지에 알리면, 페이지가 방문자 언어로 뜻을 찾아 mean()으로 적어 준다
 var told;function tell(){if(parent!=window&&told!==S.text){told=S.text;parent.postMessage({totlliz:'text',text:S.text},location.origin)}}
 {const site=structuredClone(FIRST),mk=o=>({...structuredClone(site),...o,font:o.font?Math.max(0,F.findIndex(f=>f[0]==o.font)):site.font});
- window.totlliz={in:{S,mk,fam,put,glyph,hue,rnd,layout,see,chars,fresh:()=>cache={}},text:()=>S.text,mean:t=>{$('mean').hidden=!t;$('mean').textContent=t},draw:async(o,h=315,w0=600,sig=false)=>{const n=mk(o),[w,f]=fam(n.font,n.text);await Promise.allSettled(f.split(',').slice(0,-1).map(x=>document.fonts.load(`${w} 40px ${x}`,'TFOL')));const was={...S};cache={};try{Object.assign(S,n,{sig});return fitted(w0,h,0,w0/60).toDataURL('image/jpeg',.86)}finally{Object.assign(S,was);cache={}}},
+ window.totlliz={write:t=>{$('t').value=t;$('t').dispatchEvent(new Event('input',{bubbles:true}))},in:{S,mk,fam,put,glyph,hue,rnd,layout,see,chars,fresh:()=>cache={}},text:()=>S.text,mean:t=>{$('mean').hidden=!t;$('mean').textContent=t},draw:async(o,h=315,w0=600,sig=false)=>{const n=mk(o),[w,f]=fam(n.font,n.text);await Promise.allSettled(f.split(',').slice(0,-1).map(x=>document.fonts.load(`${w} 40px ${x}`,'TFOL')));const was={...S};cache={};try{Object.assign(S,n,{sig});return fitted(w0,h,0,w0/60).toDataURL('image/jpeg',.86)}finally{Object.assign(S,was);cache={}}},
  open:(o,a,b,quiet)=>{const w=top_();guest=true;if(w.location.hash.startsWith('#s=')||w.location.search)w.history.replaceState(w.history.state,'',w.location.pathname);Object.assign(S,mk(o));for(const[i,k]of[['t','text'],['size','size'],['amt','amt'],['mid','mid'],['up','up']])$(i).value=S[k];need();if(quiet)return;const t=$('t');t.focus({preventScroll:true});t.setSelectionRange(a,b)}}}
 window.claude?.use?.('downloads').then(d=>{if(!d)return;$('sl').hidden=$('sr').hidden=false;
  // 휴대폰에서는 내려받은 그림이 사진첩에 들어가지 않아, 품은 페이지의 사진 저장 창(PhotoDialog)에 넘긴다

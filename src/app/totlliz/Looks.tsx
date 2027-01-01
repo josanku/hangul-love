@@ -10,9 +10,10 @@ const MAX = 5; // the same as MAX in public/totlliz/film.js
 /**
  * Pictures of ready-made looks. Choosing one puts it in the tool below. While the visitor has not
  * changed it there, the tool keeps following the words typed on this page.
- * `small` shows many at once: square pictures, three in a row on a phone.
+ * `small` shows many at once: square pictures, three in a row on a phone. They stay folded behind a
+ * button until asked for (`open`, `onOpen`), so that the picture in the tool is not lost among them.
  */
-export default function Looks({ looks, names, means, notes, chosen, onChoose, min = 240, small }: { looks: Look[]; /** Written under the picture when it differs from the text, such as a word broken over two lines. */ names?: string[]; /** What each one says, in the visitor's language. */ means?: string[]; notes?: string[]; chosen: number | null; onChoose: (i: number) => void; min?: number; small?: boolean }) {
+export default function Looks({ looks, names, means, notes, chosen, onChoose, min = 240, small, open = true, onOpen }: { looks: Look[]; /** Written under the picture when it differs from the text, such as a word broken over two lines. */ names?: string[]; /** What each one says, in the visitor's language. */ means?: string[]; notes?: string[]; chosen: number | null; onChoose: (i: number) => void; min?: number; small?: boolean; open?: boolean; onOpen?: (on: boolean) => void }) {
   const [shots, setShots] = useState<Record<string, string>>({});
   const { tt } = useLang();
   const [picked, setPicked] = useState<string[] | null>(null); // looks going into one film, in order; null while not choosing
@@ -29,6 +30,7 @@ export default function Looks({ looks, names, means, notes, chosen, onChoose, mi
   }, []);
 
   useEffect(() => {
+    if (!open) return;
     let live = true;
     const id = setTimeout(async () => {
       const t = await toolReady();
@@ -39,7 +41,7 @@ export default function Looks({ looks, names, means, notes, chosen, onChoose, mi
       }
     }, 250);
     return () => { live = false; clearTimeout(id); };
-  }, [all, height]);
+  }, [all, height, open]);
 
   useEffect(() => {
     if (now === null) return;
@@ -69,7 +71,8 @@ export default function Looks({ looks, names, means, notes, chosen, onChoose, mi
 
   return (
     <>
-    {small && (
+    {onOpen && <button type="button" aria-expanded={open} className={`btn ${open ? "btn-ghost" : "btn-primary"}`} style={{ marginBottom: 12 }} onClick={() => { onOpen(!open); setPicked(null); }}>{open ? tt("그림 접기", "Hide the pictures") : tt("그림 {n}장 보고 고르기", "Choose from {n} pictures", { n: looks.length })}</button>}
+    {open && small && (
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", marginBottom: 10, ...(picked ? { position: "sticky", top: 64, zIndex: 5, padding: "10px 12px", border: "1px solid var(--line)", borderRadius: 12, background: "var(--paper)" } : {}) }}>
         {picked ? (
           <>
@@ -80,7 +83,7 @@ export default function Looks({ looks, names, means, notes, chosen, onChoose, mi
         ) : <button type="button" className="btn btn-ghost" style={pill} onClick={() => setPicked([])}>{tt("여러 장 골라 동영상 만들기", "Make a video from several pictures")}</button>}
       </div>
     )}
-    <div style={{ display: "grid", gridTemplateColumns: small ? "repeat(auto-fill, minmax(min(150px, calc((100% - 16px) / 3)), 1fr))" : `repeat(auto-fill, minmax(min(${min}px, calc(50% - 5px)), 1fr))`, gap: small ? 8 : 10 }}>
+    {open && <div style={{ display: "grid", gridTemplateColumns: small ? "repeat(auto-fill, minmax(min(150px, calc((100% - 16px) / 3)), 1fr))" : `repeat(auto-fill, minmax(min(${min}px, calc(50% - 5px)), 1fr))`, gap: small ? 8 : 10 }}>
       {looks.map((l, i) => (
         <button key={i} type="button" aria-pressed={picked ? picked.includes(keys[i]) : i === chosen} onClick={() => (picked ? pick(keys[i]) : choose(i))}
           style={{ position: "relative", outline: picked?.includes(keys[i]) ? "3px solid var(--accent)" : undefined, display: "flex", flexDirection: "column", alignItems: "stretch", padding: 0, border: "1px solid", borderColor: i === chosen ? "var(--ink)" : "var(--line)", borderRadius: 12, overflow: "hidden", background: "var(--paper)", color: "var(--ink)", cursor: "pointer", font: "inherit", textAlign: "left" }}>
@@ -96,7 +99,7 @@ export default function Looks({ looks, names, means, notes, chosen, onChoose, mi
           </span>
         </button>
       ))}
-    </div>
+    </div>}
     </>
   );
 }

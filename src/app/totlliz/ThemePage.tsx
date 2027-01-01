@@ -7,16 +7,18 @@ import { THEMES, hit, type Theme } from "./themes";
 import Rights from "./Rights";
 import Stage from "./Stage";
 import SubNav from "./SubNav";
-import { pill } from "./ui";
+import { h2, pill } from "./ui";
 
-/** Frame of a theme page: links to the other themes, its own examples, then the tool. */
+/** Frame of a theme page. The tool always stays on top; the themes and their examples come under it. */
 export default function ThemePage({ id, title, lead, gift, children }: { id: Theme; title: string; lead: string; gift?: string; children: ReactNode }) {
   const { tt } = useLang();
   useEffect(() => { hit(`page_${id}`); }, [id]);
   return (
     <>
       <SubNav />
-      <nav className="container" aria-label={tt("주제", "Themes")} style={{ display: "flex", flexWrap: "wrap", gap: 8, paddingBottom: 6 }}>
+      <Stage gift={gift} fans={id === "idol"} />
+      <nav className="container" aria-labelledby="themes" style={{ display: "flex", flexWrap: "wrap", gap: 8, paddingTop: 26, paddingBottom: 6 }}>
+        <h2 id="themes" style={{ ...h2, flex: "1 1 100%", margin: 0 }}>{tt("무엇을 써 볼까요?", "What will you write?")}</h2>
         {THEMES.map((x) => (
           <Link key={x.id} href={x.href} aria-current={x.id === id ? "page" : undefined} className={`btn ${x.id === id ? "btn-primary" : "btn-ghost"}`} style={pill}>{tt(x.ko, x.en)}</Link>
         ))}
@@ -26,7 +28,6 @@ export default function ThemePage({ id, title, lead, gift, children }: { id: The
         <p style={{ margin: "0 0 18px", maxWidth: 680, color: "var(--ink-soft)" }}>{lead}</p>
         {children}
       </div>
-      <Stage gift={gift} fans={id === "idol"} />
       <Rights />
     </>
   );

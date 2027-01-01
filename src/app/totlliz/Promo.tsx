@@ -7,7 +7,7 @@ import { THEMES, toolReady } from "./themes";
 import { h2 } from "./ui";
 import { useMeans } from "./useMeans";
 
-/** Doors to the four theme pages, each with one example drawn by the tool. */
+/** Doors to the theme pages, each with one example drawn by the tool. */
 export default function Promo() {
   const { tt } = useLang();
   const means = useMeans();
