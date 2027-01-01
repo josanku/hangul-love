@@ -18,6 +18,7 @@ const LINKS = [
 export default function Nav() {
   const { lang, setLang, tt } = useLang();
   const [open, setOpen] = useState(false);
+  const wide = ["ko", "ja", "zh"].includes(lang) ? 1000 : lang === "en" ? 1060 : 1181; // the menu's words are longer in the other languages
 
   return (
     <header
@@ -37,7 +38,7 @@ export default function Nav() {
         <Link
           href="/"
           onClick={() => setOpen(false)}
-          style={{ textDecoration: "none", fontWeight: 800, fontSize: "1.1rem", letterSpacing: "-0.01em", whiteSpace: "nowrap", display: "flex", alignItems: "center", gap: 8 }}
+          style={{ textDecoration: "none", fontWeight: 800, fontSize: "1.1rem", letterSpacing: "-0.01em", whiteSpace: "nowrap", flexShrink: 0, display: "flex", alignItems: "center", gap: 8 }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/hasattang.svg" alt="" width={30} height={30} style={{ display: "block" }} />
@@ -55,7 +56,7 @@ export default function Nav() {
             left: 0,
             right: 0,
             flexDirection: open ? "column" : "row",
-            gap: open ? 4 : 18,
+            gap: open ? 4 : lang === "fr" ? 12 : 18,
             padding: open ? 12 : 0,
             background: open ? "var(--paper)" : "transparent",
             borderBottom: open ? "1px solid var(--line)" : "none",
@@ -91,11 +92,11 @@ export default function Nav() {
       </div>
 
       <style>{`
-        @media (max-width: 1180px) {
+        @media (max-width: ${wide - 1}px) {
           .hl-nav { display: none; }
           .hl-burger { display: inline-flex !important; }
         }
-        @media (min-width: 1181px) {
+        @media (min-width: ${wide}px) {
           .hl-nav { display: flex !important; position: static !important; flex-direction: row !important; }
         }
       `}</style>
