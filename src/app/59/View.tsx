@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSyncExternalStore, type ReactNode } from "react";
 import { useLang } from "@/lib/i18n";
 import Glance from "./Glance";
-import { EARTH, Jamo, PERSON, SKY } from "./letters";
+import { EARTH, Jamo, PERSON, Shape, SKY } from "./letters";
 
 const h2 = { fontSize: "clamp(1.35rem, 4vw, 1.8rem)", fontWeight: 800, lineHeight: 1.3, margin: "0 0 8px", wordBreak: "keep-all" } as const;
 const soft = { margin: "0 0 16px", maxWidth: 680, color: "var(--ink-soft)", wordBreak: "keep-all" } as const;
@@ -12,19 +12,11 @@ const soft = { margin: "0 0 16px", maxWidth: 680, color: "var(--ink-soft)", word
 const sheet = { background: "#fff", color: "#111", border: "1px solid var(--line)", borderRadius: 14, padding: "20px 14px" } as const;
 const line = { display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: "18px clamp(14px, 4vw, 36px)" } as const;
 
-const SHAPES = [
-  <circle key="c" cx="50" cy="50" r="42" fill="none" stroke={SKY} strokeWidth="12" />,
-  <path key="t" d="M50 12 92 92H8Z" fill="none" stroke={PERSON} strokeWidth="12" />,
-  <path key="s" d="M10 10H90V90H10Z" fill="none" stroke={EARTH} strokeWidth="12" />,
-];
 const GROW = ["ㅇㅎ", "ㅅㅈㅊ", "ㅁㅂㅍ", "ㄴㄷㅌㄹ", "ㄱㅋ"];
 const MOVE = ["ㆍ", "ㅣㅏㅓㅑㅕ", "ㅡㅗㅜㅛㅠ"];
 const FIVE = ["ㅇㅅㅁㅂㅍ", "ㅎㅈㄴㄷㅌ", "ㆍㅊㄱㅋㄹ", "ㅣㅏㅓㅑㅕ", "ㅡㅗㅜㅛㅠ"];
 const BLOCKS: [string, string, string][] = [["ㄱㅏ", "가", "ga"], ["ㄱㅗ", "고", "go"], ["ㄱㅏㅇ", "강", "gang"], ["ㅎㅏㄴ", "한", "han"], ["ㄱㅡㄹ", "글", "geul"]];
 
-function Shape({ i, size = 72 }: { i: number; size?: number }) {
-  return <svg viewBox="0 0 100 100" aria-hidden="true" style={{ width: size, height: size, display: "block", flex: "none" }}>{SHAPES[i]}</svg>;
-}
 /** Each shape and the letter it turns into, always three side by side. */
 function Turn({ to }: { to: string }) {
   return (
@@ -77,8 +69,12 @@ export default function View() {
     <div className="container" style={{ maxWidth: 960, paddingTop: 32, paddingBottom: 24 }}>
       <h1 className="serif" style={{ fontSize: "clamp(2rem, 6vw, 3rem)", fontWeight: 800, lineHeight: 1.15, margin: "0 0 10px" }}>{tt("59초 한글", "Hangul in 59 seconds")}</h1>
       <p style={soft}>{tt("동그라미, 세모, 네모. 오징어 게임에서 많이 보셨지요? 이 셋에서 한글이 모두 나옵니다.", "Circle, triangle, square. You know them from Squid Game. All of Hangul grows from these three.")}</p>
-      <Film name={`shapes-${ko ? "ko" : "en"}-${phone ? "tall" : "wide"}`} tall={phone} label={tt("동그라미 세모 네모에서 한글까지 (한국어 자막, 소리 있음)", "From circle, triangle and square to Hangul (English captions, with sound)")} />
-      <p style={{ margin: "10px 0 0", color: "var(--ink-soft)", fontSize: "0.9rem" }}>{tt("2분 32초 · 소리가 나옵니다", "2 min 32 s · with sound")}</p>
+      <Film name={`fast-${ko ? "ko" : "en"}-${phone ? "tall" : "wide"}`} tall={phone} label={tt("59초 영상, 동그라미 세모 네모에서 한글까지 (한국어 자막, 소리 있음)", "59-second film: from circle, triangle and square to Hangul (English captions, with sound)")} />
+      <p style={{ margin: "10px 0 0", color: "var(--ink-soft)", fontSize: "0.9rem" }}>{tt("59초 · 소리가 나옵니다", "59 seconds · with sound")}</p>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 14 }}>
+        <a href="#slow" className="btn btn-primary">{tt("천천히 보기 · 2분 32초", "Watch it slowly · 2 min 32 s")}</a>
+        <Link href="/59/about" className="btn btn-ghost">{tt("59초 한글 소개", "About Hangul in 59 seconds")}</Link>
+      </div>
 
       <Part t={tt("이 셋이 그대로 한글입니다", "They are already Korean letters")} d={tt("ㅇ은 첫소리일 때 소리가 없고, 받침일 때 ng 소리가 납니다.", "ㅇ is silent at the start of a syllable and sounds like ng at the end.")}>
         <Turn to="ㅇㅅㅁ" />
@@ -132,7 +128,11 @@ export default function View() {
         <Glance />
       </Part>
 
-      <Part id="films" t={tt("59초 영상으로 보기", "Watch the 59-second films")} d={tt("앞의 영상은 소리 없이 홀소리의 짝을 찾고, 뒤의 영상은 소리와 함께 미소(miso)를 읽습니다.", "The first is silent: find the pairs of vowels. The second has sound and reads 미소(miso).")}>
+      <Part id="slow" t={tt("천천히 보기", "Watch it slowly")} d={tt("맨 위의 영상과 같은 차례를 2분 32초 동안 천천히 보여 줍니다. 소리가 나옵니다.", "The same lesson as the film at the top, at an easier pace: 2 min 32 s, with sound.")}>
+        <Film name={`shapes-${ko ? "ko" : "en"}-${phone ? "tall" : "wide"}`} tall={phone} label={tt("동그라미 세모 네모에서 한글까지 (한국어 자막, 소리 있음)", "From circle, triangle and square to Hangul (English captions, with sound)")} />
+      </Part>
+
+      <Part id="films" t={tt("다른 59초 영상", "More 59-second films")} d={tt("앞의 영상은 소리 없이 홀소리의 짝을 찾고, 뒤의 영상은 소리와 함께 미소(miso)를 읽습니다.", "The first is silent: find the pairs of vowels. The second has sound and reads 미소(miso).")}>
         <div style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))" }}>
           <Film name="vowels59" label={tt("59초 한글, 홀소리의 짝 (소리 없음, 영어 자막)", "Hangul in 59 seconds: pairs of vowels (silent, English captions)")} />
           <Film name="miso59" label={tt("59초 한글, 미소 읽기 (영어 자막, 소리 있음)", "Hangul in 59 seconds: reading 미소 (English captions, with sound)")} />

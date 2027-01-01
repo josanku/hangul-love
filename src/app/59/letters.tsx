@@ -47,3 +47,13 @@ export function Jamo({ k, size = 44 }: { k: string; size?: number }) {
     </span>
   );
 }
+
+const SHAPES = [
+  <circle key="c" cx="50" cy="50" r="42" fill="none" stroke={SKY} strokeWidth="12" />,
+  <path key="t" d="M50 12 92 92H8Z" fill="none" stroke={PERSON} strokeWidth="12" />,
+  <path key="s" d="M10 10H90V90H10Z" fill="none" stroke={EARTH} strokeWidth="12" />,
+];
+/** 0 circle (heaven), 1 triangle (human), 2 square (earth). */
+export function Shape({ i, size = 72 }: { i: number; size?: number }) {
+  return <svg viewBox="0 0 100 100" aria-hidden="true" style={{ width: size, height: size, display: "block", flex: "none" }}>{SHAPES[i]}</svg>;
+}

@@ -26,7 +26,7 @@ export default function Learn() {
         {T("learn.ashimeuTitle")}
       </h1>
       <p style={{ fontSize: "1.1rem", color: "var(--ink-soft)", marginBottom: 8 }}>{T("learn.ashimeuLead")}</p>
-      <p style={{ margin: "16px 0 0" }}><Link href="/59#films" className="btn btn-primary">{tt("59초 영상으로 보기", "Watch the 59-second films")}</Link></p>
+      <p style={{ margin: "16px 0 0" }}><Link href="/59" className="btn btn-primary">{tt("59초 영상으로 보기", "Watch the 59-second films")}</Link></p>
 
       {/* Three points */}
       <section style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fit, minmax(200px,1fr))", margin: "28px 0" }}>
