@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useSyncExternalStore, type ReactNode } from "react";
 import ShareFilm from "@/components/ShareFilm";
+import { front59, stay } from "@/lib/enPath";
 import { useLang } from "@/lib/i18n";
 import Glance from "./Glance";
 import { EARTH, Jamo, PERSON, Shape, SKY } from "./letters";
@@ -49,15 +51,16 @@ function Film({ name, label, tall = false }: { name: string; label: string; tall
     <video key={name} controls playsInline preload="none" poster={`/59/${name}.jpg`} src={`/59/${name}.mp4`} aria-label={label}
       onPlay={(e) => document.querySelectorAll("video").forEach((v) => { if (v !== e.currentTarget) v.pause(); })}
       style={{ display: "block", width: "100%", minWidth: 0, aspectRatio: tall ? "9 / 16" : "16 / 9", borderRadius: 14, border: "1px solid var(--line)", background: "#fff" }} />
-    <div style={{ marginTop: 8 }}><ShareFilm path="/59" title={label.replace(/\s*\([^)]*\)$/, "")} src={`/59/${name}.mp4`} tail={`${tt("59초 한글", "Hangul in 59 seconds")}\n#59초한글 #한글 #hangul`} /></div>
+    <div style={{ marginTop: 8 }}><ShareFilm path="/59/films" title={label.replace(/\s*\([^)]*\)$/, "")} src={`/59/${name}.mp4`} tail={`${tt("59초 한글", "Hangul in 59 seconds")}\n#59초한글 #한글 #hangul`} /></div>
     </div>
   );
 }
 
 /** From circle, triangle and square to reading a syllable, in the order the author gave. */
 export default function View() {
-  const { ko, tt } = useLang();
+  const { ko, lang, tt } = useLang();
   const phone = usePhone();
+  const here = usePathname() ?? "/";
   const book = ko ? "『한글정음』" : "HANGUL, The Cosmic Philosophy";
   const pages: [n: string, koPage: number, enPage: number, title: string][] = [
     ["01", 361, 407, tt("동그라미, 세모, 네모", "Circle, triangle, square")],
@@ -72,14 +75,15 @@ export default function View() {
   ];
   return (
     <div className="container" style={{ maxWidth: 960, paddingTop: 32, paddingBottom: 24 }}>
-      <h1 className="serif" style={{ fontSize: "clamp(2rem, 6vw, 3rem)", fontWeight: 800, lineHeight: 1.15, margin: "0 0 10px" }}>{tt("59초 한글", "Hangul in 59 seconds")}</h1>
+      <h1 className="serif" style={{ fontSize: "clamp(2rem, 6vw, 3rem)", fontWeight: 800, lineHeight: 1.15, margin: "0 0 10px" }}>{tt("59초 한글 영상과 한글표", "Hangul in 59 seconds: films and charts")}</h1>
       <p style={soft}>{tt("동그라미, 세모, 네모. 오징어 게임에서 많이 보셨지요? 이 셋에서 한글이 모두 나옵니다.", "Circle, triangle, square. You know them from Squid Game. All of Hangul grows from these three.")}</p>
       <h2 className="serif" style={h2}>{tt("1편 한글의 짜임 · 59초", "Part 1. How Hangul works · 59 sec")}</h2>
       <Film name={`fast-${ko ? "ko" : "en"}-${phone ? "tall" : "wide"}`} tall={phone} label={tt("59초 영상, 동그라미 세모 네모에서 한글까지 (한국어 자막, 소리 있음)", "59-second film: from circle, triangle and square to Hangul (English captions, with sound)")} />
       <p style={{ margin: "10px 0 0", color: "var(--ink-soft)", fontSize: "0.9rem" }}>{tt("소리가 나옵니다.", "With sound.")}</p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 14 }}>
         <a href="#slow" className="btn btn-primary">{tt("천천히 보기 · 2분 32초", "Watch it slowly · 2 min 32 s")}</a>
-        <Link href="/59/about" className="btn btn-ghost">{tt("59초 한글 소개", "About Hangul in 59 seconds")}</Link>
+        <a href={front59(lang)} className="btn btn-ghost">{tt("59한글 놀이", "Play 59 Hangul")}</a>
+        <Link href={stay(here, "/59/about")} className="btn btn-ghost">{tt("59한글 소개", "About 59 Hangul")}</Link>
       </div>
       <div style={{ display: "grid", gap: "30px 18px", gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))", marginTop: 34 }}>
         {([

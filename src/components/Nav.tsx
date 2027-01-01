@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { stay } from "@/lib/enPath";
+import { front59, stay } from "@/lib/enPath";
 import { LANGS, useLang, tr, type Lang } from "@/lib/i18n";
 
 const LINKS = [
@@ -69,16 +69,19 @@ export default function Nav() {
           }}
           className="hl-nav"
         >
-          {LINKS.map((l) => (
-            <Link
+          {LINKS.map((l) => {
+            const A = l.key === "nav.59" ? "a" : Link;
+            return (
+            <A
               key={l.href}
-              href={l.key === "nav.pulche" && lang !== "ko" ? `${l.href}?en` : stay(here, l.href)}
+              href={l.key === "nav.59" ? front59(lang) : l.key === "nav.pulche" && lang !== "ko" ? `${l.href}?en` : stay(here, l.href)}
               onClick={() => setOpen(false)}
               style={{ textDecoration: "none", whiteSpace: "nowrap", fontWeight: 600, padding: open ? "8px 4px" : 0 }}
             >
               {tr(l.key, lang)}
-            </Link>
-          ))}
+            </A>
+            );
+          })}
         </nav>
 
         <div style={{ marginInlineStart: "auto", display: "flex", gap: 8, alignItems: "center" }}>

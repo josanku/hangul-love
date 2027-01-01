@@ -1,5 +1,13 @@
 # WORKLOG — hangul.love
 
+## 2027-01-01 59한글 새 대문
+- `/59`(영어)와 `/59/ko`(한국어)는 따로 만든 한 파일짜리 화면. `public/59/index.html`, `ko.html`을 `next.config.ts`의 rewrites로 그대로 내보냄. React로 다시 쓰지 않음.
+- 새 판을 받으면 `node scripts/put59.mjs <사이트파일 폴더>`. 공통 서명(첫 화면에서만 보임), 방문 수, 주소가 언어를 정하는 것, `/59#films`와 `/59#slow`를 `/59/films`로 보내는 것만 더함. HTML을 손으로 고치지 않음.
+- 전의 59초 화면은 `/59/films`(`src/app/59/films`)로 옮김. `/en/59`는 `/59`로 보냄. 메뉴 링크는 `front59(lang)`.
+- `/59/about`은 새 소개 글(한국어 원문, 영어 옮김).
+- "거리에서 한글 찾기" 영상은 시험 자리에만 있음. 4편으로 내는 것은 사용자 답을 기다림. 공식 메뉴에 올리는 놀이도 사용자가 정함.
+- 실제 휴대폰에서는 아직 시험하지 않음(마이크, 녹화).
+
 ## 2027-01-01 검색과 AI 검색(SEO, GEO, AIO)
 - 사용자: "이 모든 페이지에 GEO를 적용해봐. GEO, SEO, AIO." 제목, 설명, 미리보기 그림, schema.org 정보를 `src/lib/seo.ts` 한곳에 모음. 새 화면을 만들면 `PAGES`에 한 줄, `page.tsx`에서 `meta()`와 `<PageData>`, `src/app/en/[[...path]]/page.tsx`에 한 줄.
 - 영어 주소 `/en/...`: 서버가 보내는 HTML부터 영어. 한국어 주소와 hreflang으로 서로 이음. 좋아요, 댓글, 방문 수는 두 주소가 함께 씀(`plain()`). 검색 로봇은 주소의 언어 그대로 봄(`firstLang()`).

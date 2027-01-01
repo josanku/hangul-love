@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { stay } from "@/lib/enPath";
+import { front59, stay } from "@/lib/enPath";
 import { useLang, tr } from "@/lib/i18n";
 import Signature from "./Signature";
 
@@ -22,7 +22,7 @@ export default function Footer() {
         <nav style={{ display: "flex", gap: 18, flexWrap: "wrap", fontSize: "0.9rem" }}>
           <Link href={stay(here, "/book")} style={{ textDecoration: "none" }}>{tr("nav.book", lang)}</Link>
           <Link href={stay(here, "/learn")} style={{ textDecoration: "none" }}>{tr("nav.learn", lang)}</Link>
-          <Link href={stay(here, "/59")} style={{ textDecoration: "none" }}>{tr("nav.59", lang)}</Link>
+          <a href={front59(lang)} style={{ textDecoration: "none" }}>{tr("nav.59", lang)}</a>
           <Link href={stay(here, "/ime")} style={{ textDecoration: "none" }}>{tr("nav.ime", lang)}</Link>
           <Link href={stay(here, "/art")} style={{ textDecoration: "none" }}>{tr("nav.art", lang)}</Link>
           <Link href={stay(here, "/totlliz")} style={{ textDecoration: "none" }}>{tr("nav.totlliz", lang)}</Link>

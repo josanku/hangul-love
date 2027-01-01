@@ -42,7 +42,7 @@ const lesson = (l: L, name: string, description: string, url: string, timeRequir
   teaches: l === "ko" ? "한글 낱자의 원리와 읽기" : "How Hangul letters are made and read", isAccessibleForFree: true, author: ME, ...(timeRequired && { timeRequired }),
 });
 
-// Names as on the page itself (src/app/59/View.tsx).
+// Names as on the page itself (src/app/59/films/View.tsx).
 const FILMS_59: [file: string, sec: number, name: Two, about: Two][] = [
   ["fast", 59, ["59초 한글", "Hangul in 59 seconds"], ["동그라미, 세모, 네모에서 한글까지 59초에 봅니다.", "From circle, triangle and square to Hangul in 59 seconds."]],
   ["read", 159, ["59초 한글 2편, 읽기 연습", "Hangul in 59 seconds, part 2: reading practice"], ["낱말을 먼저 읽고 답을 확인합니다.", "Read each word out loud, then check the answer."]],
@@ -76,16 +76,16 @@ export const PAGES: Record<string, Page> = {
     about: ["하늘(ㆍ), 사람(ㅣ), 땅(ㅡ) 세 점으로 한글의 원리를 배웁니다. 낱자를 눌러 글자를 만들어 보는 조합기가 있습니다.", "Learn the logic of the Korean alphabet from three marks: sky (ㆍ), person (ㅣ) and earth (ㅡ). Then put letters together in the builder."],
     img: PLAIN, data: (l) => [lesson(l, l === "ko" ? "ᄋᆞ시므로 한글 배우기" : "Learn Hangul with AhSiMeu", PAGES["/learn"].about[i(l)], "/learn")],
   },
-  "/59": {
-    title: ["59초 한글 · Hangul in 59 seconds", "Hangul in 59 seconds: learn to read Korean letters"],
+  "/59/films": {
+    title: ["59초 한글 영상과 한글표 · Hangul in 59 seconds", "Hangul in 59 seconds: free films and letter charts"],
     about: ["동그라미, 세모, 네모에서 시작해 한글 낱자를 모두 익히고 글자를 읽습니다. 5×5 한글표와 한눈표. Learn to read Hangul from a circle, a triangle and a square.", "Learn to read Hangul, the Korean alphabet, from a circle, a triangle and a square. Short free films, a 5×5 letter chart and a one-look table."],
     img: ["/59/miso59.jpg", 1280, 720],
-    data: (l) => [lesson(l, l === "ko" ? "59초 한글" : "Hangul in 59 seconds", PAGES["/59"].about[i(l)], "/59"),
-      ...FILMS_59.map(([f, sec, n, a]) => film(l, n[i(l)], a[i(l)], `/59/${f}-${l}-wide.mp4`, `/59/${f}-${l}-wide.jpg`, sec, at("/59", l)))],
+    data: (l) => [lesson(l, l === "ko" ? "59초 한글" : "Hangul in 59 seconds", PAGES["/59/films"].about[i(l)], "/59/films"),
+      ...FILMS_59.map(([f, sec, n, a]) => film(l, n[i(l)], a[i(l)], `/59/${f}-${l}-wide.mp4`, `/59/${f}-${l}-wide.jpg`, sec, at("/59/films", l)))],
   },
   "/59/about": {
-    title: ["59초 한글 소개 · About Hangul in 59 seconds", "About Hangul in 59 seconds"],
-    about: ["한글은 배우는 것이 아니라 깨우치는 것. 59초에 홀소리와 닿소리를 파악하고 59분 안에 읽는 것을 목표로 하는 프로그램입니다.", "Hangul is understood, not memorized. This program shows the vowels and consonants in 59 seconds and aims for reading within 59 minutes."],
+    title: ["59한글 소개 · About 59 Hangul", "About 59 Hangul: how Korean letters fit together"],
+    about: ["한글은 배우는 것이 아니라 깨우치는 것. 한글을 전혀 모르는 사람이 59초에 원리를 깨우치고, 59분이면 한국 거리를 읽게 되는 무료 놀이입니다.", "59 Hangul is a free game for people who know no Hangul. See how every letter is made in 59 seconds, then read the streets of Korea in 59 minutes."],
     img: ["/59/shapes-en-wide.jpg", 1920, 1080],
   },
   "/ime": {

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { stay } from "@/lib/enPath";
+import { front59, stay } from "@/lib/enPath";
 import { useLang, tr } from "@/lib/i18n";
 import { coverSrc } from "@/lib/bookPages";
 import NewYearBanner from "./totlliz/NewYearBanner";
@@ -36,7 +36,7 @@ export default function Home() {
           </p>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", marginTop: 32, flexWrap: "wrap" }}>
             <Link href={stay(here, "/book")} className="btn btn-primary">{T("home.readBook")}</Link>
-            <Link href={stay(here, "/59")} className="btn btn-ghost">{T("home.learn59")}</Link>
+            <a href={front59(lang)} className="btn btn-ghost">{T("home.learn59")}</a>
           </div>
         </div>
       </section>

@@ -2,7 +2,7 @@
 
 > A free site for reading, learning and enjoying Hangul, the Korean alphabet, by Hangul artist Jo SanKu (조산구). It holds two books on Hunminjeongeum, a 59-second way into the letters, an online keyboard for modern and old Hangul, generative Hangul art, and TOTL LIZ, a typeface and web tool that writes Hangul with turned and stacked English capital letters. It is a Social Value Creation project of Wehome (위홈), where Jo is CEO.
 
-Every page has a Korean address and an English one: https://hangul.love/59 and https://hangul.love/en/59. No sign-in is needed.
+Every page has a Korean address and an English one: https://hangul.love/learn and https://hangul.love/en/learn. No sign-in is needed.
 
 ## Key facts
 
@@ -13,8 +13,9 @@ Every page has a Korean address and an English one: https://hangul.love/59 and h
 
 ## Learn Hangul
 
-- [Hangul in 59 seconds](https://hangul.love/en/59): free films and charts that lead from a circle, a triangle and a square to reading syllables
-- [About Hangul in 59 seconds](https://hangul.love/en/59/about): letters in 59 seconds, reading within 59 minutes as the goal
+- [59 Hangul](https://hangul.love/59): a free game for people who know no Hangul. Tap a circle, a triangle and a square to make all 25 letters in 59 seconds, then twelve short levels lead to reading Korean street signs. Korean version: [59한글](https://hangul.love/59/ko)
+- [Hangul in 59 seconds, films and charts](https://hangul.love/en/59/films): free films and charts that lead from a circle, a triangle and a square to reading syllables
+- [About 59 Hangul](https://hangul.love/en/59/about): how the letters grow from three shapes, and what the game holds
 - [Learn Hangul, AhSiMeu](https://hangul.love/en/learn): three marks, sky, person and earth, with a letter builder
 - [Hangul keyboard](https://hangul.love/en/ime): type modern and 15th-century Hangul in the browser and copy it
 

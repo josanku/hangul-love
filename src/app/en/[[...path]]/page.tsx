@@ -15,7 +15,7 @@ import Vsearch from "@/app/search/View";
 import Vbook from "@/app/book/View";
 import Vbook_jeoma from "@/app/book/jeoma/View";
 import Vbook_contents from "@/app/book/contents/ContentsIndex";
-import V59 from "@/app/59/View";
+import V59_films from "@/app/59/films/View";
 import V59_about from "@/app/59/about/AboutView";
 import Vime from "@/app/ime/View";
 import Vwehome from "@/app/wehome/View";
@@ -46,7 +46,7 @@ const VIEWS: Record<string, ComponentType> = {
   "/book": Vbook,
   "/book/jeoma": Vbook_jeoma,
   "/book/contents": Vbook_contents,
-  "/59": V59,
+  "/59/films": V59_films,
   "/59/about": V59_about,
   "/ime": Vime,
   "/wehome": Vwehome,

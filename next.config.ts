@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
     const to = "https://www.hangulart.com/pulche";
     return [
       { source: "/pulche", destination: to, permanent: false },
+      { source: "/en/59", destination: "/59", permanent: false },
       { source: "/hansul", destination: "/onsul", permanent: false },
     ];
   },
@@ -16,6 +17,9 @@ const nextConfig: NextConfig = {
     // Serve the standalone p5.js art pieces (copied into public/gallery)
     return [
       { source: "/gallery/:file", destination: "/gallery/:file" },
+      // 59한글: self-contained pages, put there by scripts/put59.mjs
+      { source: "/59", destination: "/59/index.html" },
+      { source: "/59/ko", destination: "/59/ko.html" },
     ];
   },
 };
