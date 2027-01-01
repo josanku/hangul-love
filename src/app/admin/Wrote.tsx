@@ -7,7 +7,7 @@ type Data = { month: string; kinds: number; total: number; top: [string, number]
 const NAMES: Record<string, { title: string; of: string[] | Record<string, string> }> = {
   font: { title: "영문 글꼴", of: {} },
   col: { title: "색", of: ["하초빨 (한글 뿌리)", "하초빨 (영문 꼴)", "사진 색(예시)", "단일색", "첫가끝 하초빨", "첫가끝 하초빨 섞기", "한국 전통색", "단청색", "서울색", "여의도색", "BTS색", "블랙핑크색", "캔디색"] },
-  oh: { title: "동그라미 ㅇ", of: ["O", "미소", "하트", "꽃 하나", "전체 섞기", "꽃 여러 개", "태양"] },
+  oh: { title: "동그라미 ㅇ", of: ["O", "미소", "하트", "꽃 하나", "전체 섞기", "꽃 여러 개", "태양", "태극"] },
   tri: { title: "세모 ㅅ", of: ["그림 없음", "텐트", "트리", "고깔모자", "수박", "피자", "눈 덮인 산", "세모 섞기", "기도하는 손"] },
   sq: { title: "네모 ㅁ", of: ["그림 없음", "선물", "편지", "케이크", "식빵", "주사위", "텔레비전", "네모 섞기", "달러 지폐", "금고"] },
   lang: { title: "화면 언어", of: Object.fromEntries(LANGS) },

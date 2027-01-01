@@ -124,10 +124,13 @@ const PAL=[
  ['#111111','#FF5FA2','#F792BF','#2B2B2B','#E6337F'], // 블랙핑크색
  ['#FF4F9A','#25C4E8','#FFB300','#8E5BFF','#3CCB5A','#FF6B35']]; // 캔디색
 const FL=[[5,.6,.43,.43,'#FF8AC2',.3,'#FFC91F'],[14,.66,.36,.16,'#FFB81C',.42,'#6B3A1E'],[4,.52,.48,.48,'#34B3F1',.24,'#FFE27A'],[8,.62,.4,.25,'#B44BE0',.26,'#FFD23F'],[6,.56,.44,.36,'#FF5A3C',.26,'#2B1A1A'],[11,.64,.37,.17,'#5B6CF0',.32,'#FFD23F']];
+// 태극: 태극기 가운데처럼 깃발의 대각선(3:2)만큼 기울인다. 위가 빨강, 아래가 파랑
+const TG=['M-1 0A1 1 0 0 1 1 0A.5 .5 0 0 0 0 0A.5 .5 0 0 1-1 0Z','M1 0A1 1 0 0 1-1 0A.5 .5 0 0 0 0 0A.5 .5 0 0 1 1 0Z'];
 function icon(c,k,r,own,n){const f=(x,y,q)=>{c.beginPath();c.arc(x*r,y*r,q*r,0,7);c.fill()},mark=own?'#fff':INK;c.fillStyle=own||OHC[k-1];
  if(k==1){f(0,0,1);c.fillStyle=c.strokeStyle=mark;for(const x of[-.34,.34]){c.beginPath();c.ellipse(x*r,-.24*r,.11*r,.18*r,0,0,7);c.fill()}c.lineWidth=.13*r;c.lineCap='round';c.beginPath();c.arc(0,.02*r,.56*r,.18*Math.PI,.82*Math.PI);c.stroke()}
  else if(k==2){c.beginPath();c.moveTo(0,r);c.bezierCurveTo(-.6*r,.74*r,-1.07*r,.32*r,-1.07*r,-.27*r);c.bezierCurveTo(-1.07*r,-1.03*r,-.26*r,-1.14*r,0,-.56*r);c.bezierCurveTo(.26*r,-1.14*r,1.07*r,-1.03*r,1.07*r,-.27*r);c.bezierCurveTo(1.07*r,.32*r,.6*r,.74*r,0,r);c.fill()}
  else if(k==6){c.fillStyle=own||'#FF9100';for(let i=0;i<12;i++){const a=i/12*2*Math.PI,q=i%2?.98:1.1;c.beginPath();c.moveTo(Math.cos(a)*q*r,Math.sin(a)*q*r);for(const d of[-.2,.2])c.lineTo(Math.cos(a+d)*.74*r,Math.sin(a+d)*.74*r);c.fill()}c.fillStyle=own||'#FFD21F';f(0,0,.66)}
+ else if(k==7){c.save();c.rotate(Math.atan2(2,3));c.scale(r,r);if(own){c.beginPath();c.arc(0,0,1,0,7);c.fill();c.beginPath();c.arc(0,0,.88,0,7);c.clip();c.fillStyle='#fff'}else{c.fillStyle='#CD2E3A';c.fill(new Path2D(TG[0]));c.fillStyle='#0047A0'}c.fill(new Path2D(TG[1]));c.restore()}
  else{const[q,d,l,w,pc,m,mc]=FL[n%6];c.fillStyle=own||pc;for(let i=0;i<q;i++){const a=(i/q*2-.5)*Math.PI;c.beginPath();c.ellipse(Math.cos(a)*d*r,Math.sin(a)*d*r,l*r,w*r,a,0,7);c.fill()}f(0,0,.4);c.fillStyle=own?'#fff':mc;f(0,0,m)}}
 // 세모(ㅅ)와 네모(ㅁ) 자리에 넣는 그림. 가로세로 -1..1 안의 [색, 길, 무늬인가]. 무늬는 글자 색으로 쓸 때 희게 남긴다
 const dot=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;
@@ -155,9 +158,9 @@ const FAM=[['#0095E0','#0067B8','#1B3F94','#35B4E8','#00A3C4'],['#00994D','#0070
 const EG=['LOVE','HAPPY NEW\nYEAR 2027','I LOVE YOU','THANK YOU','SEOUL','HANGUL','PEACE','ABCDEF\nGHIJKL\nMNOPQR\nSTUVWX\nYZ'];
 const UI={shape:['화면대로','정사각형','핸드폰'],lay:['정자','삐뚤빼뚤','모아쓰기 (한글처럼)','모아쓰기, 삐뚤빼뚤'],mf:['하나로','영문 한 자마다','낱자마다'],fitm:['높이에 맞춰 늘리기','낱자 비율 그대로','모두 같은 크기'],av:['표에서 고른 대로','무작위로 섞기'],
 col:['단일색','하초빨 (한글 뿌리)','하초빨 (영문 꼴)','첫가끝 하초빨','첫가끝 하초빨 섞기','한국 전통색','단청색','서울색','여의도색','BTS색','블랙핑크색','캔디색'],
-oh:['ㅇ 그대로','미소','하트','태양','꽃 하나','꽃 여러 개 섞기','전체 섞기'],tri:['ㅅ 그대로','텐트','트리','고깔모자','수박','피자','눈 덮인 산','기도하는 손','세모 섞기'],sq:['ㅁ 그대로','선물','편지','케이크','식빵','주사위','텔레비전','달러 지폐','금고','네모 섞기'],ohc:['이모티콘 색','글자 색'],one:['줄마다','한 줄로']};
-const ORD={tri:[0,1,2,3,4,5,6,8,7],sq:[0,1,2,3,4,5,6,8,9,7]}; // 단추 차례. 7은 섞기라 번호를 바꾸지 않는다
-const MAX={shape:2,lay:3,mf:2,fitm:2,av:1,col:11,oh:6,tri:8,sq:9,ohc:1,one:1,font:F.length-1,size:260,amt:160,seed:997,tone:997,fs:997,as:997,fl:5},MIN={size:50,amt:20};
+oh:['ㅇ 그대로','미소','하트','태양','태극','꽃 하나','꽃 여러 개 섞기','전체 섞기'],tri:['ㅅ 그대로','텐트','트리','고깔모자','수박','피자','눈 덮인 산','기도하는 손','세모 섞기'],sq:['ㅁ 그대로','선물','편지','케이크','식빵','주사위','텔레비전','달러 지폐','금고','네모 섞기'],ohc:['이모티콘 색','글자 색'],one:['줄마다','한 줄로']};
+const ORD={oh:[0,1,2,3,7,4,5,6],tri:[0,1,2,3,4,5,6,8,7],sq:[0,1,2,3,4,5,6,8,9,7]}; // 단추 차례. 7은 섞기라 번호를 바꾸지 않는다
+const MAX={shape:2,lay:3,mf:2,fitm:2,av:1,col:11,oh:7,tri:8,sq:9,ohc:1,one:1,font:F.length-1,size:260,amt:160,seed:997,tone:997,fs:997,as:997,fl:5},MIN={size:50,amt:20};
 const BASE={text:$('t').value,font:0,lay:1,fitm:0,av:0,as:1,col:4,tone:1,amt:100,seed:1,cap:true,how:true,sig:true,one:0,shape:0,size:150,oh:0,tri:0,sq:0,ohc:0,fl:0,mf:0,fs:1,ink:'#000000',alt:{}};
 const S=structuredClone(BASE);
 const load=o=>{if(!o||typeof o!='object')return;for(const k in BASE)if(typeof o[k]==typeof BASE[k]&&o[k]!==null)S[k]=o[k];
@@ -198,7 +201,7 @@ const plainHue=p=>root(p.j);
 function put(c,p,x,y,sx,sy,ang=0,col=hue){const m=glyph(p.j,p.ft),z=100;c.save();c.translate(x,y);c.rotate(ang);
  const list=S.on&&p.c?p.j=='ㅅ'&&S.tri?TRI:p.j=='ㅁ'&&S.sq?SQ:p.j=='ㅇ'&&S.oh?1:0:0;
  if(list){const a=m.w*p.sx*sx/2,b=m.h*p.sy*sy/2,r=Math.min(Math.min(a,b)*1.15,Math.max(a,b)),own=S.ohc?col(p):0,n=p.o||0;
-  if(list==1){const k=S.oh==6?[1,2,3,4][n%4]:S.oh;icon(c,[0,1,2,6,3,3][k],r,own,S.oh==5?n:S.oh==6?n>>2:S.fl)}
+  if(list==1){const k=S.oh==6?[1,2,3,4,7][n%5]:S.oh;if(k==7)c.rotate(-ang);icon(c,[0,1,2,6,3,3,3,7][k],r,own,S.oh==5?n:S.oh==6?n/5|0:S.fl)}
   else{const q=list==TRI?S.tri:S.sq,k=q==7?n%list.length:q>7?q-2:q-1;c.rotate(p.r*Math.PI/2);sticker(c,list[k],r,own,list==TRI&&k==4)}
   c.restore();return}
  c.scale(p.sx*sx/z,p.sy*sy/z);c.rotate(p.r*Math.PI/2);if(p.f)c.scale(-1,1);c.font=`${m.em*z}px ${ff(p.ft)}`;c.fillStyle=col(p);c.textAlign='left';c.fillText(p.j,-m.x*z,-m.y*z);c.restore()}
@@ -273,7 +276,7 @@ $('inks').innerHTML=[['#000000','검정'],['#0095e0','파랑'],['#00994d','초�
 $('inks').onclick=e=>{const c=e.target.dataset?.c;if(c){S.ink=c;all()}};$('ink').oninput=e=>{S.ink=e.target.value;all()};
 $('fonts').innerHTML=F.map(f=>`<button><i style="font-family:${f[1]}">ㅅㄹㅇ</i>${f[0]}</button>`).join('');
 $('fonts').onclick=e=>{const i=[...$('fonts').children].indexOf(e.target.closest('button'));if(i>=0){S.font=i;S.mf=0;all()}};
-for(const k in UI){$(k).innerHTML=UI[k].map(t=>`<button>${t}</button>`).join('');$(k).onclick=e=>{const i=[...$(k).children].indexOf(e.target);if(i<0)return;const was=S[k];S[k]=ORD[k]?ORD[k][i]:i;if(was==S[k]&&(ORD[k]||k=='oh'&&i!=4))S[k]=0;if(k=='mf'&&i)next('fs');if(k=='av'&&i)next('as');if(k=='oh'&&i==4)S.fl=(S.fl+1+Math.floor(Math.random()*5))%6;all()}}
+for(const k in UI){$(k).innerHTML=UI[k].map(t=>`<button>${t}</button>`).join('');$(k).onclick=e=>{const i=[...$(k).children].indexOf(e.target);if(i<0)return;const was=S[k];S[k]=ORD[k]?ORD[k][i]:i;if(was==S[k]&&ORD[k]&&(k!='oh'||was!=4))S[k]=0;if(k=='mf'&&i)next('fs');if(k=='av'&&i)next('as');if(k=='oh'&&S.oh==4)S.fl=(S.fl+1+Math.floor(Math.random()*5))%6;all()}}
 for(const k of['cap','how','sig'])$(k).onclick=()=>{S[k]=!S[k];all()};
 $('again').onclick=()=>{next('seed');all()};$('remix').onclick=()=>{next('tone');all()};
 for(const k of['size','amt'])$(k).oninput=e=>{S[k]=+e.target.value;guest=false;draw();keep()};
