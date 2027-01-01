@@ -84,6 +84,11 @@ const FIRST: PromoPost[] = [
   { id: "yt-wide-newyear", src: "youtube", title: "가로 영상: 영어로 쓴 한글 새해 인사", url: "https://youtu.be/8NSVnRu3zug", day: "2027-01-01" },
   { id: "x-newyear", src: "x", title: "새해 인사", url: "https://x.com/JoSanKu/status/2138824537143955823", day: "2027-01-01" },
   { id: "fb-newyear", src: "facebook", title: "새해 인사", url: "https://www.facebook.com/josanku", day: "2027-01-01" },
+  { id: "x-oed", src: "x", title: "옥스퍼드 사전에 오른 한국말", url: "https://x.com/JoSanKu/status/2138837748979229129", day: "2027-01-01" },
+  { id: "x-bts", src: "x", title: "BTS에게 새해 인사", url: "https://x.com/JoSanKu/status/2138839224443183415", day: "2027-01-01" },
+  { id: "x-president", src: "x", title: "대통령께 보내는 응원", url: "https://x.com/JoSanKu/status/2138856914922709159", day: "2027-01-01" },
+  { id: "ig-hangulart", src: "instagram", title: "새해 인사 릴스 (@hangulart)", url: "https://www.instagram.com/p/Dho25pwC52n/", day: "2027-01-01" },
+  { id: "ig-josanku", src: "instagram", title: "새해 인사 릴스 (@jo.sanku)", url: "https://www.instagram.com/p/DhpAhnJAkgG/", day: "2027-01-01" },
   { id: "li-newyear", src: "linkedin", title: "새해 인사", url: "https://www.linkedin.com/feed/update/urn:li:share:7544589520575545344", day: "2027-01-01" },
 ];
 

@@ -10,6 +10,7 @@ import Films from "./Films";
 import Gallery from "./Gallery";
 import NewYearBanner from "./NewYearBanner";
 import Promo from "./Promo";
+import Quiz from "./Quiz";
 import Rights from "./Rights";
 import Stage from "./Stage";
 import SubNav from "./SubNav";
@@ -60,6 +61,10 @@ export default function TotllizView() {
       <section id="gallery" className="container" style={{ scrollMarginTop: 60, paddingTop: 36, paddingBottom: 40 }}>
         <h2 className="serif" style={{ fontSize: "1.6rem", fontWeight: 800, margin: "0 0 16px" }}>{tt("모두의 글자", "Everyone's letters")}</h2>
         <Gallery limit={6} />
+      </section>
+      <section className="container" style={{ paddingBottom: 40 }}>
+        <h2 className="serif" style={{ fontSize: "1.6rem", fontWeight: 800, margin: "0 0 16px" }}>{tt("이 영어, 다 읽히나요?", "Can you read all five?")}</h2>
+        <Quiz />
       </section>
       <section className="container" style={{ paddingBottom: 40 }}>
         <h2 className="serif" style={{ fontSize: "1.6rem", fontWeight: 800, margin: "0 0 16px" }}>{tt("20초 영상으로 보기", "See it in 20 seconds")}</h2>
