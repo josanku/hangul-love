@@ -1,5 +1,9 @@
 # WORKLOG — hangul.love
 
+## 2027-01-01 ᄋᆞ시므 서명과 새 위홈 로고
+- 모든 화면 맨 아래에 'ᄋᆞ시므 powered by 위홈'(`Signature.tsx`). 사용자: "위홈이 강조돼야 돼". ᄋᆞ시므는 hangulart.com/ahsimeu(영어 /en), 로고는 wehome.me로. 한글아트와 같은 모양(드라이브 ahsimeu-site-v2.zip).
+- 위홈 로고(`WehomeLogo.tsx`, `public/wehome/logo-*.svg`): 한국어는 여행 살다, 그 밖은 K-LIVE. `/wehome` 맨 위에도. 영상 끝의 로고는 그대로 K-LIVE(이미 새 로고).
+
 ## 2027-01-01 갤러리, 많이 쓴 말, 낱말 더하기, 소개 넓히기
 - 갤러리: 새로 올린 것/좋아요 많은 것(`/api/totlliz/posts?sort=likes`), 큰 그림, 카드마다 좋아요·공유하기·이어서 만들기. 차례 숫자는 좋아요가 1 이상일 때만. 좋아요는 한 주소에서 작품마다 1시간 5번까지.
 - 많이 쓴 말: `Popular.tsx`, `/api/totlliz/popular?lang=`. `wrote`가 화면 언어별로 따로 셈(`K.wroteIn`, 같은 사람의 같은 말은 1시간에 한 번). 우리가 견본으로 내놓은 말은 3번, 그 밖의 말은 10번부터 공개(이름이 드러나지 않게). 욕설과 긴 숫자는 거름. 이 칸을 만들기 전의 기록은 쓰지 않음. 모자라면 "모으는 중"이라고 씀.

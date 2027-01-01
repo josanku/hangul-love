@@ -170,3 +170,9 @@ html[lang] body [lang="ko"], html[lang] body [lang="ko"] * { word-break: keep-al
 .bx-thumbs img { width: 100%; aspect-ratio: 5 / 7; object-fit: cover; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
 .bx-thumbs .bx-o { justify-content: flex-start; margin-top: 2px; }
 @media (max-width: 760px) { .bx-list { columns: 1; } .bx-thumbs { grid-template-columns: repeat(2, 1fr); } }
+
+/* ᄋᆞ시므 signature in the footer */
+.sig svg:nth-child(1) { color: #0a3cff; }
+.sig svg:nth-child(2) { color: #12a552; }
+.sig svg:nth-child(3) { color: #e3200c; }
+@media (prefers-color-scheme: dark) { .sig svg:nth-child(n) { color: #fff; } }

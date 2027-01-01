@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import Community from "@/components/Community";
+import WehomeLogo from "@/components/WehomeLogo";
 import { useLang } from "@/lib/i18n";
 
 /**
@@ -62,6 +63,7 @@ export default function View() {
 
   return (
     <div className="container" style={{ maxWidth: 1000, paddingTop: 40, paddingBottom: 24 }}>
+      <a href="https://www.wehome.me" target="_blank" rel="noopener" style={{ display: "inline-block", marginBottom: 24 }}><WehomeLogo height={52} /></a>
       <h1 className="serif" style={{ fontSize: "clamp(2rem, 6vw, 3rem)", fontWeight: 800, lineHeight: 1.2, margin: "0 0 12px", wordBreak: "keep-all" }}>{tt("위홈은 왜 한글을 할까요?", "Why does Wehome work on Hangul?")}</h1>
       <p style={{ fontSize: "1.1rem", lineHeight: 1.8, maxWidth: 720, margin: "0 0 12px", wordBreak: "keep-all" }}>
         {tt("위홈은 여행자가 한국 사람처럼 살아 보게 하는 회사입니다. 한국에서 만나는 가장 한국다운 것이 한글이라고 생각해, 한글을 알리고 나누는 일을 함께합니다.", "Wehome helps travelers live in Korea the way Koreans do. Nothing is more Korean than Hangul, so Wehome also works to share it with the world.")}
