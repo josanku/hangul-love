@@ -24,6 +24,8 @@ export const K = {
   posts: `${P}t:posts`, // totlliz: list of post ids, newest first
   post: (id: string) => `${P}t:post:${id}`,
   postImg: (id: string) => `${P}t:img:${id}`,
+  proposals: `${P}prop:ids`, // list of proposal ids, newest first
+  proposal: (id: string) => `${P}prop:${id}`, // one proposal (expires after a year)
   reports: `${P}t:reports`, // hash: post id -> count
   events: `${P}t:events`, // hash: "YYYY-MM-DD|event" -> count (Korean day)
   commentList: (path: string) => `${P}comments:${encodeURIComponent(path)}`,

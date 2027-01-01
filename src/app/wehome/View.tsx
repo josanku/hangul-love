@@ -102,6 +102,7 @@ export default function View() {
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 14 }}>
         <a href="https://www.wehome.me" target="_blank" rel="noopener" className="btn btn-primary">{tt("위홈에서 머물 집 찾기", "Find a home on Wehome")}</a>
         <a href="https://www.wehome.me/about" target="_blank" rel="noopener" className="btn btn-ghost">{tt("위홈 더 알아보기", "More about Wehome")}</a>
+        <Link href="/propose" className="btn btn-ghost">{tt("협력 제안하기", "Propose a collaboration")}</Link>
       </div>
       <p style={{ margin: "18px 0 0", color: "var(--ink-soft)", fontSize: "0.9rem" }}>{tt("한글 프로젝트 문의", "Hangul project inquiries")}: <a href="mailto:hangul@wehome.me" style={{ textDecoration: "underline" }}>hangul@wehome.me</a></p>
 

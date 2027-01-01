@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Proposals from "./Proposals";
 import TotllizStats from "./TotllizStats";
 
 type Stats = {
@@ -70,6 +71,7 @@ export default function Admin() {
         <>
           <div style={{ fontSize: "0.85rem", color: "var(--ink-soft)", marginBottom: 16 }}>저장소: {stats.storage}</div>
 
+          <Proposals adminKey={okKey} />
           <TotllizStats adminKey={okKey} />
 
           <h2 className="serif" style={{ fontSize: "1.5rem", fontWeight: 800, margin: "8px 0 12px" }}>사이트 전체</h2>
