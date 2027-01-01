@@ -2,7 +2,7 @@
 // 모두 방문자의 브라우저 안에서 그리고 소리도 여기서 계산한다. 서버나 AI는 쓰지 않는다.
 // 도구(tool.html)가 window.totlliz.in 으로 내어 준 그리기 코드를 쓰므로, 도구에서 보던 모양 그대로 끝난다.
 {
-const {S,mk,fam,put,glyph,hue,rnd,layout,fresh}=totlliz.in,W=1080,H=1920,POSE=12,FPS=30,RATE=48000,INK='#17171a';
+const {S,mk,fam,put,glyph,hue,rnd,layout,see,fresh}=totlliz.in,W=1080,H=1920,POSE=12,FPS=30,RATE=48000,INK='#17171a';
 const MAX=5,LONG=21; // 이어 붙이는 그림 수와 그때의 길이(초)
 const E=[0,.34,.82,1.07,1]; // 손으로 돌리듯 네 장에 나누어 돌린다
 const AT=document.getElementById('at').textContent,BY=document.getElementById('by').textContent;
@@ -32,13 +32,13 @@ function plan(scenes){const n=scenes.length;let t=0;const ev=[];
   c.from=t;c.at=c.ps.map((_,k)=>t+10+Math.round(k*len/N));c.ps.forEach((q,k)=>ev.push([c.at[k]+2,q.p.c]));c.done=t+10+Math.round(len)+4;ev.push([c.done,'']);t=c.to=c.done+hold}
  return{end:t,ev}}
 
-function draw(g,scenes,f,by){const c=scenes.find(c=>f<c.to)??scenes.at(-1);g.setTransform(1,0,0,1,0,0);g.fillStyle='#fff';g.fillRect(0,0,W,H);g.textAlign='left';g.textBaseline='alphabetic';
+function draw(g,scenes,f,by){const c=scenes.find(c=>f<c.to)??scenes.at(-1);g.setTransform(1,0,0,1,0,0);g.fillStyle=c.set.bg;g.fillRect(0,0,W,H);g.textAlign='left';g.textBaseline='alphabetic';
  as(c.set,()=>c.ps.forEach((q,i)=>{const t=f-c.at[i],shiver=(rnd(i+1,(f/4|0)+3)-.5)*.03;
   if(t>=4){put(g,q.p,q.x,q.y,q.sx,q.sy,q.a+shiver);return}
   const e=t<0?0:E[t],mix=(a,b)=>a+(b-a)*e,a0=(rnd(i+1,3)-.5)*5,pop=t>0?1.07:1,[w,fm]=fam(q.p.ft),{m}=q;
   g.save();g.translate(mix(q.ex,q.x),mix(q.ey,q.y));g.rotate((mix(a0,near(a0,q.turn))+(t>0?(rnd(i+t*7,5)-.5)*6:0))*Math.PI/180);g.scale(mix(q.ez,q.zx)*pop/100,mix(q.ez,q.zy)*pop/100);
-  g.font=`${w} ${m.em*100}px ${fm}`;g.fillStyle=t>=2?hue(q.p):INK;g.fillText(q.p.c,-m.x*100,-m.y*100);g.restore()}));
- const line=(s,y,z,w,col)=>{if(!s)return;const fnt=()=>g.font=`${w} ${z}px "Gothic A1",sans-serif`;fnt();z*=Math.min(1,980/g.measureText(s).width);fnt();g.fillStyle=col;g.fillText(s,W/2,y)};
+  g.font=`${w} ${m.em*100}px ${fm}`;g.fillStyle=t>=2?hue(q.p):see(INK,4.5);g.fillText(q.p.c,-m.x*100,-m.y*100);g.restore()}));
+ const line=(s,y,z,w,col)=>{if(!s)return;const fnt=()=>g.font=`${w} ${z}px "Gothic A1",sans-serif`;fnt();z*=Math.min(1,980/g.measureText(s).width);fnt();g.fillStyle=as(c.set,()=>see(col,w==500&&z<30?2:4.5));g.fillText(s,W/2,y)};
  g.textAlign='center';if(f>=c.done){line(c.set.text.replace(/\s+/g,' ').trim(),1455,54,800,INK);line(c.cap,1525,42,500,'#55565c')}
  line(AT,1712,25,500,'#9a9da3');line(by,1750,25,500,'#9a9da3')}
 

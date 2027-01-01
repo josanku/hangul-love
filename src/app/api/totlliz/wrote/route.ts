@@ -16,7 +16,7 @@ export async function POST(req: Request) {
   const looks: string[] = [];
   if (FONT.test(b.font)) looks.push(`font|${b.font}`);
   if (LANG.test(b.lang)) looks.push(`lang|${b.lang}`);
-  for (const k of ["col", "oh", "tri", "sq"]) if (Number.isInteger(b[k]) && b[k] >= 0 && b[k] <= 12) looks.push(`${k}|${b[k]}`);
+  for (const k of ["col", "oh", "tri", "sq"]) if (Number.isInteger(b[k]) && b[k] >= 0 && b[k] <= (k === "col" ? 25 : 12)) looks.push(`${k}|${b[k]}`);
   await Promise.all([
     (await hcount(key)) < 20_000 ? hincr(key, text) : null,
     listPush(K.wroteLast, JSON.stringify({ text, ts: new Date().toISOString() }), 300),

@@ -6,7 +6,7 @@ type Tool = { text(): string; mean(s: string): void; draw(o: Look, height?: numb
 /** A short vertical film made in the visitor's own browser. `mute` when the browser could not add the sound. */
 export type FilmFile = { blob: Blob; name: string; mute: boolean; sec: number };
 
-// col: 0 root colors, 2 photo colors (no button any more), 4 by sound, 5 mixed, 6 traditional, 7 dancheong, 8 Seoul, 9 Yeouido, 10 BTS, 11 Blackpink, 12 candy.
+// col: 0 root colors, 2 photo colors (no button any more), 4 by sound, 5 mixed, 6 traditional, 7 dancheong, 8 Seoul, 9 Yeouido, 10 BTS, 11 Blackpink, 12 candy, 13-25 recent palettes that bring their own background (NEW in tool.html).
 // oh (circle ㅇ): 2 heart, 3 flower, 5 flowers, 6 sun, 7 taegeuk. tri (triangle ㅅ): 1 tent ... 6 mountain, 7 mixed, 8 praying hands. sq (square ㅁ): 1 gift ... 6 TV, 7 mixed, 8 dollar bill, 9 safe.
 const PLAIN = { lay: 0, same: false, oh: 0 } as const;
 export const STYLES: Omit<Look, "text">[] = [
