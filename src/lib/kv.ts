@@ -29,6 +29,9 @@ export const K = {
   filmVotes: `${P}film:votes`, // hash: "/59/fast-ko|like" (or sent, fast, hard …) -> count
   filmNotes: `${P}film:notes`, // list of one-line opinions (JSON), newest first
   rank59: (board: string) => `${P}59:rank:${board}`, // 59한글: list of places (JSON), one per person
+  join59: (what: string, id: string) => `${P}59:j:${what}:${id}`, // 59한글 members: m (member), id (who they are, hashed), ses, save, once (links)
+  mail59: `${P}59:mail`, // hash: member -> the day (number) their daily word began
+  mailed59: `${P}59:mailed`, // hash: member -> the last day a word was sent
   reports: `${P}t:reports`, // hash: post id -> count
   wrote: (month: string) => `${P}t:wrote:${month}`, // hash: words -> how many times they were saved, shared or copied
   wroteIn: (lang: string, month: string) => `${P}t:wrotein:${lang}:${month}`, // the same by page language ("all" too), one person once an hour
@@ -149,6 +152,19 @@ export async function strSetNew(key: string, value: string, ttl?: number): Promi
   if (mem.str.has(key)) return false;
   mem.str.set(key, value);
   return true;
+}
+
+/** Stores a value, over the old one, for that many seconds. */
+export async function strSet(key: string, value: string, ttl: number): Promise<void> {
+  const kv = await kvClient();
+  if (kv) await kv.set(key, value, { ex: ttl });
+  else mem.str.set(key, value);
+}
+
+/** Keeps a value that many seconds from now. */
+export async function keep(key: string, ttl: number): Promise<void> {
+  const kv = await kvClient();
+  if (kv) await kv.expire(key, ttl);
 }
 
 /** Values stored as JSON strings, in the order asked for. */
