@@ -73,8 +73,9 @@ const SONGS: { artist: [string, string]; songs: { file: string; /** Its name in 
   { artist: ["트레저", "TREASURE"], songs: [{ file: "song-treasure-nallina", test: "nanrina", name: ["난리나", "NALLY-NA"], year: 2026, wide: "2:17", tall: "0:38" }] },
   { artist: ["코르티스", "CORTIS"], songs: [{ file: "song-cortis-redred", test: "redred", name: ["REDRED", "REDRED"], year: 2026, wide: "2:25", tall: "0:40" }] },
 ];
-/** Short phrases heard in a drama, each with its episode on screen. No photos or logos here either. */
+/** Short phrases heard in a drama or a film (on: where it ran, empty for a film), each with its source on screen. No photos or logos here either. */
 const DRAMAS: { file: string; test: string; on: string; name: [string, string]; year: number; wide: string; tall: string }[] = [
+  { file: "drama-parasite", test: "parasite", on: "", name: ["기생충", "Parasite"], year: 2019, wide: "3:18", tall: "0:54" },
   { file: "drama-agentkim", test: "agentkim", on: "SBS", name: ["김부장", "Agent Kim Reactivated"], year: 2026, wide: "3:03", tall: "0:49" },
   { file: "drama-tantara", test: "tantara", on: "Netflix", name: ["천천히 강렬하게", "Tantara"], year: 2026, wide: "3:14", tall: "0:53" },
 ];
@@ -161,18 +162,18 @@ export default function View() {
         <a href={`${front59(lang)}#test`} className="btn btn-ghost">{tt("가수와 노래를 골라 읽기 시험 보기", "Pick an artist or a song and test your reading")}</a>
       </Part>
 
-      <Part id="dramas" t={tt("드라마 말로 한글 익히기", "Hangul from K-drama lines")} d={tt("드라마에 나온 짧은 말을 이야기를 따라가며 읽습니다.", "Follow the story and read short lines from a K-drama.")}>
+      <Part id="dramas" t={tt("드라마와 영화 말로 한글 익히기", "Hangul from K-drama and movie lines")} d={tt("드라마와 영화에 나온 짧은 말을 이야기를 따라가며 읽습니다.", "Follow the story and read short lines from K-dramas and films.")}>
         <div style={{ display: "grid", gap: "30px 18px", gridTemplateColumns: "repeat(auto-fill, minmax(min(340px, 100%), 1fr))" }}>
           {DRAMAS.map((s) => (
             <section key={s.file} style={{ minWidth: 0 }}>
               <h3 style={{ margin: "0 0 8px", fontSize: "1.15rem" }}>{ko ? s.name[0] : s.name[1]} · {phone ? s.tall : s.wide}</h3>
-              <Film name={`${s.file}-${ko ? "ko" : "en"}-${phone ? "tall" : "wide"}`} tall={phone} at="#dramas" tail="#한글 #hangul" label={ko ? `드라마 말로 한글 익히기: ${s.name[0]}` : `Hangul from K-drama lines: ${s.name[1]}`} />
-              <p style={{ ...soft, margin: "10px 0 0" }}>{ko ? `${s.on === "Netflix" ? "넷플릭스 시리즈" : `${s.on} 드라마`} 『${s.name[0]}』(${s.year})에 나온 말입니다.` : tt("", "Lines heard in “{show}” ({on}, {year}).", { show: s.name[1], on: s.on, year: s.year })}</p>
+              <Film name={`${s.file}-${ko ? "ko" : "en"}-${phone ? "tall" : "wide"}`} tall={phone} at="#dramas" tail="#한글 #hangul" label={ko ? `${s.on ? "드라마" : "영화"} 말로 한글 익히기: ${s.name[0]}` : `Hangul from ${s.on ? "K-drama" : "K-movie"} lines: ${s.name[1]}`} />
+              <p style={{ ...soft, margin: "10px 0 0" }}>{ko ? `${s.on === "Netflix" ? "넷플릭스 시리즈" : s.on ? `${s.on} 드라마` : "영화"} 『${s.name[0]}』(${s.year})에 나온 말입니다.` : !s.on ? tt("", "Lines heard in the film “{show}” ({year}).", { show: s.name[1], year: s.year }) : tt("", "Lines heard in “{show}” ({on}, {year}).", { show: s.name[1], on: s.on, year: s.year })}</p>
               <Tests read={s.test} />
             </section>
           ))}
         </div>
-        <p style={{ ...soft, margin: "14px 0", fontSize: "0.9rem" }}>{tt("드라마, 제작사, 방송사, 넷플릭스와 관계없는 영상입니다.", "Not affiliated with the dramas, their producers, broadcasters or Netflix.")}</p>
+        <p style={{ ...soft, margin: "14px 0", fontSize: "0.9rem" }}>{tt("드라마, 영화, 제작사, 배급사, 방송사, 넷플릭스와 관계없는 영상입니다.", "Not affiliated with these dramas and films, their producers, distributors, broadcasters or Netflix.")}</p>
         <a href={`${front59(lang)}#drama`} className="btn btn-ghost">{tt("드라마에서 자주 들리는 말 맞히기", "Play with lines you often hear in K-dramas")}</a>
       </Part>
 
