@@ -1,16 +1,29 @@
 import "server-only";
 import fs from "node:fs";
 import path from "node:path";
+import koCaptions from "@/content/captions/ko.json";
+import enCaptions from "@/content/captions/en.json";
 import { BOOK_TOTAL, TOC, type Lang } from "./bookPages";
 
 const DIR = path.join(process.cwd(), "src", "content", "pages");
 
 export function getPageText(lang: Lang, n: number): string {
   try {
-    return fs.readFileSync(path.join(DIR, lang, `p-${String(n).padStart(3, "0")}.txt`), "utf8");
+    return fs.readFileSync(path.join(DIR, lang, `p-${String(n).padStart(3, "0")}.txt`), "utf8").replace(/\uFFFC/g, "");
   } catch {
     return "";
   }
+}
+
+const CAPTIONS: Record<Lang, Record<string, string>> = { ko: koCaptions, en: enCaptions };
+
+/** What a picture page shows, in words. Empty for pages that are mostly text. */
+export const getPageCaption = (lang: Lang, n: number): string => CAPTIONS[lang][n] ?? "";
+
+/** One line on the page for search engines and screen readers: the caption, or else how the text begins. */
+export function pageSummary(lang: Lang, n: number, max = 160): string {
+  const s = [getPageCaption(lang, n), getPageText(lang, n)].join(" ").replace(/\s+/g, " ").trim();
+  return s.length > max ? `${s.slice(0, max - 1)}…` : s;
 }
 
 /** Which chapter a given page belongs to (by TOC start pages). */
@@ -33,7 +46,7 @@ function buildIndex(): IndexEntry[] {
   const idx: IndexEntry[] = [];
   (["ko", "en"] as Lang[]).forEach((lang) => {
     for (let n = 1; n <= BOOK_TOTAL[lang]; n++) {
-      const text = getPageText(lang, n);
+      const text = [getPageCaption(lang, n), getPageText(lang, n)].filter((s) => s.trim()).join("\n");
       if (text.trim()) idx.push({ lang, page: n, text, lower: text.toLowerCase() });
     }
   });

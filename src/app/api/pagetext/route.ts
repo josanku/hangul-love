@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { BOOK_TOTAL, type Lang } from "@/lib/bookPages";
-import { getPageText, chapterOfPage } from "@/lib/pageText";
+import { getPageCaption, getPageText, chapterOfPage } from "@/lib/pageText";
 
 export const runtime = "nodejs";
 
@@ -11,7 +11,7 @@ export async function GET(req: Request) {
   if ((lang !== "ko" && lang !== "en") || !Number.isInteger(n) || n < 1 || n > BOOK_TOTAL[lang as Lang]) {
     return NextResponse.json({ ok: false }, { status: 400 });
   }
-  const text = getPageText(lang as Lang, n);
+  const text = [getPageCaption(lang as Lang, n), getPageText(lang as Lang, n).trim()].filter(Boolean).join("\n\n");
   const ch = chapterOfPage(lang as Lang, n);
   return NextResponse.json({ ok: true, text, chapter: ch });
 }

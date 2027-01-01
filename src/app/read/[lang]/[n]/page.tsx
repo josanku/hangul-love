@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { BOOK_TOTAL, BOOK_TITLE, pageSrc, type Lang } from "@/lib/bookPages";
-import { getPageText, chapterOfPage } from "@/lib/pageText";
+import { getPageCaption, getPageText, pageSummary, chapterOfPage } from "@/lib/pageText";
 
 export function generateStaticParams() {
   const params: { lang: string; n: string }[] = [];
@@ -25,11 +25,14 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   if (!p) return {};
   const ch = chapterOfPage(p.lang, p.n);
   const title = `${BOOK_TITLE[p.lang]} — p.${p.n}${ch ? ` · ${p.lang === "ko" ? ch.koTitle : ch.enTitle}` : ""}`;
-  const text = getPageText(p.lang, p.n).replace(/\s+/g, " ").trim().slice(0, 160);
+  const description = pageSummary(p.lang, p.n) || title, url = `/read/${p.lang}/${p.n}`;
+  const image = { url: pageSrc(p.lang, p.n), width: 1000, height: 1400, alt: pageSummary(p.lang, p.n, 120) };
   return {
     title,
-    description: text || title,
-    alternates: { canonical: `/read/${p.lang}/${p.n}` },
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, type: "article", locale: p.lang === "ko" ? "ko_KR" : "en_US", images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [image.url] },
   };
 }
 
@@ -40,6 +43,7 @@ export default async function ReadTextPage({ params }: { params: Promise<{ lang:
 
   const total = BOOK_TOTAL[p.lang];
   const text = getPageText(p.lang, p.n);
+  const caption = getPageCaption(p.lang, p.n);
   const ch = chapterOfPage(p.lang, p.n);
   const chTitle = ch ? (p.lang === "ko" ? ch.koTitle : ch.enTitle) : "";
   const prev = p.n > 1 ? p.n - 1 : null;
@@ -47,8 +51,17 @@ export default async function ReadTextPage({ params }: { params: Promise<{ lang:
   const other: Lang = p.lang === "ko" ? "en" : "ko";
   const otherN = Math.min(BOOK_TOTAL[other], p.n);
 
+  const site = "https://hangul.love";
+  const data = {
+    "@context": "https://schema.org", "@type": "WebPage", url: `${site}/read/${p.lang}/${p.n}`, inLanguage: p.lang,
+    name: `${BOOK_TITLE[p.lang]} p.${p.n}${chTitle ? ` · ${chTitle}` : ""}`, description: pageSummary(p.lang, p.n),
+    isPartOf: { "@type": "Book", name: BOOK_TITLE[p.lang], inLanguage: p.lang, numberOfPages: total, isAccessibleForFree: true, url: `${site}/book`, author: { "@type": "Person", name: p.lang === "ko" ? "조산구" : "Jo Sanku" } },
+    primaryImageOfPage: { "@type": "ImageObject", contentUrl: site + pageSrc(p.lang, p.n), caption: pageSummary(p.lang, p.n, 300) },
+  };
+
   return (
-    <div className="container" style={{ padding: "24px 0 8px" }}>
+    <div className="container" lang={p.lang} style={{ paddingTop: 24, paddingBottom: 8 }}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />
       {/* Toolbar */}
       <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", marginBottom: 16 }}>
         <Link href="/book" style={{ textDecoration: "none", color: "var(--ink-soft)", fontWeight: 600 }}>← 책 / Books</Link>
@@ -65,7 +78,7 @@ export default async function ReadTextPage({ params }: { params: Promise<{ lang:
       <div style={{ display: "grid", gap: 28, gridTemplateColumns: "minmax(260px, 0.9fr) 1.1fr", alignItems: "start" }} className="hl-read-grid">
         <div style={{ position: "sticky", top: 74 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={pageSrc(p.lang, p.n)} alt={`${BOOK_TITLE[p.lang]} page ${p.n}`}
+          <img src={pageSrc(p.lang, p.n)} alt={`${BOOK_TITLE[p.lang]} p.${p.n}. ${pageSummary(p.lang, p.n, 200)}`}
             style={{ width: "100%", borderRadius: 6, boxShadow: "0 10px 34px rgba(0,0,0,0.16)", background: "#fff" }} />
         </div>
         <article>
@@ -75,10 +88,9 @@ export default async function ReadTextPage({ params }: { params: Promise<{ lang:
           <div style={{ color: "var(--ink-soft)", fontSize: "0.85rem", marginBottom: 16 }}>
             {BOOK_TITLE[p.lang]} · p.{p.n} / {total}
           </div>
-          {text.trim() ? (
-            <pre className="serif" style={{ whiteSpace: "pre-wrap", wordBreak: "break-word", fontFamily: "inherit", lineHeight: 1.85, fontSize: "1.02rem", margin: 0 }}>{text}</pre>
-          ) : (
-            <p style={{ color: "var(--ink-soft)" }}>이 페이지는 그림 위주로, 추출된 본문 텍스트가 없습니다. 왼쪽 이미지를 참고하세요.</p>
+          {caption && <p style={{ margin: "0 0 16px", lineHeight: 1.8, fontSize: "1.05rem", wordBreak: "keep-all" }}>{caption}</p>}
+          {text.trim() && (
+            <pre className="serif" style={{ whiteSpace: "pre-wrap", wordBreak: "break-word", fontFamily: "inherit", lineHeight: 1.85, fontSize: "1.02rem", margin: 0 }}>{text.trim()}</pre>
           )}
         </article>
       </div>

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { BOOK_TOTAL, type Lang } from "@/lib/bookPages";
+import { BOOK_TOTAL, type Lang, pageSrc } from "@/lib/bookPages";
 import { NEW_YEAR } from "./totlliz/greetings";
 import { CHAPTERS } from "@/lib/chapters";
 
@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (let n = 1; n <= BOOK_TOTAL[lang]; n++) {
       readPages.push({
         url: `${BASE}/read/${lang}/${n}`,
+        images: [BASE + pageSrc(lang, n)],
         changeFrequency: "yearly",
         priority: 0.5,
       });
