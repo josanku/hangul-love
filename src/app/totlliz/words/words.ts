@@ -2,7 +2,7 @@ import { type Group } from "../WordsPage";
 
 export const WORDS: Group[] = [
   { ko: "마음", en: "Feelings", words: [
-    ["사랑해", "saranghae", "좋아하는 마음", "I love you"], ["고마워", "gomawo", "감사하는 마음", "thank you"],
+    ["사랑해", "saranghae", "좋아하는 마음", "I love you"], ["사랑", "sarang", "아끼고 위하는 마음", "love"], ["고마워", "gomawo", "감사하는 마음", "thank you"],
     ["보고 싶어", "bogo sipeo", "그리운 마음", "I miss you"], ["행복", "haengbok", "기쁘고 넉넉함", "happiness"],
     ["힘내", "himnae", "기운을 북돋는 말", "cheer up"], ["괜찮아", "gwaenchana", "달래는 말", "it's okay"],
     ["설렘", "seollem", "두근거리는 마음", "a fluttering heart"], ["정", "jeong", "오래 쌓인 따뜻한 마음", "deep affection"]] },
@@ -30,6 +30,22 @@ export const WORDS: Group[] = [
     ["예뻐", "yeppeo", "고울 때", "so pretty"], ["멋있어", "meosisseo", "근사할 때", "so cool"],
     ["맛있어", "masisseo", "입에 맞을 때", "delicious"], ["잘했어", "jalhaesseo", "칭찬할 때", "well done"],
     ["어서 와", "eoseo wa", "반갑게 맞을 때", "come on in, welcome"], ["약속", "yaksok", "새끼손가락을 걸며", "promise"]] },
+  { ko: "유행어", en: "Slang", words: [
+    ["화이팅", "hwaiting", "힘내라는 말", "you can do it"], ["대박", "daebak", "아주 좋은 일", "jackpot, awesome"],
+    ["꿀잼", "kkuljaem", "아주 재미있음", "so much fun"], ["심쿵", "simkung", "가슴이 쿵 내려앉을 만큼 설렘", "my heart skipped a beat"],
+    ["최애", "choeae", "가장 좋아하는 사람", "my number one favorite"], ["케미", "kemi", "둘이 잘 어울림", "chemistry between two people"],
+    ["눈치", "nunchi", "남의 마음을 얼른 알아차림", "reading the room"], ["소확행", "sohwakhaeng", "작지만 확실한 행복", "small but certain happiness"],
+    ["갓생", "gatsaeng", "하루하루 부지런히 사는 삶", "living your best, most diligent life"], ["불금", "bulgeum", "신나는 금요일 밤", "Friday night fun"],
+    ["애교", "aegyo", "귀여운 몸짓과 말", "cute charm"], ["막내", "maknae", "가장 어린 사람", "the youngest"],
+    ["먹방", "mukbang", "먹는 방송", "eating show"]] },
+  { ko: "먹거리", en: "Food", words: [
+    ["김치", "kimchi", "소금에 절여 익힌 채소", "fermented vegetables"], ["김밥", "kimbap", "밥을 김에 만 것", "rice rolled in seaweed"],
+    ["떡볶이", "tteokbokki", "매콤한 떡", "spicy rice cakes"], ["라면", "ramyeon", "한국식 즉석 국수", "Korean instant noodles"],
+    ["비빔밥", "bibimbap", "밥에 나물과 고추장을 비빈 것", "rice mixed with vegetables"], ["불고기", "bulgogi", "양념한 고기", "marinated grilled beef"],
+    ["삼겹살", "samgyeopsal", "구워 먹는 뱃살", "grilled pork belly"], ["치맥", "chimaek", "치킨과 맥주", "fried chicken and beer"],
+    ["냉면", "naengmyeon", "차갑게 먹는 국수", "cold noodles"], ["만두", "mandu", "소를 넣어 빚은 것", "dumplings"],
+    ["호떡", "hotteok", "속에 설탕을 넣은 부침", "sweet filled pancake"], ["붕어빵", "bungeoppang", "붕어 모양 팥빵", "fish-shaped pastry with red bean"],
+    ["빙수", "bingsu", "간 얼음에 팥과 과일", "shaved-ice dessert"], ["달고나", "dalgona", "설탕 과자", "honeycomb candy"]] },
   { ko: "인사", en: "Greetings", words: [
     ["안녕", "annyeong", "만날 때와 헤어질 때", "hi, bye"], ["반가워", "bangawo", "만나서 기쁠 때", "nice to meet you"],
     ["잘 자", "jal ja", "밤 인사", "good night"], ["축하해", "chukhahae", "기쁜 일이 있을 때", "congratulations"],
