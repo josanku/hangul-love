@@ -67,7 +67,7 @@ function Row({
 }
 
 export default function JamoBuilder() {
-  const { lang } = useLang();
+  const { tt } = useLang();
   const [cho, setCho] = useState("ㅎ");
   const [jung, setJung] = useState("ㅏ");
   const [jong, setJong] = useState("ㄴ");
@@ -89,15 +89,13 @@ export default function JamoBuilder() {
           {syllable || "?"}
         </div>
         <div style={{ flex: 1, minWidth: 260 }}>
-          <Row label={lang === "ko" ? "첫소리 (닿소리)" : "Initial (consonant)"} items={CHO} value={cho} onPick={setCho} />
-          <Row label={lang === "ko" ? "가운뎃소리 (홀소리)" : "Medial (vowel)"} items={JUNG} value={jung} onPick={setJung} />
-          <Row label={lang === "ko" ? "끝소리 (받침, 선택)" : "Final (batchim, optional)"} items={JONG} value={jong} onPick={setJong} />
+          <Row label={tt("첫소리 (닿소리)", "Initial (consonant)")} items={CHO} value={cho} onPick={setCho} />
+          <Row label={tt("가운뎃소리 (홀소리)", "Medial (vowel)")} items={JUNG} value={jung} onPick={setJung} />
+          <Row label={tt("끝소리 (받침, 선택)", "Final (batchim, optional)")} items={JONG} value={jong} onPick={setJong} />
         </div>
       </div>
       <p style={{ color: "var(--ink-soft)", fontSize: "0.9rem", marginTop: 8, marginBottom: 0 }}>
-        {lang === "ko"
-          ? "첫소리·가운뎃소리·끝소리를 골라 한 글자를 쌓아 보세요. 이것이 한글의 모아쓰기입니다."
-          : "Stack an initial, a medial, and a final into one block. This is how Hangul builds syllables."}
+        {tt("첫소리·가운뎃소리·끝소리를 골라 한 글자를 쌓아 보세요. 이것이 한글의 모아쓰기입니다.", "Stack an initial, a medial, and a final into one block. This is how Hangul builds syllables.")}
       </p>
     </div>
   );

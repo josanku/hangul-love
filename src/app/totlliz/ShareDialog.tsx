@@ -8,8 +8,8 @@ import SnsLinks from "./SnsLinks";
 export type Work = { s: string; img: string; text: string; name: string; file: Blob };
 
 export default function ShareDialog({ work, gift, onClose }: { work: Work; gift?: string; onClose: () => void }) {
-  const { lang } = useLang();
-  const t = (ko: string, en: string) => (lang === "ko" ? ko : en);
+  const { tt } = useLang();
+  const t = tt;
   const box = useRef<HTMLDialogElement>(null);
   const [url, setUrl] = useState<string | null>(null);
   const [said, setSaid] = useState("");
@@ -61,7 +61,7 @@ export default function ShareDialog({ work, gift, onClose }: { work: Work; gift?
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={work.img} alt={t("올릴 그림", "Picture to share")} width={1200} height={630} style={{ width: "100%", height: "auto", borderRadius: 10, border: "1px solid var(--line)", background: "#fff" }} />
       <p style={{ margin: "14px 0 8px", fontWeight: 700 }}>{gift ? t("링크로 보내기", "Send a link") : t("그림과 함께 링크로 올리기", "Post a link with the picture")}</p>
-      <SnsLinks url={url} words={work.text} lead={gift && t(`${gift}, 한글 이름을 선물합니다.`, `${gift}, here is your name in Hangul.`)} />
+      <SnsLinks url={url} words={work.text} lead={gift && t("{name}, 한글 이름을 선물합니다.", "{name}, here is your name in Hangul.", { name: gift })} />
       <p style={{ margin: "18px 0 8px", fontWeight: 700 }}>{gift ? t("그림으로 보내기", "Send the picture") : t("그림 파일로 올리기", "Post the picture itself")}</p>
       <button type="button" className="btn btn-primary" onClick={picture}>
         {sheet ? t("인스타그램·카카오톡 등으로 보내기", "Send to Instagram and other apps") : gift ? t("그림 저장", "Save picture") : t("인스타그램용 그림 저장", "Save picture for Instagram")}

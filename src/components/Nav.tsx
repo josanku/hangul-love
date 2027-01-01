@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { useLang, tr } from "@/lib/i18n";
+import { READY, useLang, tr, type Lang } from "@/lib/i18n";
 
 const LINKS = [
   { href: "/book", key: "nav.book" },
@@ -15,7 +15,7 @@ const LINKS = [
 ];
 
 export default function Nav() {
-  const { lang, toggle } = useLang();
+  const { lang, setLang, tt } = useLang();
   const [open, setOpen] = useState(false);
 
   return (
@@ -73,15 +73,11 @@ export default function Nav() {
           ))}
         </nav>
 
-        <div style={{ marginLeft: "auto", display: "flex", gap: 8, alignItems: "center" }}>
-          <button
-            onClick={toggle}
-            className="btn btn-ghost"
-            style={{ padding: "0.35em 0.8em", fontSize: "0.85rem" }}
-            aria-label="Toggle language"
-          >
-            {lang === "ko" ? "EN" : "한"}
-          </button>
+        <div style={{ marginInlineStart: "auto", display: "flex", gap: 8, alignItems: "center" }}>
+          <select value={lang} onChange={(e) => setLang(e.target.value as Lang)} className="btn btn-ghost" aria-label={tt("언어", "Language")}
+            style={{ padding: "0.35em 0.6em", fontSize: "0.85rem", maxWidth: 130, background: "var(--paper)", color: "var(--ink)" }}>
+            {READY.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
+          </select>
           <button
             onClick={() => setOpen((v) => !v)}
             className="btn btn-ghost hl-burger"

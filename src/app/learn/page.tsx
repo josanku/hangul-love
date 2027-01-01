@@ -7,21 +7,14 @@ import JamoBuilder from "@/components/JamoBuilder";
 import Community from "@/components/Community";
 
 export default function Learn() {
-  const { lang } = useLang();
+  const { lang, tt } = useLang();
   const T = (k: string) => tr(k, lang);
 
-  const steps =
-    lang === "ko"
-      ? [
-          { g: "ㆍ", h: "하늘", d: "둥근 하늘. 밝음(양)의 씨앗." },
-          { g: "ㅡ", h: "땅", d: "평평한 땅. 어둠(음)의 바탕." },
-          { g: "ㅣ", h: "사람", d: "선 사람. 하늘과 땅을 잇는 존재." },
-        ]
-      : [
-          { g: "ㆍ", h: "Sky", d: "The round heaven. Seed of brightness (yang)." },
-          { g: "ㅡ", h: "Earth", d: "The flat ground. Base of darkness (yin)." },
-          { g: "ㅣ", h: "Person", d: "The upright human, joining sky and earth." },
-        ];
+  const steps = [
+    { g: "ㆍ", h: tt("하늘", "Sky"), d: tt("둥근 하늘. 밝음(양)의 씨앗.", "The round heaven. Seed of brightness (yang).") },
+    { g: "ㅡ", h: tt("땅", "Earth"), d: tt("평평한 땅. 어둠(음)의 바탕.", "The flat ground. Base of darkness (yin).") },
+    { g: "ㅣ", h: tt("사람", "Person"), d: tt("선 사람. 하늘과 땅을 잇는 존재.", "The upright human, joining sky and earth.") },
+  ];
 
   return (
     <div className="container-narrow" style={{ padding: "40px 0" }}>
@@ -46,9 +39,7 @@ export default function Learn() {
       </section>
 
       <p className="serif" style={{ fontSize: "1.05rem" }}>
-        {lang === "ko"
-          ? "이 세 점이 만나 모든 홀소리가 되고, 발음 기관을 본뜬 다섯 닿소리(ㄱ ㄴ ㅁ ㅅ ㅇ)에 획을 더해 모든 닿소리가 됩니다. 외울 것이 없습니다 — 원리만 알면 됩니다."
-          : "These three points combine into every vowel; five consonants shaped after the speech organs (ㄱ ㄴ ㅁ ㅅ ㅇ) gain strokes to form all the rest. Nothing to memorize — just the logic."}
+        {tt("이 세 점이 만나 모든 홀소리가 되고, 발음 기관을 본뜬 다섯 닿소리(ㄱ ㄴ ㅁ ㅅ ㅇ)에 획을 더해 모든 닿소리가 됩니다. 외울 것이 없습니다 — 원리만 알면 됩니다.", "These three points combine into every vowel; five consonants shaped after the speech organs (ㄱ ㄴ ㅁ ㅅ ㅇ) gain strokes to form all the rest. Nothing to memorize — just the logic.")}
       </p>
 
       {/* Ashimeu diagram */}
@@ -71,14 +62,14 @@ export default function Learn() {
       {/* Deeper */}
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 32 }}>
         <Link href="/book/ashimeu" className="btn btn-primary">
-          {lang === "ko" ? "책에서 더 읽기 · 아시므" : "Read more in the book · Ashimeu"}
+          {tt("책에서 더 읽기 · 아시므", "Read more in the book · Ashimeu")}
         </Link>
         <Link href="/book/principles" className="btn btn-ghost">
-          {lang === "ko" ? "창제원리" : "Principles of creation"}
+          {tt("창제원리", "Principles of creation")}
         </Link>
       </div>
 
-      <Community title={lang === "ko" ? "아시므 — 한글 59초" : "Ashimeu — Hangul in 59s"} />
+      <Community title={tt("아시므 — 한글 59초", "Ashimeu — Hangul in 59s")} />
     </div>
   );
 }

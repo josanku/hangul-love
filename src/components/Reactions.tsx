@@ -7,10 +7,10 @@ import LikeButton from "./LikeButton";
 
 export default function Reactions({ title }: { title?: string }) {
   const pathname = usePathname() || "/";
-  const { lang } = useLang();
+  const { lang, tt } = useLang();
   const [copied, setCopied] = useState(false);
 
-  const t = (ko: string, en: string) => (lang === "ko" ? ko : en);
+  const t = tt;
 
   const share = useCallback(async () => {
     const url = typeof window !== "undefined" ? window.location.href : "https://hangul.love";

@@ -15,33 +15,26 @@ function Figure({ src, cap }: { src: string; cap: string }) {
 }
 
 export default function Botaem() {
-  const { lang } = useLang();
-  const ko = lang === "ko";
+  const { ko, tt } = useLang();
 
   const siblings = [
     {
       href: "/book/origin",
       glyph: "○△□",
-      t: ko ? "한글 원형" : "Hangul Archetype",
-      d: ko
-        ? "하늘·사람·땅과 원·세모·네모 — 모든 글자가 나온 근원."
-        : "Sky·Person·Earth and circle·triangle·square — the source of every letter.",
+      t: tt("한글 원형", "Hangul Archetype"),
+      d: tt("하늘·사람·땅과 원·세모·네모 — 모든 글자가 나온 근원.", "Sky·Person·Earth and circle·triangle·square — the source of every letter."),
     },
     {
       href: "/art",
       glyph: "한",
-      t: ko ? "한글아트" : "Hangul Art",
-      d: ko
-        ? "자모가 살아 움직이는 생성 예술로 뻗은 원리."
-        : "The principle extended into generative, living art.",
+      t: tt("한글아트", "Hangul Art"),
+      d: tt("자모가 살아 움직이는 생성 예술로 뻗은 원리.", "The principle extended into generative, living art."),
     },
     {
       href: "/learn",
       glyph: "ㆍㅣㅡ",
-      t: ko ? "아시므 · 시므 스스로" : "Ashimeu",
-      d: ko
-        ? "세 점으로 59초 만에 깨치는 배움으로 뻗은 원리."
-        : "The principle extended into a 59-second way to learn.",
+      t: tt("아시므 · 시므 스스로", "Ashimeu"),
+      d: tt("세 점으로 59초 만에 깨치는 배움으로 뻗은 원리.", "The principle extended into a 59-second way to learn."),
     },
   ];
 
@@ -51,15 +44,13 @@ export default function Botaem() {
         보탬 · Extensions
       </span>
       <h1 className="serif" style={{ fontSize: "clamp(2rem, 6vw, 3rem)", fontWeight: 800, margin: "14px 0 8px", lineHeight: 1.15 }}>
-        {ko ? "보탬 — 한글 원리가 뻗는 자리" : "Extensions — where Hangul's principle reaches"}
+        {tt("보탬 — 한글 원리가 뻗는 자리", "Extensions — where Hangul's principle reaches")}
       </h1>
       <p style={{ fontSize: "1.1rem", color: "var(--ink-soft)", marginBottom: 8 }}>
-        {ko
-          ? "창제의 이치는 옛 책에만 머물지 않는다. 예술로, 배움으로, 그리고 손끝으로 오늘도 뻗어 간다."
-          : "The creation logic does not stay in an old book. It reaches into art, into learning, and into the fingertips today."}
+        {tt("창제의 이치는 옛 책에만 머물지 않는다. 예술로, 배움으로, 그리고 손끝으로 오늘도 뻗어 간다.", "The creation logic does not stay in an old book. It reaches into art, into learning, and into the fingertips today.")}
       </p>
       <Link href="/book" style={{ textDecoration: "none", color: "var(--ink-soft)", fontSize: "0.9rem" }}>
-        ← {ko ? "책으로" : "Back to the book"}
+        ← {tt("책으로", "Back to the book")}
       </Link>
 
       {/* Sibling 보탬 topics */}
@@ -77,17 +68,15 @@ export default function Botaem() {
       <section style={{ marginTop: 40, paddingTop: 8 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 4 }}>
           <span style={{ fontSize: "0.8rem", fontWeight: 700, color: "var(--red)", border: "1px solid var(--line)", borderRadius: 999, padding: "3px 10px", background: "var(--paper-2)" }}>
-            {ko ? "새 보탬" : "New"}
+            {tt("새 보탬", "New")}
           </span>
           <span style={{ color: "var(--ink-soft)", fontSize: "0.85rem" }}>正音點字 · Jeongeum Braille</span>
         </div>
         <h2 className="serif" style={{ fontSize: "1.8rem", fontWeight: 800, margin: "6px 0 6px" }}>
-          {ko ? "정음점자 — 한글 원리로 만든 점자" : "Jeongeum Braille — a braille born from Hangul"}
+          {tt("정음점자 — 한글 원리로 만든 점자", "Jeongeum Braille — a braille born from Hangul")}
         </h2>
         <p style={{ color: "var(--ink-soft)", marginBottom: 4 }}>
-          {ko
-            ? "점의 배열이 곧 자모의 모양. 외우지 않고 손끝으로 읽는다."
-            : "The dots are the letter's shape — read by touch, nothing to memorize."}
+          {tt("점의 배열이 곧 자모의 모양. 외우지 않고 손끝으로 읽는다.", "The dots are the letter's shape — read by touch, nothing to memorize.")}
         </p>
 
         <article className="prose serif" style={{ marginTop: 18 }}>
@@ -156,7 +145,7 @@ export default function Botaem() {
         </article>
       </section>
 
-      <Community title={ko ? "보탬 · 정음점자" : "Extensions · Jeongeum Braille"} />
+      <Community title={tt("보탬 · 정음점자", "Extensions · Jeongeum Braille")} />
     </div>
   );
 }

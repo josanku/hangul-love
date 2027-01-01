@@ -7,8 +7,8 @@ const hit = () => navigator.sendBeacon?.("/api/totlliz/event", JSON.stringify({ 
 
 /** Buttons that open each network's own posting screen with the words and the link filled in. */
 export default function SnsLinks({ url, words, lead }: { url: string | null; words: string; lead?: string }) {
-  const { lang } = useLang();
-  const t = (ko: string, en: string) => (lang === "ko" ? ko : en);
+  const { tt } = useLang();
+  const t = tt;
   const [copied, setCopied] = useState(false);
   const [sheet, setSheet] = useState(false); // phones: the share sheet reaches KakaoTalk and other apps
   // eslint-disable-next-line react-hooks/set-state-in-effect

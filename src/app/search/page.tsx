@@ -7,8 +7,8 @@ import { useLang } from "@/lib/i18n";
 type Hit = { lang: "ko" | "en"; page: number; snippet: string; chapterKo: string; chapterEn: string };
 
 export default function SearchPage() {
-  const { lang } = useLang();
-  const t = (ko: string, en: string) => (lang === "ko" ? ko : en);
+  const { tt } = useLang();
+  const t = tt;
   const [q, setQ] = useState("");
   const [hits, setHits] = useState<Hit[] | null>(null);
   const [loading, setLoading] = useState(false);
@@ -62,7 +62,7 @@ export default function SearchPage() {
 
       {hits !== null && (
         <div style={{ color: "var(--ink-soft)", fontSize: "0.9rem", marginBottom: 14 }}>
-          {t(`${hits.length}개 결과`, `${hits.length} results`)}
+          {t("{n}개 결과", "{n} results", { n: hits.length })}
         </div>
       )}
 
@@ -71,7 +71,7 @@ export default function SearchPage() {
           <Link key={i} href={`/read/${h.lang}/${h.page}`} className="card" style={{ padding: "14px 18px", textDecoration: "none", display: "block" }}>
             <div style={{ display: "flex", gap: 8, alignItems: "baseline", marginBottom: 4, fontSize: "0.82rem", color: "var(--accent)" }}>
               <span style={{ fontWeight: 700 }}>{h.lang === "ko" ? "한글정음" : "HANGUL"}</span>
-              <span style={{ color: "var(--ink-soft)" }}>p.{h.page} · {h.lang === "ko" ? h.chapterKo : h.chapterEn}</span>
+              <span style={{ color: "var(--ink-soft)" }}>p.{h.page} · {tt(h.chapterKo, h.chapterEn)}</span>
             </div>
             <div style={{ lineHeight: 1.6 }}>{highlight(h.snippet)}</div>
           </Link>

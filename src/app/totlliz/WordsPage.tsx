@@ -1,0 +1,30 @@
+"use client";
+
+import { useState, type ReactNode } from "react";
+import { useLang } from "@/lib/i18n";
+import { STYLES, type Look, type Theme } from "./themes";
+import Looks from "./Looks";
+import Pills from "./Pills";
+import ThemePage from "./ThemePage";
+
+export type Group = { ko: string; en: string; words: [hangul: string, latin: string, ko: string, en: string][] };
+const UP = { lay: 0, same: false, oh: 0 } as const;
+const MORE: Omit<Look, "text">[] = [
+  ...STYLES, { font: "Cherry", col: 5, oh: 5 }, { font: "Futura", ...UP, col: 4, oh: 6 }, { font: "Rampart", ...UP, col: 2, oh: 3 },
+  { font: "Bubbles", col: 5, oh: 1 }, { font: "Candy", col: 2, oh: 2 }, { font: "Playfair", ...UP, col: 0, oh: 1 },
+];
+
+/** Words to choose from, in groups. Each picture shows how the word is read and what it means. */
+export default function WordsPage({ id, groups, title, lead, children }: { id: Theme; groups: Group[]; title: string; lead: string; children?: ReactNode }) {
+  const { tt } = useLang();
+  const [g, setG] = useState(0);
+  const [at, setAt] = useState<number | null>(0);
+  const { words } = groups[g];
+  return (
+    <ThemePage id={id} title={title} lead={lead}>
+      <Pills label={tt("단어 갈래", "Word groups")} items={groups.map((x) => tt(x.ko, x.en))} at={g} onPick={(i) => { setG(i); setAt(null); }} />
+      <Looks small looks={words.map(([w], i) => ({ text: w, ...MORE[(i + g * 5) % MORE.length] }))} notes={words.map(([, r, k, e]) => `${r} · ${tt(k, e)}`)} chosen={at} onChoose={setAt} />
+      {children}
+    </ThemePage>
+  );
+}

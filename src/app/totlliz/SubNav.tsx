@@ -11,18 +11,17 @@ const PAGES = [
 
 /** Moves between the TOTL LIZ pages. */
 export default function SubNav({ here }: { here?: (typeof PAGES)[number]["id"] }) {
-  const { lang } = useLang();
-  const ko = lang === "ko";
+  const { tt } = useLang();
   return (
-    <nav className="container" aria-label={ko ? "토틀리즈 한글" : "TOTL LIZ"} style={{ display: "flex", flexWrap: "wrap", gap: 8, padding: "14px 20px" }}>
+    <nav className="container" aria-label={tt("토틀리즈 한글", "TOTL LIZ")} style={{ display: "flex", flexWrap: "wrap", gap: 8, padding: "14px 20px" }}>
       {PAGES.map((p) => (
         <Link key={p.id} href={p.href} aria-current={p.id === here ? "page" : undefined} className="btn btn-ghost"
           style={{ padding: "0.5em 1.1em", borderColor: p.id === here ? "var(--ink)" : undefined }}>
-          {ko ? p.ko : p.en}
+          {tt(p.ko, p.en)}
         </Link>
       ))}
-      {here === "tool" && <a href="#comments" className="btn btn-ghost" style={{ padding: "0.5em 1.1em" }}>{ko ? "댓글" : "Comments"}</a>}
-      <a href="https://wehome.me" target="_blank" rel="noopener" className="btn btn-ghost" style={{ padding: "0.5em 1.1em" }}>{ko ? "위홈 wehome.me" : "wehome.me"} ↗</a>
+      {here === "tool" && <a href="#comments" className="btn btn-ghost" style={{ padding: "0.5em 1.1em" }}>{tt("댓글", "Comments")}</a>}
+      <a href="https://wehome.me" target="_blank" rel="noopener" className="btn btn-ghost" style={{ padding: "0.5em 1.1em" }}>{tt("위홈 wehome.me", "wehome.me")} ↗</a>
     </nav>
   );
 }

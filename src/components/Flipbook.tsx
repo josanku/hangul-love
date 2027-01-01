@@ -18,7 +18,7 @@ export default function Flipbook({
   const [tocOpen, setTocOpen] = useState(false);
   const [textOpen, setTextOpen] = useState(false);
   const [pageText, setPageText] = useState<string>("");
-  const { lang: uiLang } = useLang();
+  const { tt } = useLang();
   const touchX = useRef<number | null>(null);
 
   const go = useCallback((n: number) => setPage(clamp(n)), [clamp]);
@@ -66,7 +66,7 @@ export default function Flipbook({
     return () => { alive = false; };
   }, [textOpen, lang, page]);
 
-  const t = (ko: string, en: string) => (uiLang === "ko" ? ko : en);
+  const t = tt;
 
   return (
     <div style={{ display: "flex", flexDirection: "column", minHeight: "calc(100vh - 60px)" }}>
@@ -108,7 +108,7 @@ export default function Flipbook({
                     style={{ width: "100%", textAlign: "left", background: "none", border: "none", cursor: "pointer", padding: "8px 20px", display: "flex", gap: 12, color: "var(--ink)", fontSize: "0.95rem" }}
                   >
                     <span style={{ color: "var(--accent)", minWidth: 44 }}>p.{start}</span>
-                    <span>{lang === "ko" ? e.koTitle : e.enTitle}</span>
+                    <span>{t(e.koTitle, e.enTitle)}</span>
                   </button>
                 </li>
               );

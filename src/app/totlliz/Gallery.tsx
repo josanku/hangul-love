@@ -7,8 +7,8 @@ import type { PostView } from "@/lib/totlliz";
 
 /** Letters people posted, newest first. */
 export default function Gallery({ limit }: { limit?: number }) {
-  const { lang } = useLang();
-  const t = (ko: string, en: string) => (lang === "ko" ? ko : en);
+  const { tt } = useLang();
+  const t = tt;
   const [posts, setPosts] = useState<PostView[]>([]);
   const [next, setNext] = useState<number | null>(0);
   const [state, setState] = useState<"loading" | "ready" | "failed">("loading");

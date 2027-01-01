@@ -5,7 +5,7 @@ import { useLang } from "@/lib/i18n";
 
 /** Likes are counted per path; one like per browser. */
 export default function LikeButton({ path }: { path: string }) {
-  const { lang } = useLang();
+  const { tt } = useLang();
   const [likes, setLikes] = useState<number | null>(null);
   const [liked, setLiked] = useState(false);
 
@@ -33,7 +33,7 @@ export default function LikeButton({ path }: { path: string }) {
   return (
     <button onClick={like} className="btn btn-ghost" aria-pressed={liked}
       style={{ padding: "0.45em 1em", borderColor: liked ? "var(--red)" : "var(--line)", color: liked ? "var(--red)" : "var(--ink)" }}>
-      {liked ? "♥" : "♡"} {lang === "ko" ? "좋아요" : "Like"}{likes !== null ? ` ${likes}` : ""}
+      {liked ? "♥" : "♡"} {tt("좋아요", "Like")}{likes !== null ? ` ${likes}` : ""}
     </button>
   );
 }

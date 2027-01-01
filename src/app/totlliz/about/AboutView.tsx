@@ -6,11 +6,11 @@ import Rights from "../Rights";
 import SubNav from "../SubNav";
 
 export default function AboutView() {
-  const { lang } = useLang();
+  const { tt } = useLang();
   return (
     <>
       <SubNav here="about" />
-      <FullFrame src="/totlliz/intro.html" title={lang === "ko" ? "토틀리즈 한글 소개" : "About TOTL LIZ"} minHeight={2400} />
+      <FullFrame src="/totlliz/intro.html" title={tt("토틀리즈 한글 소개", "About TOTL LIZ")} minHeight={2400} />
       <Rights />
     </>
   );

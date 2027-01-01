@@ -4,7 +4,7 @@ import { useLang } from "@/lib/i18n";
 import Community from "@/components/Community";
 
 export default function About() {
-  const { lang } = useLang();
+  const { lang, tt } = useLang();
 
   return (
     <div className="container-narrow prose serif" style={{ padding: "48px 0" }}>
@@ -69,7 +69,7 @@ export default function About() {
           </p>
         </>
       )}
-      <Community title={lang === "ko" ? "소개 · Hangul Love" : "About · Hangul Love"} />
+      <Community title={tt("소개 · Hangul Love", "About · Hangul Love")} />
     </div>
   );
 }

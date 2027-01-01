@@ -6,7 +6,7 @@ import { coverSrc } from "@/lib/bookPages";
 import Community from "@/components/Community";
 
 export default function Home() {
-  const { lang } = useLang();
+  const { lang, tt } = useLang();
   const T = (k: string) => tr(k, lang);
 
   const cards = [
@@ -57,7 +57,7 @@ export default function Home() {
         </div>
         <style>{`.hl-cover:hover{transform:translateY(-6px)}`}</style>
         <p style={{ textAlign: "center", color: "var(--ink-soft)", marginTop: 18, fontSize: "0.95rem" }}>
-          {lang === "ko" ? "표지를 눌러 실제 책처럼 펼쳐 보세요" : "Tap a cover to flip through the real book"}
+          {tt("표지를 눌러 실제 책처럼 펼쳐 보세요", "Tap a cover to flip through the real book")}
         </p>
       </section>
 
@@ -71,7 +71,7 @@ export default function Home() {
           ].map((x) => (
             <div key={x.g} className="serif" style={{ textAlign: "center" }}>
               <div className="jamo" style={{ fontSize: "2.6rem", color: "var(--ink)" }}>{x.g}</div>
-              <div style={{ fontSize: "0.9rem" }}>{lang === "ko" ? x.ko : x.en}</div>
+              <div style={{ fontSize: "0.9rem" }}>{tt(x.ko, x.en)}</div>
             </div>
           ))}
         </div>

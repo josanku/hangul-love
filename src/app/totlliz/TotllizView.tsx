@@ -13,8 +13,7 @@ import Stage from "./Stage";
 import SubNav from "./SubNav";
 
 export default function TotllizView() {
-  const { lang } = useLang();
-  const ko = lang === "ko";
+  const { tt } = useLang();
   const [shared, setShared] = useState<string | null>(null); // short-link id of the shared picture on screen
   const [gift, setGift] = useState(false);
 
@@ -48,25 +47,25 @@ export default function TotllizView() {
       <SubNav here="tool" />
       {shared && (
         <div className="container" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12, padding: "0 20px 14px" }}>
-          <strong>{gift ? (ko ? "친구가 보낸 한글 선물입니다." : "A friend sent you a gift in Hangul.") : ko ? "공유받은 글자입니다. 마음에 드시나요?" : "Someone shared this with you. Like it?"}</strong>
+          <strong>{gift ? (tt("친구가 보낸 한글 선물입니다.", "A friend sent you a gift in Hangul.")) : tt("공유받은 글자입니다. 마음에 드시나요?", "Someone shared this with you. Like it?")}</strong>
           <LikeButton path={`/t/${shared}`} />
-          {gift && <Link href="/totlliz/name#gift" className="btn btn-primary" style={{ padding: "0.45em 1em" }}>{ko ? "나도 선물하기" : "Send one too"}</Link>}
+          {gift && <Link href="/totlliz/name#gift" className="btn btn-primary" style={{ padding: "0.45em 1em" }}>{tt("나도 선물하기", "Send one too")}</Link>}
         </div>
       )}
       {!shared && <Promo />}
       <Stage />
       {shared && <div style={{ paddingTop: 28 }}><Promo /></div>}
       <section id="gallery" className="container" style={{ scrollMarginTop: 60, paddingTop: 36, paddingBottom: 40 }}>
-        <h2 className="serif" style={{ fontSize: "1.6rem", fontWeight: 800, margin: "0 0 16px" }}>{ko ? "모두의 글자" : "Everyone's letters"}</h2>
+        <h2 className="serif" style={{ fontSize: "1.6rem", fontWeight: 800, margin: "0 0 16px" }}>{tt("모두의 글자", "Everyone's letters")}</h2>
         <Gallery limit={6} />
       </section>
       <section className="container" style={{ paddingBottom: 40 }}>
-        <h2 className="serif" style={{ fontSize: "1.6rem", fontWeight: 800, margin: "0 0 8px" }}>{ko ? "토틀리즈 한글은" : "About TOTL LIZ"}</h2>
-        <p style={{ margin: "0 0 14px", maxWidth: 680 }}>{ko ? "다양한 영문 글꼴의 대문자를 돌리고, 눕히고, 쌓아서 만든 한글 글꼴입니다. 영문 12자로 한글 닿홀소리를 모두 나타냅니다." : "A Hangul typeface made by turning, laying down and stacking capital letters from many English fonts. Twelve letters write every consonant and vowel."}</p>
-        <Link href="/totlliz/about" className="btn btn-ghost">{ko ? "소개 보기" : "Read more"}</Link>
+        <h2 className="serif" style={{ fontSize: "1.6rem", fontWeight: 800, margin: "0 0 8px" }}>{tt("토틀리즈 한글은", "About TOTL LIZ")}</h2>
+        <p style={{ margin: "0 0 14px", maxWidth: 680 }}>{tt("다양한 영문 글꼴의 대문자를 돌리고, 눕히고, 쌓아서 만든 한글 글꼴입니다. 영문 12자로 한글 닿홀소리를 모두 나타냅니다.", "A Hangul typeface made by turning, laying down and stacking capital letters from many English fonts. Twelve letters write every consonant and vowel.")}</p>
+        <Link href="/totlliz/about" className="btn btn-ghost">{tt("소개 보기", "Read more")}</Link>
       </section>
       <section id="comments" className="container" style={{ scrollMarginTop: 60, paddingBottom: 48 }}>
-        <Comments heading={ko ? "토틀리즈 댓글" : "Comments on TOTL LIZ"} placeholder={ko ? "토틀리즈 한글을 써 본 느낌을 남겨 주세요…" : "What do you think of TOTL LIZ?"} />
+        <Comments heading={tt("토틀리즈 댓글", "Comments on TOTL LIZ")} placeholder={tt("토틀리즈 한글을 써 본 느낌을 남겨 주세요…", "What do you think of TOTL LIZ?")} />
       </section>
       <Rights />
     </>

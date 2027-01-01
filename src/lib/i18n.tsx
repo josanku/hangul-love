@@ -5,11 +5,17 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useState,
   type ReactNode,
 } from "react";
 
-export type Lang = "ko" | "en";
+/** Site languages, each under its own name. Korean and English are written in the code; the rest live in src/locales, keyed by the English text. */
+export const LANGS = [
+  ["ko", "한국어"], ["en", "English"], ["ja", "日本語"], ["zh", "中文"], ["es", "Español"], ["fr", "Français"], ["de", "Deutsch"],
+  ["pt", "Português"], ["ru", "Русский"], ["ar", "العربية"], ["hi", "हिन्दी"], ["id", "Bahasa Indonesia"], ["vi", "Tiếng Việt"], ["th", "ไทย"],
+] as const;
+export type Lang = (typeof LANGS)[number][0];
 
 type Dict = Record<string, { ko: string; en: string }>;
 
@@ -88,50 +94,76 @@ export const t: Dict = {
   "common.backHome": { ko: "← 홈으로", en: "← Home" },
 };
 
-export function tr(key: string, lang: Lang): string {
-  return t[key]?.[lang] ?? key;
+// Filled before a language is shown, so that looking a text up stays synchronous.
+const words: Partial<Record<Lang, Record<string, string>>> = {};
+export const READY = LANGS.slice(0, 2); // languages whose translation is finished
+const isLang = (x: unknown): x is Lang => READY.some(([l]) => l === x);
+
+async function learn(lang: Lang) {
+  if (lang === "ko" || lang === "en" || words[lang]) return;
+  words[lang] = (await import(`../locales/${lang}.json`)).default;
 }
 
-const LangContext = createContext<{
+type Vars = Record<string, string | number>;
+export function pickText(lang: Lang, ko: string, en: string, vars?: Vars): string {
+  const s = lang === "ko" ? ko : words[lang]?.[en] ?? en;
+  return vars ? s.replace(/\{(\w+)\}/g, (m, k) => String(vars[k] ?? m)) : s;
+}
+
+export function tr(key: string, lang: Lang): string {
+  const e = t[key];
+  return e ? pickText(lang, e.ko, e.en) : key;
+}
+
+/** The visitor's choice, or a language named in the address (?lang=ja), or the browser's. */
+function firstLang(): Lang {
+  const asked = new URLSearchParams(location.search).get("lang");
+  if (isLang(asked)) {
+    try { localStorage.setItem("hl.lang", asked); } catch {}
+    return asked;
+  }
+  try {
+    const saved = localStorage.getItem("hl.lang");
+    if (isLang(saved)) return saved;
+  } catch {}
+  for (const l of navigator.languages ?? [navigator.language]) {
+    const code = l.slice(0, 2).toLowerCase();
+    if (isLang(code)) return code;
+  }
+  return "en";
+}
+
+type Ctx = {
   lang: Lang;
+  ko: boolean;
   setLang: (l: Lang) => void;
-  toggle: () => void;
-}>({ lang: "ko", setLang: () => {}, toggle: () => {} });
+  /** Korean and English text in, the visitor's language out. {name} marks are filled from vars. */
+  tt: (ko: string, en: string, vars?: Vars) => string;
+};
+const LangContext = createContext<Ctx>({ lang: "ko", ko: true, setLang: () => {}, tt: (ko) => ko });
 
 export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("ko");
+  const [lang, show] = useState<Lang>("ko");
 
-  useEffect(() => {
-    const saved = (typeof window !== "undefined" &&
-      window.localStorage.getItem("hl.lang")) as Lang | null;
-    if (saved === "ko" || saved === "en") setLangState(saved);
-    else if (typeof navigator !== "undefined" && !navigator.language.startsWith("ko"))
-      setLangState("en");
+  const turn = useCallback(async (l: Lang) => {
+    await learn(l).catch(() => {});
+    show(l);
+    document.documentElement.lang = l; // the writing tool inside the page follows this
+    document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
   }, []);
+
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => { turn(firstLang()); }, [turn]);
 
   const setLang = useCallback((l: Lang) => {
-    setLangState(l);
-    try {
-      window.localStorage.setItem("hl.lang", l);
-      document.documentElement.lang = l;
-    } catch {}
-  }, []);
+    try { localStorage.setItem("hl.lang", l); } catch {}
+    turn(l);
+  }, [turn]);
 
-  const toggle = useCallback(() => setLang(lang === "ko" ? "en" : "ko"), [lang, setLang]);
-
-  return (
-    <LangContext.Provider value={{ lang, setLang, toggle }}>
-      {children}
-    </LangContext.Provider>
-  );
+  const value = useMemo<Ctx>(() => ({ lang, ko: lang === "ko", setLang, tt: (ko, en, vars) => pickText(lang, ko, en, vars) }), [lang, setLang]);
+  return <LangContext.Provider value={value}>{children}</LangContext.Provider>;
 }
 
 export function useLang() {
   return useContext(LangContext);
-}
-
-/** Convenience hook: translate a key in the current language. */
-export function useT() {
-  const { lang } = useLang();
-  return (key: string) => tr(key, lang);
 }

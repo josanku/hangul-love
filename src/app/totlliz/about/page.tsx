@@ -7,8 +7,8 @@ export const metadata: Metadata = {
   title: "토틀리즈 한글 소개",
   description,
   alternates: { canonical: "/totlliz/about" },
-  openGraph: { title: "토틀리즈 한글 소개", description, url: "/totlliz/about", images: [{ url: "/totlliz/og.jpg", width: 1200, height: 630 }] },
-  twitter: { card: "summary_large_image", images: ["/totlliz/og.jpg"] },
+  openGraph: { title: "토틀리즈 한글 소개", description, url: "/totlliz/about", images: [{ url: "/totlliz/og-about.jpg", width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image", images: ["/totlliz/og-about.jpg"] },
 };
 
 export default function AboutPage() {

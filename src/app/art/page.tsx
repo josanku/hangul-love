@@ -16,7 +16,7 @@ const PIECES: Piece[] = [
 ];
 
 export default function Art() {
-  const { lang } = useLang();
+  const { lang, tt } = useLang();
   const T = (k: string) => tr(k, lang);
   const [active, setActive] = useState<Piece | null>(null);
 
@@ -24,9 +24,7 @@ export default function Art() {
     <div className="container" style={{ padding: "40px 0" }}>
       <h1 className="serif" style={{ fontSize: "2.4rem", fontWeight: 800, margin: "0 0 8px" }}>{T("nav.art")}</h1>
       <p style={{ color: "var(--ink-soft)", marginBottom: 8, maxWidth: 640 }}>
-        {lang === "ko"
-          ? "한글의 자모가 살아 움직이는 생성 예술입니다. 작품을 눌러 감상하고, 더 많은 작품은 hangulart.com 에서 만나세요."
-          : "Generative art where Hangul's letters come alive. Tap a piece to view; find more at hangulart.com."}
+        {tt("한글의 자모가 살아 움직이는 생성 예술입니다. 작품을 눌러 감상하고, 더 많은 작품은 hangulart.com 에서 만나세요.", "Generative art where Hangul's letters come alive. Tap a piece to view; find more at hangulart.com.")}
       </p>
       <a href="https://hangulart.com" target="_blank" rel="noopener" className="btn btn-ghost" style={{ marginBottom: 24 }}>
         hangulart.com ↗
@@ -50,13 +48,13 @@ export default function Art() {
               />
               <span style={{ position: "absolute", inset: 0 }} />
             </div>
-            <div style={{ padding: "12px 16px", fontWeight: 600 }}>{lang === "ko" ? p.ko : p.en}</div>
+            <div style={{ padding: "12px 16px", fontWeight: 600 }}>{tt(p.ko, p.en)}</div>
           </button>
         ))}
       </div>
 
       <div className="container-narrow" style={{ padding: 0, margin: "0 auto" }}>
-        <Community title={lang === "ko" ? "한글아트" : "Hangul Art"} />
+        <Community title={tt("한글아트", "Hangul Art")} />
       </div>
 
       {active && (
@@ -65,7 +63,7 @@ export default function Art() {
           style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.72)", zIndex: 100, display: "flex", flexDirection: "column", padding: "3vh 2vw" }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", color: "#fff", marginBottom: 10 }}>
-            <strong>{lang === "ko" ? active.ko : active.en}</strong>
+            <strong>{tt(active.ko, active.en)}</strong>
             <button onClick={() => setActive(null)} className="btn" style={{ background: "#fff", color: "#000", padding: "0.3em 0.9em" }}>✕</button>
           </div>
           <iframe

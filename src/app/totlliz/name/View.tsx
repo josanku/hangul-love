@@ -9,6 +9,7 @@ import ThemePage from "../ThemePage";
 import { field, h2, pill } from "../ui";
 
 const WISHES: [string, string][] = [["", "이름만"], ["반가워", "반가워"], ["고마워", "고마워"], ["사랑해", "사랑해"], ["생일 축하해", "생일 축하해"], ["새해 복 많이 받아", "새해 복 많이 받아"]];
+// The Hangul is what gets written; visitors who do not read it see the meaning beside it.
 const WISHES_EN = ["Name only", "Nice to meet you", "Thank you", "I love you", "Happy birthday", "Happy New Year"];
 
 type Recognizer = { lang: string; start(): void; abort(): void; onresult: ((e: { results: { transcript: string }[][] }) => void) | null; onerror: (() => void) | null; onend: (() => void) | null };
@@ -18,9 +19,7 @@ const recognizer = () => {
 };
 
 export default function View() {
-  const { lang } = useLang();
-  const ko = lang === "ko";
-  const t = (k: string, e: string) => (ko ? k : e);
+  const { lang, ko, tt: t } = useLang();
   const [input, setInput] = useState("");
   const [asked, setAsked] = useState("");
   const [result, setResult] = useState<NameResult | null>(null);
@@ -60,7 +59,7 @@ export default function View() {
       setAsked(word);
       setName(r.variants[0].options[0]);
     } catch (e) {
-      setSaid(whyNot(e, ko));
+      setSaid(whyNot(e, t));
     }
     setBusy(false);
   };
@@ -159,7 +158,7 @@ export default function View() {
         </div>
         <div role="group" aria-label={t("함께 쓸 말", "Message")} style={{ display: "flex", flexWrap: "wrap", gap: 8, margin: "12px 0" }}>
           {WISHES.map(([w, label], i) => (
-            <button key={label} type="button" aria-pressed={i === wish} className="btn btn-ghost" style={{ ...pill, borderColor: i === wish ? "var(--ink)" : undefined }} onClick={() => setWish(i)}>{ko || !w ? (ko ? label : WISHES_EN[i]) : `${w} (${WISHES_EN[i]})`}</button>
+            <button key={label} type="button" aria-pressed={i === wish} className="btn btn-ghost" style={{ ...pill, borderColor: i === wish ? "var(--ink)" : undefined }} onClick={() => setWish(i)}>{ko || !w ? t(label, WISHES_EN[i]) : `${w} (${t(label, WISHES_EN[i])})`}</button>
           ))}
         </div>
         <Looks looks={gifts} chosen={at.g === "gift" ? at.i : null} onChoose={(i) => setAt({ g: "gift", i })} min={220} />

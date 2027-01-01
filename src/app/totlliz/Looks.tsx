@@ -48,7 +48,7 @@ export default function Looks({ looks, notes, chosen, onChoose, min = 240, small
   const choose = (i: number) => {
     const l = looks[i];
     mine.current = false;
-    tool()?.open(l, ...(l.pick ?? [0, l.text.length]));
+    tool()?.open(JSON.parse(keys[i]), ...(l.pick ?? [0, l.text.length]));
     onChoose(i);
     hit("promo");
     toStage();

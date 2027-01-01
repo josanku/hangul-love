@@ -19,9 +19,9 @@ export default function ChapterReader({
   prev: { slug: string; koTitle: string; enTitle: string } | null;
   next: { slug: string; koTitle: string; enTitle: string } | null;
 }) {
-  const { lang, setLang } = useLang();
-  const html = lang === "ko" ? koHtml : enHtml;
-  const title = lang === "ko" ? koTitle : enTitle;
+  const { lang, ko, setLang, tt } = useLang();
+  const html = ko ? koHtml : enHtml;
+  const title = tt(koTitle, enTitle);
   const hasLang = html.trim().length > 0;
 
   return (
@@ -40,8 +40,8 @@ export default function ChapterReader({
                 border: "none",
                 cursor: "pointer",
                 fontWeight: 600,
-                background: lang === l ? "var(--accent)" : "transparent",
-                color: lang === l ? "#fff" : "var(--ink)",
+                background: ko === (l === "ko") ? "var(--accent)" : "transparent",
+                color: ko === (l === "ko") ? "#fff" : "var(--ink)",
               }}
             >
               {l === "ko" ? tr("book.readKo", lang) : tr("book.readEn", lang)}
@@ -56,19 +56,19 @@ export default function ChapterReader({
         <article className="prose serif" dangerouslySetInnerHTML={{ __html: html }} />
       ) : (
         <p style={{ color: "var(--ink-soft)" }}>
-          {lang === "ko" ? "이 언어의 본문은 준비 중입니다." : "This language is being prepared."}
+          {tt("이 언어의 본문은 준비 중입니다.", "This language is being prepared.")}
         </p>
       )}
 
       <nav style={{ display: "flex", justifyContent: "space-between", gap: 12, marginTop: 48, borderTop: "1px solid var(--line)", paddingTop: 20 }}>
         {prev ? (
           <Link href={`/book/${prev.slug}`} className="btn btn-ghost">
-            {tr("book.prev", lang)} · {lang === "ko" ? prev.koTitle : prev.enTitle}
+            {tr("book.prev", lang)} · {tt(prev.koTitle, prev.enTitle)}
           </Link>
         ) : <span />}
         {next ? (
           <Link href={`/book/${next.slug}`} className="btn btn-ghost">
-            {lang === "ko" ? next.koTitle : next.enTitle} · {tr("book.next", lang)}
+            {tt(next.koTitle, next.enTitle)} · {tr("book.next", lang)}
           </Link>
         ) : <span />}
       </nav>

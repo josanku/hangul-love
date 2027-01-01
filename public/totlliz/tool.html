@@ -371,7 +371,7 @@ const pic=async()=>{const c=[asis,square,phone][S.shape](),t=[...S.text.normaliz
 if(parent!=window){$('sns').hidden=false;$('sns').onclick=async()=>{if(!S.text.trim())return say('먼저 글을 써 주세요.');say('');const s=pack(),img=card(),text=S.text,[b,name]=await pic();parent.postMessage({totlliz:'sns',s,img,text,name,file:await b},location.origin)}}
 // 품은 페이지의 예시 고르기: draw 는 지금 화면을 건드리지 않고 작은 그림을 그리고, open 은 예시를 띄운 뒤 바꿀 말을 골라 놓는다
 {const site=structuredClone(FIRST),mk=o=>({...structuredClone(site),...o,font:o.font?Math.max(0,F.findIndex(f=>f[0]==o.font)):site.font});
- window.totlliz={draw:async(o,h=315)=>{const n=mk(o),[w,f]=fam(n.font);await Promise.allSettled(f.split(',').slice(0,-1).map(x=>document.fonts.load(`${w} 40px ${x}`,'TFOL')));const was={...S};cache={};try{Object.assign(S,n,{sig:false});return fitted(600,h,0).toDataURL('image/jpeg',.86)}finally{Object.assign(S,was);cache={}}},
+ window.totlliz={draw:async(o,h=315,w0=600,sig=false)=>{const n=mk(o),[w,f]=fam(n.font);await Promise.allSettled(f.split(',').slice(0,-1).map(x=>document.fonts.load(`${w} 40px ${x}`,'TFOL')));const was={...S};cache={};try{Object.assign(S,n,{sig});return fitted(w0,h,0,w0/60).toDataURL('image/jpeg',.86)}finally{Object.assign(S,was);cache={}}},
  open:(o,a,b,quiet)=>{const w=top_();guest=true;if(w.location.hash.startsWith('#s=')||w.location.search)w.history.replaceState(w.history.state,'',w.location.pathname);Object.assign(S,mk(o));for(const[i,k]of[['t','text'],['size','size'],['amt','amt'],['mid','mid'],['up','up']])$(i).value=S[k];need();if(quiet)return;const t=$('t');t.focus({preventScroll:true});t.setSelectionRange(a,b)}}}
 window.claude?.use?.('downloads').then(d=>{if(!d)return;$('sl').hidden=$('sr').hidden=false;
  const put=async(b,name,ok)=>{try{await d.save({filename:name,data:b});say(ok)}catch(e){say('저장이 취소되었거나 되지 않았습니다. 다시 눌러 주세요.')}};
@@ -383,4 +383,5 @@ window.claude?.use?.('downloads').then(d=>{if(!d)return;$('sl').hidden=$('sr').h
 const start=d=>{load(d);$('t').value=S.text;$('size').value=S.size;$('amt').value=S.amt;$('mid').value=S.mid;$('up').value=S.up;need();const ro=new ResizeObserver(draw);ro.observe($('wall'))};
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
 }
-</script></body></html>
+</script>
+<script src="/totlliz/keys.js"></script><script src="/totlliz/ui.js"></script></body></html>

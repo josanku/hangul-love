@@ -13,12 +13,14 @@ export const STYLES: Omit<Look, "text">[] = [
   { font: "Times", ...PLAIN, col: 0 },
 ];
 
-export type Theme = "newyear" | "name" | "idol" | "words";
+export type Theme = "newyear" | "birthday" | "name" | "idol" | "oed" | "words";
 export const THEMES: { id: Theme; href: string; ko: string; en: string; sample: Look }[] = [
   { id: "newyear", href: "/totlliz/newyear", ko: "새해 인사 쓰기", en: "New Year greetings", sample: { text: "새해 복 많이 \n받으세요\n2027" } },
+  { id: "birthday", href: "/totlliz/birthday", ko: "생일 축하 쓰기", en: "Birthday greetings", sample: { text: "생일\n축하해", font: "Cherry", col: 5, oh: 5 } },
   { id: "name", href: "/totlliz/name", ko: "내 이름 쓰기", en: "Write my name", sample: { text: "하늘", ...STYLES[5] } },
-  { id: "idol", href: "/totlliz/idol", ko: "나의 아이돌 이름 쓰기", en: "Write my idol's name", sample: { text: "우리 별\n사랑해", font: "Rye", col: 2, oh: 2 } },
-  { id: "words", href: "/totlliz/words", ko: "인기 한국 단어", en: "Popular Korean words", sample: { text: "대박", ...STYLES[3] } },
+  { id: "idol", href: "/totlliz/idol", ko: "나의 아이돌에게 쓰기", en: "Write to my idol", sample: { text: "우리 별\n사랑해", font: "Rye", col: 2, oh: 2 } },
+  { id: "oed", href: "/totlliz/oed", ko: "옥스퍼드 사전 속 한국말", en: "Korean words in the Oxford dictionary", sample: { text: "대박", ...STYLES[3] } },
+  { id: "words", href: "/totlliz/words", ko: "인기 한국 단어", en: "Popular Korean words", sample: { text: "사랑해", font: "Lobster", col: 2, oh: 2 } },
 ];
 
 export const frame = () => document.querySelector<HTMLIFrameElement>("#try iframe");
@@ -29,9 +31,9 @@ export async function toolReady() {
 }
 export const hit = (e: string) => navigator.sendBeacon?.("/api/totlliz/event", JSON.stringify({ e }));
 
-export function toStage() {
+export function toStage(behavior: ScrollBehavior = "smooth") {
   const f = frame(), wall = f?.contentDocument?.getElementById("wall");
-  if (f && wall) window.scrollTo({ top: scrollY + f.getBoundingClientRect().top + wall.offsetTop - 60, behavior: "smooth" });
+  if (f && wall) window.scrollTo({ top: scrollY + f.getBoundingClientRect().top + wall.offsetTop - 60, behavior });
 }
 
 // ── Names, through the public API of myhangulname.com ────────────────
@@ -58,7 +60,7 @@ export async function toHangul(name: string, lang: string): Promise<NameResult> 
   if (!r.ok || !variants.length) throw new Error("failed");
   return { variants, origin: typeof d?.origin === "string" ? d.origin : "" };
 }
-export const whyNot = (e: unknown, ko: boolean) =>
+export const whyNot = (e: unknown, t: (ko: string, en: string) => string) =>
   (e as Error)?.message === "busy"
-    ? ko ? "지금 이름을 바꾸는 사람이 많습니다. 잠시 뒤 다시 하거나 한글로 직접 써 주세요." : "Too many conversions right now. Try again later, or type it in Hangul."
-    : ko ? "한글로 바꾸지 못했습니다. 잠시 뒤 다시 눌러 주세요." : "Could not convert. Please try again later.";
+    ? t("지금 이름을 바꾸는 사람이 많습니다. 잠시 뒤 다시 하거나 한글로 직접 써 주세요.", "Too many conversions right now. Try again later, or type it in Hangul.")
+    : t("한글로 바꾸지 못했습니다. 잠시 뒤 다시 눌러 주세요.", "Could not convert. Please try again later.");

@@ -8,7 +8,7 @@ import { h2 } from "./ui";
 
 /** Doors to the four theme pages, each with one example drawn by the tool. */
 export default function Promo() {
-  const ko = useLang().lang === "ko";
+  const { tt } = useLang();
   const [shots, setShots] = useState<string[]>([]);
   useEffect(() => {
     let live = true;
@@ -24,7 +24,7 @@ export default function Promo() {
   }, []);
   return (
     <section id="ideas" className="container" aria-labelledby="ideas-title" style={{ padding: "4px 20px 20px" }}>
-      <h2 id="ideas-title" style={h2}>{ko ? "무엇을 써 볼까요?" : "What will you write?"}</h2>
+      <h2 id="ideas-title" style={h2}>{tt("무엇을 써 볼까요?", "What will you write?")}</h2>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(200px, calc(50% - 5px)), 1fr))", gap: 10 }}>
         {THEMES.map((x, i) => (
           <Link key={x.id} href={x.href} style={{ border: "1px solid var(--line)", borderRadius: 12, overflow: "hidden", color: "var(--ink)", textDecoration: "none" }}>
@@ -32,7 +32,7 @@ export default function Promo() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               {shots[i] && <img src={shots[i]} alt="" width={600} height={315} style={{ display: "block", width: "100%", height: "auto" }} />}
             </span>
-            <span style={{ display: "block", padding: "10px 12px", fontWeight: 700 }}>{ko ? x.ko : x.en}</span>
+            <span style={{ display: "block", padding: "10px 12px", fontWeight: 700 }}>{tt(x.ko, x.en)}</span>
           </Link>
         ))}
       </div>

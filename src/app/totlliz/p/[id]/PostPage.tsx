@@ -12,8 +12,8 @@ import { postPath } from "../../paths";
 type Props = { id: string; s: string; text: string; name: string; note: string; ts: string };
 
 export default function PostPage({ id, s, text, name, note, ts }: Props) {
-  const { lang } = useLang();
-  const t = (ko: string, en: string) => (lang === "ko" ? ko : en);
+  const { lang, tt } = useLang();
+  const t = tt;
   const router = useRouter();
   const [key, setKey] = useState<string | null>(null);
   const [said, setSaid] = useState("");
@@ -68,7 +68,7 @@ export default function PostPage({ id, s, text, name, note, ts }: Props) {
       <img src={src} alt={text} width={1200} height={630} style={{ width: "100%", height: "auto", display: "block", margin: "12px 0 16px", border: "1px solid var(--line)", borderRadius: 14, background: "#fff" }} />
       <h1 style={{ fontSize: "1.4rem", fontWeight: 800, margin: 0, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{note || text.trim()}</h1>
       <p style={{ color: "var(--ink-soft)", margin: "4px 0 18px" }}>
-        {name} · <time dateTime={ts} suppressHydrationWarning>{new Date(ts).toLocaleDateString(lang === "ko" ? "ko-KR" : "en-US", { timeZone: "Asia/Seoul" })}</time>
+        {name} · <time dateTime={ts} suppressHydrationWarning>{new Date(ts).toLocaleDateString(lang, { timeZone: "Asia/Seoul" })}</time>
       </p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginBottom: 14 }}>
         <a href={`/totlliz#s=${s}`} className="btn btn-primary" onClick={() => navigator.sendBeacon?.("/api/totlliz/event", JSON.stringify({ e: "remix" }))}>{t("이어서 만들기", "Remix this")}</a>

@@ -10,8 +10,8 @@ const field = { padding: "0.65em 0.8em", borderRadius: 10, border: "1px solid va
 
 /** Asks for a name and a line before the letters are posted for everyone. */
 export default function PostDialog({ draft, onClose }: { draft: Draft; onClose: () => void }) {
-  const { lang } = useLang();
-  const t = (ko: string, en: string) => (lang === "ko" ? ko : en);
+  const { tt } = useLang();
+  const t = tt;
   const router = useRouter();
   const box = useRef<HTMLDialogElement>(null);
   const [name, setName] = useState(() => {
