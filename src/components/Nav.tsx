@@ -11,6 +11,7 @@ const LINKS = [
   { href: "/ime", key: "nav.ime" },
   { href: "/art", key: "nav.art" },
   { href: "/totlliz", key: "nav.totlliz" },
+  { href: "/pulche", key: "nav.pulche" },
   { href: "/name", key: "nav.name" },
   { href: "/search", key: "nav.search" },
   { href: "/about", key: "nav.about" },
@@ -20,7 +21,7 @@ export default function Nav() {
   const { lang, setLang, tt } = useLang();
   const [open, setOpen] = useState(false);
   const short = ["ko", "ja", "zh"].includes(lang);
-  const wide = short ? 1040 : lang === "en" ? 1200 : 1280; // the menu's words are longer in the other languages
+  const wide = lang === "ko" ? 1080 : lang === "zh" ? 1120 : lang === "ja" ? 1200 : lang === "en" ? 1290 : 1350; // the menu's words are longer in the other languages
 
   return (
     <header
@@ -35,7 +36,7 @@ export default function Nav() {
     >
       <div
         className="container"
-        style={{ display: "flex", alignItems: "center", height: 60, gap: 16, maxWidth: short ? undefined : 1280 }}
+        style={{ display: "flex", alignItems: "center", height: 60, gap: 16, maxWidth: short ? undefined : 1350 }}
       >
         <Link
           href="/"

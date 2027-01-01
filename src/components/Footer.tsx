@@ -22,6 +22,7 @@ export default function Footer() {
           <Link href="/ime" style={{ textDecoration: "none" }}>{tr("nav.ime", lang)}</Link>
           <Link href="/art" style={{ textDecoration: "none" }}>{tr("nav.art", lang)}</Link>
           <Link href="/totlliz" style={{ textDecoration: "none" }}>{tr("nav.totlliz", lang)}</Link>
+          <Link href="/pulche" style={{ textDecoration: "none" }}>{tr("nav.pulche", lang)}</Link>
           <Link href="/propose" style={{ fontWeight: 700 }}>{tr("nav.propose", lang)}</Link>
           <a href="https://myhangulname.com" target="_blank" rel="noopener" style={{ textDecoration: "none" }}>myhangulname.com ↗</a>
           <a href="https://hangulart.com" target="_blank" rel="noopener" style={{ textDecoration: "none" }}>hangulart.com ↗</a>

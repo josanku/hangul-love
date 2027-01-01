@@ -33,6 +33,7 @@ export const t: Dict = {
   "nav.learn": { ko: "배우기", en: "Learn" },
   "nav.art": { ko: "한글아트", en: "Hangul Art" },
   "nav.totlliz": { ko: "토틀리즈 한글", en: "TOTL LIZ" },
+  "nav.pulche": { ko: "조산구 풀체", en: "JoSanKu Pulche" },
   "nav.name": { ko: "내 한글이름", en: "My Hangul Name" },
   "nav.search": { ko: "검색", en: "Search" },
   "nav.wehome": { ko: "위홈과 한글", en: "Wehome" },
