@@ -11,7 +11,6 @@ const LINKS = [
   { href: "/totlliz", key: "nav.totlliz" },
   { href: "/name", key: "nav.name" },
   { href: "/search", key: "nav.search" },
-  { href: "/wehome", key: "nav.wehome" },
   { href: "/about", key: "nav.about" },
 ];
 

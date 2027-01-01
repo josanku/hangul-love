@@ -12,7 +12,7 @@ const MAX = 5; // the same as MAX in public/totlliz/film.js
  * changed it there, the tool keeps following the words typed on this page.
  * `small` shows many at once: square pictures, three in a row on a phone.
  */
-export default function Looks({ looks, means, notes, chosen, onChoose, min = 240, small }: { looks: Look[]; /** What each one says, in the visitor's language. */ means?: string[]; notes?: string[]; chosen: number | null; onChoose: (i: number) => void; min?: number; small?: boolean }) {
+export default function Looks({ looks, names, means, notes, chosen, onChoose, min = 240, small }: { looks: Look[]; /** Written under the picture when it differs from the text, such as a word broken over two lines. */ names?: string[]; /** What each one says, in the visitor's language. */ means?: string[]; notes?: string[]; chosen: number | null; onChoose: (i: number) => void; min?: number; small?: boolean }) {
   const [shots, setShots] = useState<Record<string, string>>({});
   const { tt } = useLang();
   const [picked, setPicked] = useState<string[] | null>(null); // looks going into one film, in order; null while not choosing
@@ -90,7 +90,7 @@ export default function Looks({ looks, means, notes, chosen, onChoose, min = 240
             {shots[keys[i]] && <img src={shots[keys[i]]} alt="" width={600} height={height} style={{ display: "block", width: "100%", height: "auto" }} />}
           </span>
           <span style={{ display: "block", padding: small ? "6px 8px" : "8px 10px", fontSize: small ? "0.8rem" : "0.92rem", lineHeight: small ? 1.35 : undefined, wordBreak: "keep-all", overflowWrap: "anywhere" }}>
-            <strong style={{ display: "block", fontWeight: 700 }}>{l.text.replace(/\s+/g, " ").trim()}</strong>
+            <strong style={{ display: "block", fontWeight: 700 }}>{names?.[i] ?? l.text.replace(/\s+/g, " ").trim()}</strong>
             {means?.[i] && <span dir="auto" style={{ display: "block", marginTop: 1 }}>{means[i]}</span>}
             {notes?.[i] && <span style={{ display: "block", color: "var(--ink-soft)", fontSize: "0.85rem" }}>{notes[i]}</span>}
           </span>
