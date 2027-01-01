@@ -20,6 +20,7 @@ export default function Footer() {
           <Link href="/learn" style={{ textDecoration: "none" }}>{tr("nav.learn", lang)}</Link>
           <Link href="/art" style={{ textDecoration: "none" }}>{tr("nav.art", lang)}</Link>
           <Link href="/totlliz" style={{ textDecoration: "none" }}>{tr("nav.totlliz", lang)}</Link>
+          <Link href="/wehome" style={{ textDecoration: "none" }}>{tr("nav.wehome", lang)}</Link>
           <a href="https://myhangulname.com" target="_blank" rel="noopener" style={{ textDecoration: "none" }}>myhangulname.com ↗</a>
           <a href="https://hangulart.com" target="_blank" rel="noopener" style={{ textDecoration: "none" }}>hangulart.com ↗</a>
         </nav>

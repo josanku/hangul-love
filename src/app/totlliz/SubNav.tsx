@@ -21,7 +21,8 @@ export default function SubNav({ here }: { here?: (typeof PAGES)[number]["id"] }
         </Link>
       ))}
       {here === "tool" && <a href="#comments" className="btn btn-ghost" style={{ padding: "0.5em 1.1em" }}>{tt("댓글", "Comments")}</a>}
-      <a href="https://wehome.me" target="_blank" rel="noopener" className="btn btn-ghost" style={{ padding: "0.5em 1.1em" }}>{tt("위홈 wehome.me", "wehome.me")} ↗</a>
+      <Link href="/wehome" className="btn btn-ghost" style={{ padding: "0.5em 1.1em" }}>{tt("위홈과 한글", "Wehome and Hangul")}</Link>
+      <a href="https://wehome.me" target="_blank" rel="noopener" className="btn btn-ghost" style={{ padding: "0.5em 1.1em" }}>wehome.me ↗</a>
     </nav>
   );
 }

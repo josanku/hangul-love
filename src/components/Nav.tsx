@@ -11,6 +11,7 @@ const LINKS = [
   { href: "/totlliz", key: "nav.totlliz" },
   { href: "/name", key: "nav.name" },
   { href: "/search", key: "nav.search" },
+  { href: "/wehome", key: "nav.wehome" },
   { href: "/about", key: "nav.about" },
 ];
 
@@ -54,7 +55,7 @@ export default function Nav() {
             left: 0,
             right: 0,
             flexDirection: open ? "column" : "row",
-            gap: open ? 4 : 22,
+            gap: open ? 4 : 18,
             padding: open ? 12 : 0,
             background: open ? "var(--paper)" : "transparent",
             borderBottom: open ? "1px solid var(--line)" : "none",
@@ -90,11 +91,11 @@ export default function Nav() {
       </div>
 
       <style>{`
-        @media (max-width: 860px) {
+        @media (max-width: 1020px) {
           .hl-nav { display: none; }
           .hl-burger { display: inline-flex !important; }
         }
-        @media (min-width: 861px) {
+        @media (min-width: 1021px) {
           .hl-nav { display: flex !important; position: static !important; flex-direction: row !important; }
         }
       `}</style>

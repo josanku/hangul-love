@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useLang } from "@/lib/i18n";
+import Films from "../Films";
 import GreetingPage from "../GreetingPage";
 import { NEW_YEAR } from "../greetings";
 
@@ -13,6 +14,7 @@ export default function View() {
       <p style={{ margin: "14px 0 0" }}>
         <Link href="/totlliz/newyear/pictures" className="btn btn-ghost">{tt("완성된 그림 내려받기", "Download finished pictures")}</Link>
       </p>
+      <div style={{ marginTop: 18 }}><Films only={3} /></div>
     </GreetingPage>
   );
 }

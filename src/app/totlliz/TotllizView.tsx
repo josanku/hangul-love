@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import Comments from "@/components/Comments";
 import LikeButton from "@/components/LikeButton";
 import { useLang } from "@/lib/i18n";
+import Films from "./Films";
 import Gallery from "./Gallery";
 import Promo from "./Promo";
 import Rights from "./Rights";
@@ -58,6 +59,10 @@ export default function TotllizView() {
       <section id="gallery" className="container" style={{ scrollMarginTop: 60, paddingTop: 36, paddingBottom: 40 }}>
         <h2 className="serif" style={{ fontSize: "1.6rem", fontWeight: 800, margin: "0 0 16px" }}>{tt("모두의 글자", "Everyone's letters")}</h2>
         <Gallery limit={6} />
+      </section>
+      <section className="container" style={{ paddingBottom: 40 }}>
+        <h2 className="serif" style={{ fontSize: "1.6rem", fontWeight: 800, margin: "0 0 16px" }}>{tt("20초 영상으로 보기", "See it in 20 seconds")}</h2>
+        <Films />
       </section>
       <section className="container" style={{ paddingBottom: 40 }}>
         <h2 className="serif" style={{ fontSize: "1.6rem", fontWeight: 800, margin: "0 0 8px" }}>{tt("토틀리즈 한글은", "About TOTL LIZ")}</h2>

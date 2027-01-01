@@ -30,15 +30,16 @@ export default function View() {
             const n = String(i + 1).padStart(2, "0"), src = `/totlliz/cards/newyear-${n}.jpg`, words = l.text.replace(/\s+/g, " ").trim();
             return (
               <li key={n} className="card" style={{ padding: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
-                <a href={src} target="_blank" rel="noopener" style={{ display: "block", background: "#fff" }}>
+                <Link href={`/totlliz/newyear/pictures/${i + 1}`} style={{ display: "block", background: "#fff" }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={src} alt={words} width={1080} height={1080} loading={i < 8 ? "eager" : "lazy"} style={{ display: "block", width: "100%", height: "auto" }} />
-                </a>
+                </Link>
                 <div style={{ padding: "10px 12px 12px", display: "flex", flexDirection: "column", gap: 8, flex: 1, wordBreak: "keep-all" }}>
                   <span style={{ flex: 1 }}>{words}{!ko && <span style={{ display: "block", color: "var(--ink-soft)", fontSize: "0.85rem" }}>{tt("", l.en)}</span>}</span>
                   <span style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                     <a href={src} download={`totlliz-newyear-${n}.jpg`} className="btn btn-primary" style={small} onClick={save}>{tt("내려받기", "Download")}</a>
                     <Link href={`/totlliz/newyear?n=${i + 1}`} className="btn btn-ghost" style={small}>{tt("바꿔 쓰기", "Edit")}</Link>
+                    <Link href={`/totlliz/newyear/pictures/${i + 1}`} className="btn btn-ghost" style={small}>{tt("공유", "Share")}</Link>
                   </span>
                 </div>
               </li>

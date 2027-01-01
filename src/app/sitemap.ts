@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
 import { BOOK_TOTAL, type Lang } from "@/lib/bookPages";
+import { NEW_YEAR } from "./totlliz/greetings";
 import { CHAPTERS } from "@/lib/chapters";
 
 const BASE = "https://hangul.love";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPages = ["", "/book", "/book/jeoma", "/learn", "/art", "/totlliz", "/totlliz/newyear", "/totlliz/newyear/pictures", "/totlliz/birthday", "/totlliz/oed", "/totlliz/name", "/totlliz/idol", "/totlliz/words", "/totlliz/gallery", "/totlliz/about", "/name", "/search", "/about"].map((p) => ({
+  const staticPages = ["", "/book", "/book/jeoma", "/learn", "/art", "/totlliz", "/totlliz/newyear", "/totlliz/newyear/pictures", "/totlliz/birthday", "/totlliz/oed", "/totlliz/name", "/totlliz/idol", "/totlliz/words", "/totlliz/gallery", "/totlliz/about", "/name", "/wehome", "/search", "/about"].map((p) => ({
     url: `${BASE}${p}`,
     changeFrequency: "weekly" as const,
     priority: p === "" ? 1 : 0.7,
@@ -28,5 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   });
 
-  return [...staticPages, ...chapterPages, ...readPages];
+  const cards = NEW_YEAR.map((_, i) => ({ url: `${BASE}/totlliz/newyear/pictures/${i + 1}`, changeFrequency: "yearly" as const, priority: 0.4 }));
+
+  return [...staticPages, ...cards, ...chapterPages, ...readPages];
 }
