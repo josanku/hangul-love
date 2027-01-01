@@ -13,6 +13,14 @@
 @font-face{font-family:"Zilla Slab";font-weight:500;font-display:swap;src:url(/totlliz/fonts/zilla-slab.woff2) format("woff2")}
 @font-face{font-family:"Courier Prime";font-weight:400;font-display:swap;src:url(/totlliz/fonts/courier-prime.woff2) format("woff2")}
 @font-face{font-family:"Special Elite";font-weight:400;font-display:swap;src:url(/totlliz/fonts/special-elite.woff2) format("woff2")}
+@font-face{font-family:"TT2020 B";font-weight:400;font-display:swap;src:url(/totlliz/fonts/tt2020-styleb.woff2) format("woff2")}
+@font-face{font-family:"TT2020 D";font-weight:400;font-display:swap;src:url(/totlliz/fonts/tt2020-styled.woff2) format("woff2")}
+@font-face{font-family:"TT2020 E";font-weight:400;font-display:swap;src:url(/totlliz/fonts/tt2020-stylee.woff2) format("woff2")}
+@font-face{font-family:"TT2020 F";font-weight:400;font-display:swap;src:url(/totlliz/fonts/tt2020-stylef.woff2) format("woff2")}
+@font-face{font-family:"Old Timey Mono";font-weight:400;font-display:swap;src:url(/totlliz/fonts/old-timey-mono.woff2) format("woff2")}
+@font-face{font-family:"Cutive Mono";font-weight:400;font-display:swap;src:url(/totlliz/fonts/cutive-mono.woff2) format("woff2")}
+@font-face{font-family:"Cutive";font-weight:400;font-display:swap;src:url(/totlliz/fonts/cutive.woff2) format("woff2")}
+@font-face{font-family:"Courier Prime";font-weight:700;font-display:swap;src:url(/totlliz/fonts/courier-prime-bold.woff2) format("woff2")}
 @font-face{font-family:"Arimo";font-weight:400;font-display:swap;src:url(/totlliz/fonts/arimo.woff2) format("woff2")}
 @font-face{font-family:"Jost";font-weight:500;font-display:swap;src:url(/totlliz/fonts/jost.woff2) format("woff2")}
 @font-face{font-family:"Oswald";font-weight:500;font-display:swap;src:url(/totlliz/fonts/oswald.woff2) format("woff2")}
@@ -147,7 +155,9 @@ const $=i=>document.getElementById(i),F=[['Times','Tinos'],['Bodoni','"Bodoni Mo
 ['Chancery','Quintessential'],['Inline','"Bungee Inline"'],['Almendra','Almendra'],['Blackletter','UnifrakturCook',700],['Pinyon','"Pinyon Script"'],['Limelight','Limelight'],['Poiret','"Poiret One"'],['Monoton','Monoton'],['Rye','Rye'],['Shade','"Bungee Shade"'],['Megrim','Megrim'],['Pixel','"Press Start 2P"'],['Glitch','"Rubik Glitch"'],
 ['Faster','"Faster One"'],['Ewert','"Ewert"'],['Codystar','"Codystar"'],['Bubbles','"Rubik Bubbles"'],['Maze','"Rubik Maze"'],['Kablammo','"Kablammo"'],['Moirai','"Moirai One"'],['Climate','"Climate Crisis"'],
 ['Fascinate','"Fascinate Inline"'],['Candy','"Emilys Candy"'],['Train','"Train One"'],['Londrina','"Londrina Shadow"'],['Plaster','"Plaster"'],['Rampart','"Rampart One"'],['Sixtyfour','"Sixtyfour"'],['Mystery','"Mystery Quest"'],
-['Cherry','"Cherry Bomb One"'],['Wet Paint','"Rubik Wet Paint"'],['Caesar','"Caesar Dressing"'],['Sketch','"Cabin Sketch"']];
+['Cherry','"Cherry Bomb One"'],['Wet Paint','"Rubik Wet Paint"'],['Caesar','"Caesar Dressing"'],['Sketch','"Cabin Sketch"'],
+// 타자기체 여덟. 차례가 링크에 남으므로 맨 뒤에 두고, 단추만 Typewriter 옆에 놓는다. Faded 는 파일이 커서(대문자와 숫자만 담음) 단추는 다른 글꼴로 보인다
+['Ribbon','"TT2020 E"'],['Inked','"TT2020 B"'],['Worn','"TT2020 D"'],['Faded','"TT2020 F"',400,'"TT2020 D"'],['Old Timey','"Old Timey Mono"'],['Thin Type','"Cutive Mono"'],['Wide Type','Cutive'],['Courier Bold','"Courier Prime"',700]];
 // 조각 = [글자, 오른쪽으로 90° 돌린 횟수, 크기]. d: c 세로 쌓기, r 가로 놓기, k 겹치기(ㅋ), p ㅍ
 const P=(...p)=>({d:'r',p}),C=(...p)=>({d:'c',p});
 const M={'ㄱ':[P(['L',2])],'ㄴ':[P(['L',0])],'ㄷ':[P(['U',1]),P(['C',0])],'ㄹ':[P(['Z',0]),P(['S',0]),P(['N',1])],'ㅁ':[P(['D',0]),P(['M',0])],
@@ -414,7 +424,7 @@ var TO=[0,1,2,3,4,5,6,8,7],SO=[0,1,2,3,4,5,6,8,9,7],LO=[0,1,3,4,2],OO=[0,1,2,6,7
 const keep=()=>{if(!guest)try{localStorage.setItem('ymhg',JSON.stringify(S))}catch(e){}window.claude?.hot?.snapshot?.(()=>S)};
 const all=()=>{ui();draw();grids();keep()};
 const need=async()=>{await Promise.allSettled((S.mf?F.map((_,i)=>i):[S.font]).flatMap(i=>{const[w,f]=fam(i);return f.split(',').slice(0,-1).map(x=>document.fonts.load(`${w} 40px ${x}`,'TFOL'))}));cache={};all()};
-$('fonts').innerHTML=F.map((f,i)=>`<button style='font-family:${f[1]},serif;font-weight:${f[2]||400}'>${f[0]}</button>`).join('');
+$('fonts').innerHTML=F.map((f,i)=>`<button style='order:${i<8?0:i<45?2:1};font-family:${f[3]||f[1]},serif;font-weight:${f[2]||400}'>${f[0]}</button>`).join('');
 for(const[k,v]of[['mf',['하나로','한글 한 자마다','영문 한 자마다']],['lay',['정자','삐뚤빼뚤','반쯤 풀어쓰기','반쯤 풀어쓰기, 영문처럼','풀어쓰기']],['same',['글자에 맞춰 조절','모두 같은 크기']],['ss',['V와 A 하나씩','같은 글자 둘']],['oh',['그림 없음','미소','하트','태양','태극','꽃 하나','꽃 여러 개 섞기','전체 섞기']],['tri',['그림 없음','텐트','트리','고깔모자','수박','피자','눈 덮인 산','기도하는 손','세모 섞기']],['sq',['그림 없음','선물','편지','케이크','식빵','주사위','텔레비전','달러 지폐','금고','네모 섞기']],['one',['줄마다','한 줄로']],['shape',['화면대로','정사각형','핸드폰']],['ohw',['모든 ㅇ','첫소리 ㅇ만']],['ohc',['이모티콘 색','글자 색']],['col',['단일색','하초빨 (한글 뿌리)','하초빨 (영문 꼴)','첫가끝 하초빨','첫가끝 하초빨 섞기','한국 전통색','단청색','서울색','여의도색','BTS색','블랙핑크색','캔디색']]]){$(k).innerHTML=v.map(t=>`<button>${t}</button>`).join('');$(k).onclick=e=>{const i=[...$(k).children].indexOf(e.target);if(i>=0){const was=S[k];S[k]=k=='same'||k=='ss'||k=='one'?!!i:k=='lay'?LO[i]:k=='oh'?OO[i]:k=='col'?CO[i]:k=='sq'?SO[i]:k=='tri'?TO[i]:i;if(S[k]===was&&(k=='tri'||k=='sq'||k=='oh'&&was!=3))S[k]=0;if(k=='oh'&&S.oh==3)S.fl=(S.fl+1+Math.floor(Math.random()*(FL.length-1)))%FL.length;all()}}}
 $('col2').innerHTML=NEW.map(([n,b,q])=>`<button><i style="--s:${b}">${q.map(c=>`<u style="--s:${c}"></u>`).join('')}</i>${n}</button>`).join('');
 $('bgs').innerHTML=BGS.map(c=>`<button class="sw" data-c="${c}" aria-label="${c}" style="--s:${c}"></button>`).join('');
@@ -430,9 +440,9 @@ $('t').oninput=e=>{S.text=e.target.value.normalize('NFC');draw();keep();relook()
 // 모양 보고 고르기: 지금 쓴 글을 여러 글꼴, 배치, 색, 바탕으로 작게 그려 보여 주고, 누르면 그대로 쓴다. 영문은 모두 같은 크기가 기본이고 몇 장만 글자에 맞춰 조절한다
 const LK0={mf:0,fs:1,mx:25,lay:0,amt:100,seed:1,mid:50,up:65,same:true,col:0,tone:1,ink:'#000000',bg:WHITE,oh:0,ohw:1,ohc:0,fl:0,tri:0,sq:0};
 const LK=[{f:'Times'},{f:'Monoton',lay:1,col:5,oh:3},{f:'Bodoni',col:3,bg:'#ffd84d'},{f:'Futura',col:13},{f:'Lobster',lay:1,same:false,col:12,oh:2},{f:'Limelight',col:14,oh:6},
- {f:'Cherry',lay:1,amt:80,col:19,oh:2},{f:'Abril',col:7},{f:'Pixel',col:17},{f:'Times',same:false},{f:'Rye',lay:3,mid:40,col:18,oh:6},{f:'Oswald',lay:2,col:3,ink:'#ffffff',bg:'#e5202b'},
- {f:'Bubbles',lay:1,col:20,oh:5},{f:'Cinzel',col:25},{f:'Courier',lay:1,amt:70,col:3,bg:'#c9f2e1'},{f:'Times',mf:1,mx:12,lay:1,col:12,bg:'#fff6e9',oh:4},{f:'Helvetica',col:8},{f:'Playfair',same:false,col:22,oh:7},
- {f:'Kablammo',lay:1,col:17,oh:1},{f:'Slab',col:23,tri:5},{f:'Poiret',col:3,ink:'#ffffff',bg:'#2b1055'},{f:'Inline',lay:1,amt:60,col:15},{f:'Blackletter',col:3,bg:'#85ced1'},{f:'Candy',lay:4,col:16,oh:5}];
+ {f:'Cherry',lay:1,amt:80,col:19,oh:2},{f:'Inked',lay:1,amt:70,col:3,bg:'#fff6e9'},{f:'Abril',col:7},{f:'Pixel',col:17},{f:'Times',same:false},{f:'Rye',lay:3,mid:40,col:18,oh:6},{f:'Oswald',lay:2,col:3,ink:'#ffffff',bg:'#e5202b'},
+ {f:'Ribbon',col:3,ink:'#351e28',bg:'#ffb59e',oh:2},{f:'Bubbles',lay:1,col:20,oh:5},{f:'Cinzel',col:25},{f:'Courier',lay:1,amt:70,col:3,bg:'#c9f2e1'},{f:'Times',mf:1,mx:12,lay:1,col:12,bg:'#fff6e9',oh:4},{f:'Helvetica',col:8},{f:'Faded',col:3,ink:'#1d3a8a'},{f:'Playfair',same:false,col:22,oh:7},
+ {f:'Kablammo',lay:1,col:17,oh:1},{f:'Slab',col:23,tri:5},{f:'Poiret',col:3,ink:'#ffffff',bg:'#2b1055'},{f:'Inline',lay:1,amt:60,col:15},{f:'Blackletter',col:3,bg:'#85ced1'},{f:'Thin Type',lay:1,amt:60,col:3,ink:'#ffffff',bg:'#1f6b45'},{f:'Worn',col:3,ink:'#ffffff',bg:'#111111'},{f:'Old Timey',lay:3,mid:40,col:0},{f:'Candy',lay:4,col:16,oh:5}];
 const any=a=>a[Math.random()*a.length|0],made=()=>{const col=any([0,0,3,4,5,6,7,8,9,10,11,12,...NEW.flatMap((_,i)=>[13+i,13+i])]),dark=Math.random()<.4,lay=any([0,0,0,0,1,1,1,3,4,2]),oh=Math.random()<.5?0:any([1,2,3,4,5,6,7]);
  return{f:F[Math.random()*F.length|0][0],lay,amt:60+Math.random()*70|0,seed:1+Math.random()*900|0,tone:1+Math.random()*900|0,same:Math.random()<.8,col,ink:col==3?dark?'#ffffff':any(['#000000','#e5202b','#0067b8','#5b21b6']):'#000000',bg:col>12?NEW[col-13][1].toLowerCase():col==3&&dark?any(BGS.slice(9)):any([WHITE,...BGS.slice(0,9)]),oh,fl:Math.random()*FL.length|0,tri:oh&&Math.random()<.3?7:0}};
 const look=({f,...o})=>({...LK0,...(o.col>12?{bg:NEW[o.col-13][1].toLowerCase()}:{}),...o,font:Math.max(0,F.findIndex(x=>x[0]==f))});let lks=LK.slice(0,12),lrun=0,lwait;

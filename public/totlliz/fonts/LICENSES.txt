@@ -1,4 +1,4 @@
-Fonts in this folder, unmodified files as served by Google Fonts (Latin subset).
+Fonts in this folder, unmodified files as served by Google Fonts (Latin subset) unless noted.
 
 Tinos: SIL OFL 1.1. Copyright 2026 The Tinos Project Authors (https://github.com/googlefonts/tinos)
 Bodoni Moda: SIL OFL 1.1. Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni)
@@ -8,6 +8,11 @@ Abril Fatface: SIL OFL 1.1. Copyright (c) 2011, TypeTogether (www.type-together.
 Zilla Slab: SIL OFL 1.1. Copyright 2017, The Mozilla Foundation
 Courier Prime: SIL OFL 1.1. Copyright 2015 The Courier Prime Project Authors (https://github.com/quoteunquoteapps/CourierPrime).
 Special Elite: Apache 2.0. 
+Courier Prime Bold: same authors and license as Courier Prime above.
+Cutive Mono: SIL OFL 1.1. Copyright 2012 The Cutive Project Authors (https://github.com/googlefonts/cutivemono)
+Cutive: SIL OFL 1.1. Copyright 2012 The Cutive Project Authors (https://github.com/googlefonts/CutiveFont), with Reserved Font Names "Cutive"
+Old Timey Mono: SIL OFL 1.1. Copyright (c) 2025, Darren Embry. As distributed by Fontsource (Latin subset).
+TT2020 Style B, D, E, F: SIL OFL 1.1. Copyright (c) 2020 Fredrick R. Brennan (https://github.com/ctrlcctrlv/TT2020). Reduced to basic Latin, one drawing for each letter.
 Arimo: SIL OFL 1.1. Copyright 2026 The Arimo Project Authors (https://github.com/googlefonts/arimo)
 Jost: SIL OFL 1.1. Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type)
 Oswald: SIL OFL 1.1. Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont)
