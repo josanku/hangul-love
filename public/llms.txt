@@ -7,6 +7,7 @@
 - [What is TOTL LIZ?](https://hangul.love/totlliz/about/en): definition, letter table, examples, earlier work, license (English)
 - [토틀리즈 한글이란?](https://hangul.love/totlliz/about): 정의, 낱자표, 예시, 앞선 작업, 저작권 (한국어)
 - [Web tool](https://hangul.love/totlliz): type Korean and choose from 45 English fonts
+- [Fonts and styles](https://hangul.love/totlliz/samples): the same words in every font, color, background and layout of the tool
 - [Write a name](https://hangul.love/totlliz/name): a name in any language, turned into Hangul by its sound
 
 ## Books and learning

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { Theme } from "./themes";
 
-export function themeMeta(id: Theme | "newyear/pictures" | "gallery", name: string, description: string): Metadata {
+export function themeMeta(id: Theme | "newyear/pictures" | "gallery" | "samples", name: string, description: string): Metadata {
   const title = `${name} · 토틀리즈 한글`, url = `/totlliz/${id}`, image = `/totlliz/og-${id.replace("/", "-")}.jpg`;
   return {
     title,

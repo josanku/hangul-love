@@ -1,7 +1,11 @@
 /** Settings of the drawing tool; anything left out keeps its first-screen value. `pick` is the part of `text` selected for editing. */
 export type Look = { text: string; pick?: [number, number]; font?: string; lay?: number; col?: number; oh?: number; ohw?: number; tri?: number; sq?: number; ink?: string; same?: boolean; fl?: number };
+/** A sample as the tool writes it: `f` is the font's name, the rest are the tool's own settings. */
+export type Sample = { f: string; lay?: number; col?: number; same?: boolean; oh?: number; tri?: number; sq?: number; fl?: number; mf?: number; mx?: number; fs?: number; amt?: number; mid?: number; seed?: number; tone?: number; ink?: string; bg?: string };
+type Kit = { fonts: string[]; /** Fonts before this one are Latin, the rest Hangul. */ latin: number; pal: number; cols: number; bgs: string[]; looks: Sample[]; made(): Sample };
 type Tool = { text(): string; mean(s: string): void; draw(o: Look, height?: number): Promise<string>; open(o: Look, from: number, to: number, quiet?: boolean): void;
   filmMax: number; arm(): void;
+  kit(): Kit; snap(o: Sample, text: string): Promise<string>; wear(o: Sample, text: string): void;
   film(o: { looks?: Look[]; caps?: string[]; by?: string; tick?: (done: number) => void; stop?: AbortSignal }): Promise<FilmFile> };
 /** A short vertical film made in the visitor's own browser. `mute` when the browser could not add the sound. */
 export type FilmFile = { blob: Blob; name: string; mute: boolean; sec: number };

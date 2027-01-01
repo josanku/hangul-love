@@ -5,6 +5,7 @@ import { useLang } from "@/lib/i18n";
 
 const PAGES = [
   { id: "tool", href: "/totlliz", ko: "써 보기", en: "Try it" },
+  { id: "samples", href: "/totlliz/samples#list", ko: "글꼴과 모양 보기", en: "Fonts and styles" },
   { id: "gallery", href: "/totlliz/gallery", ko: "모두의 글자", en: "Everyone's letters" },
   { id: "about", href: "/totlliz/about", ko: "소개", en: "About" },
 ] as const;

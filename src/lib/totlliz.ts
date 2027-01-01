@@ -118,6 +118,7 @@ export const EVENTS = {
   page_words: "인기 한국 단어 화면",
   page_birthday: "생일 축하 화면",
   page_oed: "옥스퍼드 사전 한국말 화면",
+  page_samples: "글꼴과 모양 보기 화면",
   page_pictures: "새해 인사 그림 모음 화면",
   save_picture: "새해 인사 그림 내려받기",
   save: "PNG 저장",
