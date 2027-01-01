@@ -121,6 +121,8 @@ export const EVENTS = {
   page_pictures: "새해 인사 그림 모음 화면",
   save_picture: "새해 인사 그림 내려받기",
   save: "PNG 저장",
+  film: "동영상 만들기",
+  save_film: "동영상 저장과 공유",
   post: "올리기",
   remix: "이어서 만들기",
 } as const;

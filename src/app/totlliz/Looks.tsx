@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLang } from "@/lib/i18n";
 import { hit, tool, toolReady, toStage, type Look } from "./themes";
+import { pill } from "./ui";
+
+const MAX = 5; // the same as MAX in public/totlliz/film.js
 
 /**
  * Pictures of ready-made looks. Choosing one puts it in the tool below. While the visitor has not
@@ -10,6 +14,8 @@ import { hit, tool, toolReady, toStage, type Look } from "./themes";
  */
 export default function Looks({ looks, notes, chosen, onChoose, min = 240, small }: { looks: Look[]; notes?: string[]; chosen: number | null; onChoose: (i: number) => void; min?: number; small?: boolean }) {
   const [shots, setShots] = useState<Record<string, string>>({});
+  const { tt } = useLang();
+  const [picked, setPicked] = useState<string[] | null>(null); // looks going into one film, in order; null while not choosing
   const mine = useRef(false); // changed by hand in the tool
   const height = small ? 600 : 315;
   const keys = looks.map((l) => JSON.stringify(l));
@@ -54,11 +60,31 @@ export default function Looks({ looks, notes, chosen, onChoose, min = 240, small
     toStage();
   };
 
+  const pick = (k: string) => setPicked((p) => !p ? p : p.includes(k) ? p.filter((x) => x !== k) : p.length < MAX ? [...p, k] : p);
+  const film = () => {
+    if (!picked?.length) return;
+    tool()?.arm();
+    window.postMessage({ totlliz: "film", looks: picked.map((k) => JSON.parse(k)) }, location.origin);
+  };
+
   return (
+    <>
+    {small && (
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", marginBottom: 10, ...(picked ? { position: "sticky", top: 64, zIndex: 5, padding: "10px 12px", border: "1px solid var(--line)", borderRadius: 12, background: "var(--paper)" } : {}) }}>
+        {picked ? (
+          <>
+            <span role="status" style={{ flex: "1 1 200px" }}>{tt("동영상에 넣을 그림을 차례로 고르세요. {n}/{max}", "Choose pictures for the video, in order. {n}/{max}", { n: picked.length, max: MAX })}</span>
+            <button type="button" className="btn btn-primary" style={pill} disabled={!picked.length} onClick={film}>{tt("동영상 만들기", "Make a video")}</button>
+            <button type="button" className="btn btn-ghost" style={pill} onClick={() => setPicked(null)}>{tt("그만두기", "Cancel")}</button>
+          </>
+        ) : <button type="button" className="btn btn-ghost" style={pill} onClick={() => setPicked([])}>{tt("여러 장 골라 동영상 만들기", "Make a video from several pictures")}</button>}
+      </div>
+    )}
     <div style={{ display: "grid", gridTemplateColumns: small ? "repeat(auto-fill, minmax(min(150px, calc((100% - 16px) / 3)), 1fr))" : `repeat(auto-fill, minmax(min(${min}px, calc(50% - 5px)), 1fr))`, gap: small ? 8 : 10 }}>
       {looks.map((l, i) => (
-        <button key={i} type="button" aria-pressed={i === chosen} onClick={() => choose(i)}
-          style={{ display: "flex", flexDirection: "column", alignItems: "stretch", padding: 0, border: "1px solid", borderColor: i === chosen ? "var(--ink)" : "var(--line)", borderRadius: 12, overflow: "hidden", background: "var(--paper)", color: "var(--ink)", cursor: "pointer", font: "inherit", textAlign: "left" }}>
+        <button key={i} type="button" aria-pressed={picked ? picked.includes(keys[i]) : i === chosen} onClick={() => (picked ? pick(keys[i]) : choose(i))}
+          style={{ position: "relative", outline: picked?.includes(keys[i]) ? "3px solid var(--accent)" : undefined, display: "flex", flexDirection: "column", alignItems: "stretch", padding: 0, border: "1px solid", borderColor: i === chosen ? "var(--ink)" : "var(--line)", borderRadius: 12, overflow: "hidden", background: "var(--paper)", color: "var(--ink)", cursor: "pointer", font: "inherit", textAlign: "left" }}>
+          {picked && <span aria-hidden="true" style={{ position: "absolute", top: 6, left: 6, width: 28, height: 28, display: "grid", placeItems: "center", borderRadius: 14, border: "2px solid var(--accent)", background: picked.includes(keys[i]) ? "var(--accent)" : "#fff", color: "#fff", fontWeight: 800, fontSize: "0.9rem" }}>{picked.indexOf(keys[i]) + 1 || ""}</span>}
           <span style={{ display: "block", aspectRatio: `600 / ${height}`, background: "#fff" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             {shots[keys[i]] && <img src={shots[keys[i]]} alt="" width={600} height={height} style={{ display: "block", width: "100%", height: "auto" }} />}
@@ -70,5 +96,6 @@ export default function Looks({ looks, notes, chosen, onChoose, min = 240, small
         </button>
       ))}
     </div>
+    </>
   );
 }

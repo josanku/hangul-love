@@ -26,7 +26,7 @@ export default function ThemePage({ id, title, lead, gift, children }: { id: The
         <p style={{ margin: "0 0 18px", maxWidth: 680, color: "var(--ink-soft)" }}>{lead}</p>
         {children}
       </div>
-      <Stage gift={gift} />
+      <Stage gift={gift} fans={id === "idol"} />
       <Rights />
     </>
   );

@@ -103,7 +103,7 @@ button.sw{width:44px;padding:0;background:var(--s);border-color:#8b8f99}button.s
 <textarea id="t" rows="3" aria-label="한글 입력" spellcheck="false">새해 복 많이 
 받으세요
 2027</textarea>
-<div class="r" id="sh" role="group" aria-label="공유"><button id="link" class="go">현재 화면 공유</button><button id="site">토틀리즈 공유</button><button id="sns" hidden>SNS에 올리기</button><button id="share">그림 공유</button><button id="post" hidden>모두에게 올리기</button></div>
+<div class="r" id="sh" role="group" aria-label="공유"><button id="link" class="go">현재 화면 공유</button><button id="site">토틀리즈 공유</button><button id="film" hidden>동영상 만들기</button><button id="sns" hidden>SNS에 올리기</button><button id="share">그림 공유</button><button id="post" hidden>모두에게 올리기</button></div>
 <div class="r" id="quiz" role="group" aria-label="영문 글자 복사"><span id="plain" dir="ltr"></span><button id="qa">영문만 복사</button><button id="qb">한글 정답까지 복사</button></div>
 <p id="msg" role="status" hidden></p>
 <div class="o"><span>전체</span><div class="r"><label>크게·작게 <input type="range" id="size" min="50" max="260" value="120"></label></div>
@@ -401,7 +401,7 @@ const send=async(b,p)=>{const o=b.dataset.o??=b.textContent,done=t=>{b.textConte
 const hit=e=>{try{navigator.sendBeacon('/api/totlliz/event',JSON.stringify({e,src:sessionStorage.getItem('hl.src')}))}catch(x){}};
 // 내보낸 글(저장, 공유, 복사, 올리기)의 말과 모양을 이름 없이 센다. 같은 글은 한 번만
 const wrote=new Set(),note=()=>{const text=S.text.replace(/\s+/g,' ').trim(),w={text,font:S.mf?'섞기':F[S.font][0],col:S.col,oh:S.oh,tri:S.tri,sq:S.sq,lang:document.documentElement.lang||'ko'},k=JSON.stringify(w);if(!text||wrote.has(k))return;wrote.add(k);try{navigator.sendBeacon('/api/totlliz/wrote',k)}catch(x){}};
-addEventListener('click',e=>{if(e.target.closest?.('#save,#share,#link,#sns,#post,#qa,#qb'))note()},true);
+addEventListener('click',e=>{if(e.target.closest?.('#save,#share,#link,#sns,#film,#post,#qa,#qb'))note()},true);
 hit('open');if(touch)hit('open_mobile');if(guest)hit('open_shared');
 try{const d=new Date().toLocaleDateString('sv');if(localStorage.getItem('ymhg.day')!=d){localStorage.setItem('ymhg.day',d);hit('visitor')}}catch(e){}
 {let made=false;const m=e=>{if(!made&&(e.type=='input'||e.target.closest?.('.o button,#g1 button,#g2 button')&&e.target.id!='save')){made=true;hit('make')}};addEventListener('input',m,true);addEventListener('click',m,true)}
@@ -413,11 +413,13 @@ $('site').onclick=e=>{hit('share_site');send(e.currentTarget,Promise.resolve('ht
 const pic=async()=>{const c=[asis,square,phone][S.shape](),t=[...S.text.normalize('NFC').replace(/[\s\\/:*?"<>|.]/g,'')].slice(0,5).join('');return[new Promise(r=>c.toBlob(r,'image/png')),'토틀리즈한글'+(t&&'-'+t)+'.png']};
 // SNS에 올리는 창도 품은 페이지가 연다. 그림 파일을 함께 넘겨 인스타그램처럼 그림만 받는 곳에도 쓰게 한다
 if(parent!=window){$('sns').hidden=false;$('sns').onclick=async()=>{if(!S.text.trim())return say('먼저 글을 써 주세요.');say('');await need();const s=pack(),img=card(),text=S.text,[b,name]=await pic();parent.postMessage({totlliz:'sns',s,img,text,name,file:await b},location.origin)}}
+// 동영상 창도 품은 페이지가 연다. 만드는 일은 film.js
+if(parent!=window){$('film').hidden=false;$('film').onclick=()=>{if(!S.text.trim())return say('먼저 글을 써 주세요.');say('');window.totlliz.arm();parent.postMessage({totlliz:'film'},location.origin)}}
 // 품은 페이지의 예시 고르기: draw 는 지금 화면을 건드리지 않고 작은 그림을 그리고, open 은 예시를 띄운 뒤 바꿀 말을 골라 놓는다
 // 지금 쓴 글을 품은 페이지에 알리면, 페이지가 방문자 언어로 뜻을 찾아 mean()으로 적어 준다
 var told;function tell(){if(parent!=window&&told!==S.text){told=S.text;parent.postMessage({totlliz:'text',text:S.text},location.origin)}}
 {const site=structuredClone(FIRST),mk=o=>({...structuredClone(site),...o,font:o.font?Math.max(0,F.findIndex(f=>f[0]==o.font)):site.font});
- window.totlliz={text:()=>S.text,mean:t=>{$('mean').hidden=!t;$('mean').textContent=t},draw:async(o,h=315,w0=600,sig=false)=>{const n=mk(o),[w,f]=fam(n.font);await Promise.allSettled(f.split(',').slice(0,-1).map(x=>document.fonts.load(`${w} 40px ${x}`,'TFOL')));const was={...S};cache={};try{Object.assign(S,n,{sig});return fitted(w0,h,0,w0/60).toDataURL('image/jpeg',.86)}finally{Object.assign(S,was);cache={}}},
+ window.totlliz={in:{S,mk,fam,put,glyph,hue,rnd,layout,fresh:()=>cache={}},text:()=>S.text,mean:t=>{$('mean').hidden=!t;$('mean').textContent=t},draw:async(o,h=315,w0=600,sig=false)=>{const n=mk(o),[w,f]=fam(n.font);await Promise.allSettled(f.split(',').slice(0,-1).map(x=>document.fonts.load(`${w} 40px ${x}`,'TFOL')));const was={...S};cache={};try{Object.assign(S,n,{sig});return fitted(w0,h,0,w0/60).toDataURL('image/jpeg',.86)}finally{Object.assign(S,was);cache={}}},
  open:(o,a,b,quiet)=>{const w=top_();guest=true;if(w.location.hash.startsWith('#s=')||w.location.search)w.history.replaceState(w.history.state,'',w.location.pathname);Object.assign(S,mk(o));for(const[i,k]of[['t','text'],['size','size'],['amt','amt'],['mid','mid'],['up','up']])$(i).value=S[k];need();if(quiet)return;const t=$('t');t.focus({preventScroll:true});t.setSelectionRange(a,b)}}}
 window.claude?.use?.('downloads').then(d=>{if(!d)return;$('sl').hidden=$('sr').hidden=false;
  const put=async(b,name,ok)=>{try{await d.save({filename:name,data:b});say(ok)}catch(e){say('저장이 취소되었거나 되지 않았습니다. 다시 눌러 주세요.')}};
@@ -430,4 +432,4 @@ const start=d=>{load(d);$('t').value=S.text;$('size').value=S.size;$('amt').valu
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
 }
 </script>
-<script src="/totlliz/keys.js"></script><script src="/totlliz/ui.js"></script></body></html>
+<script src="/totlliz/film.js"></script><script src="/totlliz/keys.js"></script><script src="/totlliz/ui.js"></script></body></html>

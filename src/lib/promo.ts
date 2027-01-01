@@ -55,7 +55,7 @@ export async function countVisit(ref: unknown, from: unknown, ua: string): Promi
   return src;
 }
 
-const SHARE = new Set(["save", "save_picture", "share_screen", "share_site", "share_image", "share_sns", "gift"]);
+const SHARE = new Set(["save", "save_picture", "share_screen", "share_site", "share_image", "share_sns", "save_film", "gift"]);
 /** Adds making and sharing to the place the visitor came from. */
 export async function countAct(src: unknown, event: string): Promise<void> {
   const act = event === "make" ? "make" : SHARE.has(event) ? "share" : null;

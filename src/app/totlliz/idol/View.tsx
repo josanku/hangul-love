@@ -14,6 +14,7 @@ const STARS: { team: Name; names: Name[] }[] = [
   { team: ["방탄소년단", "BTS"], names: [["지민", "Jimin"], ["정국", "Jung Kook"], ["뷔", "V"], ["진", "Jin"], ["슈가", "SUGA"], ["제이홉", "j-hope"], ["알엠", "RM"]] },
   { team: ["블랙핑크", "BLACKPINK"], names: [["지수", "JISOO"], ["제니", "JENNIE"], ["로제", "ROSÉ"], ["리사", "LISA"]] },
   { team: ["스트레이 키즈", "Stray Kids"], names: [["방찬", "Bang Chan"], ["리노", "Lee Know"], ["창빈", "Changbin"], ["현진", "Hyunjin"], ["한", "HAN"], ["필릭스", "Felix"], ["승민", "Seungmin"], ["아이엔", "I.N"]] },
+  { team: ["뉴진스", "NewJeans"], names: [] },
 ];
 const RISING: Name[] = [["코르티스", "CORTIS"], ["알파드라이브원", "ALPHA DRIVE ONE"], ["롱샷", "LNGSHOT"]];
 

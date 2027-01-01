@@ -1,5 +1,12 @@
 # WORKLOG — hangul.love
 
+## 2027-01-01 방문자 동영상 만들기
+- 도구의 '동영상 만들기'와 인사·생일·아이돌 화면의 '여러 장 골라 동영상 만들기'(최대 5장, 약 21초). 세로 1080×1920. `public/totlliz/film.js`가 방문자의 브라우저에서 그리고 소리까지 만들므로 서버나 AI 비용이 들지 않음. 파일을 서버로 보내지 않음.
+- 만드는 길: WebCodecs로 H.264와 AAC를 만들어 직접 mp4로 묶음. 없으면 MediaRecorder(mp4, 그다음 webm)로 재생하며 녹화.
+- 하루 제한: `src/app/totlliz/FilmDialog.tsx`의 `FREE_A_DAY`(브라우저마다 10편). 위홈 로그인 회원은 제한 없이 쓰게 하기로 했으나, 위홈에 다른 사이트용 로그인 주소가 없어 아직 연결하지 못함. 연결되면 `dailyLimit`만 바꾸면 됨. 그때까지 화면에 회원 혜택을 적지 않음.
+- 아이돌 화면의 영상에는 위홈 꼬리표를 넣지 않음(`fans`).
+- 화면 한글 자판(`keys.js`)을 다른 입력칸에도 붙일 수 있게 함: `HangulKeys.tsx`. 새해 인사의 '하고 싶은 말'에 붙임.
+
 ## 2026-07-11
 - 리소스 조사 완료.
   - 책 원본: `/Users/skyblue/hangul/` (repo josanku/hangul, GitHub Pages, CNAME=hangul.hangulmadang.com).

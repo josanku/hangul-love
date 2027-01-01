@@ -1,6 +1,10 @@
 /** Settings of the drawing tool; anything left out keeps its first-screen value. `pick` is the part of `text` selected for editing. */
 export type Look = { text: string; pick?: [number, number]; font?: string; lay?: number; col?: number; oh?: number; ohw?: number; tri?: number; sq?: number; ink?: string; same?: boolean; fl?: number };
-type Tool = { text(): string; mean(s: string): void; draw(o: Look, height?: number): Promise<string>; open(o: Look, from: number, to: number, quiet?: boolean): void };
+type Tool = { text(): string; mean(s: string): void; draw(o: Look, height?: number): Promise<string>; open(o: Look, from: number, to: number, quiet?: boolean): void;
+  filmMax: number; arm(): void;
+  film(o: { looks?: Look[]; caps?: string[]; by?: string; tick?: (done: number) => void; stop?: AbortSignal }): Promise<FilmFile> };
+/** A short vertical film made in the visitor's own browser. `mute` when the browser could not add the sound. */
+export type FilmFile = { blob: Blob; name: string; mute: boolean; sec: number };
 
 // col: 0 root colors, 2 photo colors (no button any more), 4 by sound, 5 mixed, 6 traditional, 7 dancheong, 8 Seoul, 9 Yeouido, 10 BTS, 11 Blackpink, 12 candy.
 // oh (circle ㅇ): 2 heart, 3 flower, 5 flowers, 6 sun. tri (triangle ㅅ): 1 tent ... 6 mountain, 7 mixed. sq (square ㅁ): 1 gift ... 6 TV, 7 mixed.
