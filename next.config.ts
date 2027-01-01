@@ -7,7 +7,11 @@ const FILM_FILES = ["59", "totlliz/film", "book-films"].flatMap((d) => readdirSy
 const nextConfig: NextConfig = {
   env: { FILM_FILES },
   async headers() {
-    return [{ source: "/totlliz/fonts/:file", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }];
+    return [
+      { source: "/totlliz/fonts/:file", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+      // Calendars people subscribe to from 59한글
+      { source: "/59/:file(.*\\.ics)", headers: [{ key: "Content-Type", value: "text/calendar; charset=utf-8" }] },
+    ];
   },
   async redirects() {
     // The artist's own handwriting lives at hangulart.com now. Temporary, so it can come back.

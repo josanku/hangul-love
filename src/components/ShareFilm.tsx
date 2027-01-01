@@ -39,7 +39,8 @@ function Box({ path, title, src, tail, onClose }: Props & { onClose: () => void 
   const [said, setSaid] = useState("");
   // Phones only: a film can be handed straight to Instagram, KakaoTalk and others.
   const [sheet, setSheet] = useState(() => matchMedia("(pointer: coarse)").matches && !!navigator.canShare);
-  const url = `https://hangul.love${path}${lang === "ko" ? "" : `${path.includes("?") ? "&" : "?"}lang=en`}`;
+  const [page, spot] = path.split("#");
+  const url = `https://hangul.love${page}${lang === "ko" ? "" : `${page.includes("?") ? "&" : "?"}lang=en`}${spot ? `#${spot}` : ""}`;
   const name = src.split("/").pop()!;
 
   useEffect(() => {

@@ -44,17 +44,22 @@ const never = () => () => {};
 /** Chosen once, when the page opens: turning the phone must not swap a film that is playing. */
 const usePhone = () => useSyncExternalStore(never, () => matchMedia("(max-width: 640px)").matches, () => false);
 
-function Film({ name, label, tall = false }: { name: string; label: string; tall?: boolean }) {
+function Film({ name, label, tall = false, at = "", tail }: { name: string; label: string; tall?: boolean; /** Part of the page a shared link opens, such as #songs */ at?: string; tail?: string }) {
   const { tt } = useLang();
   return (
     <div style={{ minWidth: 0 }}>
     <video key={name} controls playsInline preload="none" poster={`/59/${name}.jpg`} src={`/59/${name}.mp4`} aria-label={label}
       onPlay={(e) => document.querySelectorAll("video").forEach((v) => { if (v !== e.currentTarget) v.pause(); })}
       style={{ display: "block", width: "100%", minWidth: 0, aspectRatio: tall ? "9 / 16" : "16 / 9", borderRadius: 14, border: "1px solid var(--line)", background: "#fff" }} />
-    <div style={{ marginTop: 8 }}><ShareFilm path="/59/films" title={label.replace(/\s*\([^)]*\)$/, "")} src={`/59/${name}.mp4`} tail={`${tt("59초 한글", "Hangul in 59 seconds")}\n#59초한글 #한글 #hangul`} /></div>
+    <div style={{ marginTop: 8 }}><ShareFilm path={`/59/films${at}`} title={label.replace(/\s*\([^)]*\)$/, "")} src={`/59/${name}.mp4`} tail={tail ?? `${tt("59초 한글", "Hangul in 59 seconds")}\n#59초한글 #한글 #hangul`} /></div>
     </div>
   );
 }
+
+/** Words heard in songs, song by song under each artist. The names only say which song it is: no logos, photos, lyrics or offers beside them. */
+const SONGS: { artist: [string, string]; songs: { file: string; name: [string, string]; year: number; wide: string; tall: string }[] }[] = [
+  { artist: ["트레저", "TREASURE"], songs: [{ file: "song-treasure-nallina", name: ["난리나", "NALLY-NA"], year: 2026, wide: "2:17", tall: "0:38" }] },
+];
 
 /** From circle, triangle and square to reading a syllable, in the order the author gave. */
 export default function View() {
@@ -98,6 +103,25 @@ export default function View() {
           </section>
         ))}
       </div>
+
+      <Part id="songs" t={tt("노래 속 한글", "Hangul in K-pop")} d={tt("노래에 나오는 낱말로 한글을 읽습니다.", "Learn to read Hangul with words you hear in songs.")}>
+        {SONGS.map(({ artist, songs }) => (
+          <section key={artist[1]}>
+            <h3 style={{ margin: "0 0 10px", fontSize: "1.15rem" }}>{ko ? artist[0] : artist[1]}</h3>
+            <div style={{ display: "grid", gap: "26px 18px", gridTemplateColumns: "repeat(auto-fill, minmax(min(340px, 100%), 1fr))" }}>
+              {songs.map((s) => (
+                <div key={s.file}>
+                  <h4 style={{ margin: "0 0 8px", fontSize: "1.05rem" }}>{tt("〈{song}〉 속 낱말", "Words in “{song}”", { song: s.name[ko ? 0 : 1] })} · {phone ? s.tall : s.wide}</h4>
+                  <Film name={`${s.file}-${ko ? "ko" : "en"}-${phone ? "tall" : "wide"}`} tall={phone} at="#songs" tail="#한글 #hangul" label={ko ? `노래 속 한글: 〈${s.name[0]}〉 속 낱말` : `Hangul in K-pop: words in “${s.name[1]}”`} />
+                  <p style={{ ...soft, margin: "10px 0 0" }}>{tt("{artist} 노래 〈{song}〉({year})에 나오는 낱말입니다.", "Words that appear in “{song}” ({year}) by {artist}.", { artist: artist[ko ? 0 : 1], song: s.name[ko ? 0 : 1], year: s.year })}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        ))}
+        <p style={{ ...soft, margin: "14px 0", fontSize: "0.9rem" }}>{tt("아티스트, 소속사와 관계없는 한글 학습 영상입니다.", "Hangul lessons, not affiliated with the artists or their labels.")}</p>
+        <a href={`${front59(lang)}#test`} className="btn btn-ghost">{tt("가수와 노래를 골라 읽기 시험 보기", "Pick an artist or a song and test your reading")}</a>
+      </Part>
 
       <Part t={tt("이 셋이 그대로 한글입니다", "They are already Korean letters")} d={tt("ㅇ은 첫소리일 때 소리가 없고, 받침일 때 ng 소리가 납니다.", "ㅇ is silent at the start of a syllable and sounds like ng at the end.")}>
         <Turn to="ㅇㅅㅁ" />
