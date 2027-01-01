@@ -12,7 +12,7 @@ export default function Signature() {
         <svg viewBox="0 0 120 138" aria-hidden style={draw}><path d="M50 14 92 92H8Z" fill="none" stroke="currentColor" strokeWidth="13" /><path d="M113 4V134" stroke="currentColor" strokeWidth="13" /></svg>
         <svg viewBox="0 0 120 138" aria-hidden style={draw}><rect x="26" y="12" width="68" height="68" fill="none" stroke="currentColor" strokeWidth="13" /><path d="M4 118H116" stroke="currentColor" strokeWidth="13" /></svg>
       </span>
-      <span dir="ltr">powered by {ko ? "위홈" : "Wehome"}</span>
+      <span dir="ltr">powered by <strong style={{ fontSize: "1.5em", fontWeight: 800, lineHeight: 1, color: "var(--ink)", marginLeft: 3 }}>{ko ? "위홈" : "Wehome"}</strong></span>
     </a>
   );
 }
