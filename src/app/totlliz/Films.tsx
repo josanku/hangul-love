@@ -1,13 +1,17 @@
 "use client";
 
+import Link from "next/link";
+import ShareFilm from "@/components/ShareFilm";
+import { FILMS, filmOf } from "@/lib/films";
 import { useLang } from "@/lib/i18n";
+import FilmCard from "./films/FilmCard";
 
-/** Short vertical films. Nothing but the poster is loaded until the visitor presses play. */
-const FILMS: { n: 1 | 2 | 3; name: [string, string] }[] = [
-  { n: 1, name: ["이 영어, 읽히나요?", "Can you read this English?"] },
-  { n: 2, name: ["T 하나를 돌리면", "Turn a single T"] },
-  { n: 3, name: ["영어로 쓴 새해 인사", "New Year wishes in English letters"] },
-];
+/** Under a film: its own share button, sending the address of that film. */
+function Share({ file }: { file: string }) {
+  const { tt } = useLang();
+  const f = filmOf(file);
+  return f ? <div style={{ marginTop: 8 }}><ShareFilm path={`/totlliz/films/${f.id}`} title={tt(...f.title)} src={`/totlliz/film/${file}.mp4`} /></div> : null;
+}
 
 const pauseOthers = (me: HTMLVideoElement) => document.querySelectorAll("video").forEach((v) => { if (v !== me) v.pause(); });
 
@@ -15,9 +19,9 @@ const pauseOthers = (me: HTMLVideoElement) => document.querySelectorAll("video")
 export function IntroFilm() {
   const { tt } = useLang();
   return (
-    <video controls playsInline preload="none" poster="/totlliz/film/intro.jpg" src="/totlliz/film/intro.mp4" aria-label={tt("토틀리즈 한글 소개 영상", "A film about TOTL LIZ")}
+    <><video controls playsInline preload="none" poster="/totlliz/film/intro.jpg" src="/totlliz/film/intro.mp4" aria-label={tt("토틀리즈 한글 소개 영상", "A film about TOTL LIZ")}
       onPlay={(e) => pauseOthers(e.currentTarget)}
-      style={{ display: "block", width: "100%", aspectRatio: "16 / 9", borderRadius: 14, border: "1px solid var(--line)", background: "#fff" }} />
+      style={{ display: "block", width: "100%", aspectRatio: "16 / 9", borderRadius: 14, border: "1px solid var(--line)", background: "#fff" }} /><Share file="intro" /></>
   );
 }
 
@@ -28,9 +32,12 @@ function Pair({ name, tall, wide }: { name: string; tall: string; wide: string }
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "flex-start", maxWidth: 900 }}>
       {(["tall", "wide"] as const).map((k) => (
-        <video key={k} controls playsInline preload="none" poster={`/totlliz/film/${name}-${k}.jpg`} src={`/totlliz/film/${name}-${k}.mp4`} onPlay={(e) => pauseOthers(e.currentTarget)}
+        <div key={k} style={{ minWidth: 0, flex: k === "tall" ? "0 1 230px" : "1 1 300px" }}>
+        <video controls playsInline preload="none" poster={`/totlliz/film/${name}-${k}.jpg`} src={`/totlliz/film/${name}-${k}.mp4`} onPlay={(e) => pauseOthers(e.currentTarget)}
           aria-label={k === "tall" ? tall : wide}
-          style={{ ...film, minWidth: 0, aspectRatio: k === "tall" ? "9 / 16" : "16 / 9", flex: k === "tall" ? "0 1 230px" : "1 1 300px" }} />
+          style={{ ...film, aspectRatio: k === "tall" ? "9 / 16" : "16 / 9" }} />
+        <Share file={`${name}-${k}`} />
+        </div>
       ))}
     </div>
   );
@@ -59,24 +66,22 @@ export function IdolFilms() {
           <video controls playsInline preload="none" poster={`/totlliz/film/idol-${id}.jpg`} src={`/totlliz/film/idol-${id}.mp4`} aria-label={ko ? hangul : latin}
             onPlay={(e) => pauseOthers(e.currentTarget)} style={{ ...film, aspectRatio: "9 / 16" }} />
           <figcaption style={{ marginTop: 6, fontWeight: 600 }}>{ko ? hangul : latin}</figcaption>
+          <Share file={`idol-${id}`} />
         </figure>
       ))}
     </div>
   );
 }
 
+/** The newest shorts on the main page, and the way to the rest. */
 export default function Films() {
   const { tt } = useLang();
   return (
-    <div style={{ display: "grid", gap: 16, gridTemplateColumns: `repeat(auto-fill, minmax(min(200px, 45%), 1fr))`, maxWidth: 820 }}>
-      {FILMS.map((f) => (
-        <figure key={f.n} style={{ margin: 0 }}>
-          <video controls playsInline preload="none" poster={`/totlliz/film/short${f.n}.jpg`} src={`/totlliz/film/short${f.n}.mp4`} aria-label={tt(...f.name)}
-            onPlay={(e) => pauseOthers(e.currentTarget)}
-            style={{ display: "block", width: "100%", aspectRatio: "9 / 16", borderRadius: 14, border: "1px solid var(--line)", background: "#fff" }} />
-          <figcaption style={{ marginTop: 6, fontWeight: 600, wordBreak: "keep-all" }}>{tt(...f.name)}</figcaption>
-        </figure>
-      ))}
-    </div>
+    <>
+      <div style={{ display: "grid", gap: "20px 16px", gridTemplateColumns: "repeat(auto-fill, minmax(min(200px, 45%), 1fr))", maxWidth: 900 }}>
+        {FILMS.filter((f) => f.tall).slice(0, 4).map((f) => <FilmCard key={f.id} film={f} />)}
+      </div>
+      <Link href="/totlliz/films" className="btn btn-ghost" style={{ marginTop: 18 }}>{tt("영상 모두 보기", "All films")}</Link>
+    </>
   );
 }

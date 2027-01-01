@@ -65,7 +65,7 @@ export default function TotllizView() {
         <Quiz />
       </section>
       <section className="container" style={{ paddingBottom: 40 }}>
-        <h2 className="serif" style={{ fontSize: "1.6rem", fontWeight: 800, margin: "0 0 16px" }}>{tt("20초 영상으로 보기", "See it in 20 seconds")}</h2>
+        <h2 className="serif" style={{ fontSize: "1.6rem", fontWeight: 800, margin: "0 0 16px" }}>{tt("짧은 영상으로 보기", "See it in short films")}</h2>
         <Films />
       </section>
       <section className="container" style={{ paddingBottom: 40 }}>

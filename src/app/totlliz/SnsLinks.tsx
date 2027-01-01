@@ -6,7 +6,7 @@ import { useLang } from "@/lib/i18n";
 const hit = () => navigator.sendBeacon?.("/api/totlliz/event", JSON.stringify({ e: "share_sns", src: sessionStorage.getItem("hl.src") }));
 
 /** Buttons that open each network's own posting screen with the words and the link filled in. */
-export default function SnsLinks({ url, words, lead }: { url: string | null; words: string; lead?: string }) {
+export default function SnsLinks({ url, words, lead, tail }: { url: string | null; words: string; lead?: string; tail?: string }) {
   const { tt } = useLang();
   const t = tt;
   const [copied, setCopied] = useState(false);
@@ -15,14 +15,14 @@ export default function SnsLinks({ url, words, lead }: { url: string | null; wor
   useEffect(() => setSheet(matchMedia("(pointer: coarse)").matches && !!navigator.share), []);
 
   const line = words.replace(/\s+/g, " ").trim().slice(0, 60);
-  const text = `${lead || line}\n${t("영문으로 쓴 한글, 토틀리즈 한글", "Hangul written with English letters, TOTL LIZ")}\n#토틀리즈한글 #TOTLLIZ #한글 #hangul`;
+  const text = `${lead || line}\n${tail ?? `${t("영문으로 쓴 한글, 토틀리즈 한글", "Hangul written with English letters, TOTL LIZ")}\n#토틀리즈한글 #TOTLLIZ #한글 #hangul`}`;
   const u = encodeURIComponent(url ?? ""), x = encodeURIComponent(text);
   const nets: [string, string][] = [
     ["X", `https://x.com/intent/post?text=${x}&url=${u}`],
     [t("페이스북", "Facebook"), `https://www.facebook.com/sharer/sharer.php?u=${u}`],
     [t("스레드", "Threads"), `https://www.threads.com/intent/post?text=${x}&url=${u}`],
     [t("라인", "LINE"), `https://social-plugins.line.me/lineit/share?url=${u}`],
-    [t("네이버 블로그·카페", "Naver"), `https://share.naver.com/web/shareView?url=${u}&title=${encodeURIComponent(`${line} · 토틀리즈 한글`)}`],
+    [t("네이버 블로그·카페", "Naver"), `https://share.naver.com/web/shareView?url=${u}&title=${encodeURIComponent(tail ? line : `${line} · 토틀리즈 한글`)}`],
     ["WhatsApp", `https://wa.me/?text=${encodeURIComponent(`${text}\n${url ?? ""}`)}`],
   ];
 

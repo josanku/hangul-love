@@ -29,6 +29,9 @@ export default function Art() {
       <a href="https://hangulart.com" target="_blank" rel="noopener" className="btn btn-ghost" style={{ marginBottom: 24 }}>
         hangulart.com ↗
       </a>
+      <p style={{ margin: "0 0 20px", wordBreak: "keep-all" }}>
+        <a href={lang === "ko" ? "https://www.hangulart.com/glism" : "https://www.hangulart.com/glism/en"} target="_blank" rel="noopener">{tt("한글아트의 바탕에 있는 생각, 글리즘(GLISM)을 읽어 보세요.", "Read about GLISM, the thinking behind Hangul Art.")} ↗</a>
+      </p>
 
       <div style={{ display: "grid", gap: 18, gridTemplateColumns: "repeat(auto-fill, minmax(240px,1fr))", marginTop: 8 }}>
         {PIECES.map((p) => (

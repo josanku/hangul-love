@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useSyncExternalStore, type ReactNode } from "react";
+import ShareFilm from "@/components/ShareFilm";
 import { useLang } from "@/lib/i18n";
 import Glance from "./Glance";
 import { EARTH, Jamo, PERSON, Shape, SKY } from "./letters";
@@ -42,10 +43,14 @@ const never = () => () => {};
 const usePhone = () => useSyncExternalStore(never, () => matchMedia("(max-width: 640px)").matches, () => false);
 
 function Film({ name, label, tall = false }: { name: string; label: string; tall?: boolean }) {
+  const { tt } = useLang();
   return (
+    <div style={{ minWidth: 0 }}>
     <video key={name} controls playsInline preload="none" poster={`/59/${name}.jpg`} src={`/59/${name}.mp4`} aria-label={label}
       onPlay={(e) => document.querySelectorAll("video").forEach((v) => { if (v !== e.currentTarget) v.pause(); })}
       style={{ display: "block", width: "100%", minWidth: 0, aspectRatio: tall ? "9 / 16" : "16 / 9", borderRadius: 14, border: "1px solid var(--line)", background: "#fff" }} />
+    <div style={{ marginTop: 8 }}><ShareFilm path="/59" title={label.replace(/\s*\([^)]*\)$/, "")} src={`/59/${name}.mp4`} tail={`${tt("59초 한글", "Hangul in 59 seconds")}\n#59초한글 #한글 #hangul`} /></div>
+    </div>
   );
 }
 

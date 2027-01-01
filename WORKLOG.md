@@ -1,5 +1,11 @@
 # WORKLOG — hangul.love
 
+## 2027-01-01 토틀리즈 영상 모음과 공유하기
+- 사용자: "예, 다 넣어주세요." `/totlliz/films`(모음), `/totlliz/films/<id>`(영상마다 주소와 미리보기 그림). 목록은 `src/lib/films.ts` 한 곳이고, 새 영상은 `public/totlliz/film`에 mp4, jpg를 넣고 한 줄 더한다.
+- 새 영상 일곱: 쇼츠 voice, names, pictures, twelve, 긴 영상 learn(3분 12초), day-wide, day-tall(1분 28초).
+- `components/ShareFilm.tsx`: 공유하기 단추. 링크(X, 페이스북, 스레드, 라인, 네이버, WhatsApp, 복사)와 영상 파일(휴대폰은 앱으로 바로 보내기, 컴퓨터는 저장). 59초 한글과 『한글정음』 장별 영상에도 넣음. 그쪽은 링크가 그 화면 주소로 간다.
+- SNS에 올리는 것은 나중에(사용자). `/art`에 hangulart.com/glism 링크.
+
 ## 2027-01-01 토틀리즈 메뉴 정리
 - 사용자: "지금은 너무 헷갈려." 글을 쓰면 바로 바뀌는 도구가 `/totlliz`와 모든 주제 화면의 맨 위. '무엇을 써 볼까요?'와 보기, 이름 칸, 영상은 모두 그 아래(`ThemePage.tsx`).
 - 도구에서는 그림, 글 칸, 공유, 저장만 먼저 보이고 글꼴·색·모양은 '글꼴·색·모양 바꾸기', 풀이와 한글표는 '영문 풀이와 한글표 보기'를 눌러 펼침. 보기 그림도 '그림 N장 보고 고르기'를 눌러야 나옴(`Looks`의 `open`, `onOpen`).

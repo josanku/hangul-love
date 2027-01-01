@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import ShareFilm from "@/components/ShareFilm";
 import { useLang } from "@/lib/i18n";
 import { BOOK_FILMS } from "@/lib/bookFilms";
 
@@ -27,6 +28,7 @@ export default function ChapterFilms({ slug }: { slug: string }) {
                     aria-label={`${title} · ${o === "h" ? tt("가로 영상", "Full film") : tt("쇼츠", "Short")}`}
                     onPlay={(e) => document.querySelectorAll("video").forEach((v) => { if (v !== e.currentTarget) v.pause(); })} />
                   <figcaption>{o === "h" ? tt("가로 영상", "Full film") : tt("쇼츠", "Short")}</figcaption>
+                  <div style={{ marginTop: 6 }}><ShareFilm path={`/book/${slug}`} title={title} src={`/book-films/${f.key}_${l}_${o}.mp4`} tail={`${ko ? "『한글정음』" : "HANGUL, The Cosmic Philosophy"}\n#한글정음 #한글 #hangul`} /></div>
                 </figure>
               ))}
             </div>
