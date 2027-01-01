@@ -8,6 +8,7 @@ const LINKS = [
   { href: "/book", key: "nav.book" },
   { href: "/learn", key: "nav.learn" },
   { href: "/59", key: "nav.59" },
+  { href: "/ime", key: "nav.ime" },
   { href: "/art", key: "nav.art" },
   { href: "/totlliz", key: "nav.totlliz" },
   { href: "/name", key: "nav.name" },
@@ -18,7 +19,8 @@ const LINKS = [
 export default function Nav() {
   const { lang, setLang, tt } = useLang();
   const [open, setOpen] = useState(false);
-  const wide = ["ko", "ja", "zh"].includes(lang) ? 1000 : lang === "en" ? 1060 : 1181; // the menu's words are longer in the other languages
+  const short = ["ko", "ja", "zh"].includes(lang);
+  const wide = short ? 1040 : lang === "en" ? 1200 : 1280; // the menu's words are longer in the other languages
 
   return (
     <header
@@ -33,7 +35,7 @@ export default function Nav() {
     >
       <div
         className="container"
-        style={{ display: "flex", alignItems: "center", height: 60, gap: 16 }}
+        style={{ display: "flex", alignItems: "center", height: 60, gap: 16, maxWidth: short ? undefined : 1280 }}
       >
         <Link
           href="/"
@@ -56,7 +58,7 @@ export default function Nav() {
             left: 0,
             right: 0,
             flexDirection: open ? "column" : "row",
-            gap: open ? 4 : lang === "fr" ? 12 : 18,
+            gap: open ? 4 : ["fr", "ru"].includes(lang) ? 12 : 18,
             padding: open ? 12 : 0,
             background: open ? "var(--paper)" : "transparent",
             borderBottom: open ? "1px solid var(--line)" : "none",

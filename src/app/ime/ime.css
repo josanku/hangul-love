@@ -1,0 +1,87 @@
+@font-face { font-family: WJGodum; src: url("/ime/WehomeJeongeumGodum-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: WJJeongeum; src: url("/ime/WehomeJeongeum-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: NanumBarunYet; src: url("/ime/NanumBarunGothic-YetHangul.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: NotoSerifOld; src: url("/ime/NotoSerifKR-OldHangul.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: NotoSansOld; src: url("/ime/NotoSansKR-OldHangul.woff2") format("woff2"); font-display: swap; }
+
+.ime { --o: #0079b8; --v: #00803f; --c: #d01824; --key: #fffdf8; --keyold: #f3ead6; }
+@media (prefers-color-scheme: dark) { .ime { --o: #4fbdf5; --v: #3fce86; --c: #ff7079; --key: #221e16; --keyold: #2f291d; } }
+.ime .o { color: var(--o); } .ime .v { color: var(--v); } .ime .c { color: var(--c); }
+.ime button { font: inherit; color: var(--ink); background: var(--key); border: 1px solid var(--line); border-radius: 10px; min-height: 44px; padding: 6px 12px; cursor: pointer; touch-action: manipulation; }
+.ime { word-break: keep-all; }
+.ime button:focus-visible, .ime textarea:focus-visible { outline: 3px solid var(--o); outline-offset: 2px; }
+.ime button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+.ime-top { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 18px; }
+.ime-top h1 { font: 400 clamp(34px, 5vw, 50px)/1.15 WJGodum, sans-serif; margin: 0 0 6px; }
+.ime-top p { margin: 0; }
+.ime-four { display: flex; gap: 14px; font: 62px/1.1 WJGodum, sans-serif; white-space: nowrap; }
+
+.ime-pad { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 26px; }
+.ime-board { grid-column: 1; grid-row: 1; } .ime-edit { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; min-width: 0; }
+.ime-fonts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+.ime-fonts button { padding: 4px 2px; font-size: 0.9rem; line-height: 1.25; font-weight: 600; }
+.ime-box { position: relative; flex: 1; display: flex; }
+.ime-box textarea, .ime-mir { font: 42px/1.6 var(--f), sans-serif; padding: 12px 16px; white-space: pre-wrap; overflow-wrap: break-word; word-break: normal; letter-spacing: 0; }
+.ime-box textarea { flex: 1; width: 100%; min-height: 240px; resize: vertical; color: var(--ink); background: var(--key); border: 1px solid var(--line); border-radius: 12px; display: block; }
+.ime-mir { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; }
+.ime-bar { position: absolute; width: 2px; background: var(--c); pointer-events: none; animation: ime-blink 1.1s steps(2, jump-none) infinite; }
+.ime-bar[hidden] { display: none; }
+@keyframes ime-blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+.ime-copy { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.ime-copy button { min-height: 52px; font-size: 1.05rem; font-weight: 700; }
+.ime button.all { background: #d01824; border-color: #d01824; color: #fff; }
+.ime button.part[aria-disabled="true"] { color: var(--ink-soft); }
+.ime button.part[aria-disabled="false"] { background: var(--ink); color: var(--paper); }
+.ime-ex { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 8px; font-size: 0.9rem; min-height: 72px; align-content: start; }
+.ime-ex span { color: var(--ink-soft); }
+
+.ime-k { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.ime-k button { aspect-ratio: 1; min-height: 0; padding: 0; font: 32px/1 WJGodum, sans-serif; }
+.ime-k button.o { color: var(--o); } .ime-k button.v { color: var(--v); } .ime-k button.c { color: var(--c); }
+.ime-k button.old { background: var(--keyold); }
+.ime-k button:active, .ime-rare button:active { background: var(--ink); color: var(--paper); }
+.ime-k button.t { font-family: inherit; font-size: 13px; line-height: 1.25; font-weight: 600; }
+.ime-k .tone { background: var(--ink); color: var(--paper); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.ime-k .tone i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.ime-k .tone small { font: 600 12px/1 "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+.ime-row { display: grid; grid-template-columns: 2fr 1.2fr 1.4fr; gap: 6px; margin-top: 8px; }
+.ime-row button { font-weight: 600; white-space: nowrap; padding: 6px 4px; }
+.ime-say { margin: 6px 0 0; font-size: 0.9rem; color: var(--c); } .ime-say:empty { display: none; }
+.ime-rare { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; }
+.ime-rare div { display: flex; align-items: center; gap: 2px; }
+.ime-rare small { font-size: 12px; color: var(--ink-soft); margin-inline-end: 4px; white-space: nowrap; }
+.ime-rare button { font: 19px/1 WJGodum, sans-serif; width: 30px; height: 34px; min-height: 0; padding: 0; border-radius: 6px; }
+.ime-rare button.o { color: var(--o); } .ime-rare button.v { color: var(--v); } .ime-rare button.c { color: var(--c); }
+.ime-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; }
+.ime-tabs button { font-size: 0.9rem; font-weight: 600; }
+
+.ime-help { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); }
+.ime-help h2 { font-size: 1.4rem; margin: 0 0 4px; } .ime-help > p { margin: 0 0 12px; }
+.ime-sw { font-weight: 600; } .ime-swnote { margin-inline-start: 12px; font-size: 0.92rem; color: var(--ink-soft); }
+.ime-keys { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; margin: 18px 0; }
+.ime-keys div { background: var(--key); border: 1px solid var(--line); border-radius: 12px; padding: 10px 8px 12px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 5px; line-height: 1.3; }
+.ime-keys b { font: 400 46px/1.15 WJGodum, sans-serif; height: 54px; display: flex; align-items: center; color: var(--o); }
+.ime-keys div:nth-child(2) b, .ime-keys div:nth-child(3) b { color: var(--v); } .ime-keys div:nth-child(n+6) b { color: var(--ink); } .ime-keys b.a { font-family: inherit; font-size: 34px; }
+.ime-keys i { width: 11px; height: 11px; border-radius: 50%; background: currentColor; } .ime-keys i.d2 { box-shadow: 0 -20px 0 currentColor; margin-top: 20px; }
+.ime-keys span { font-size: 0.82rem; } .ime-keys strong { font-size: 0.92rem; } .ime-keys small { font-size: 0.76rem; color: var(--ink-soft); }
+.ime kbd { font: 600 0.8rem/1 "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; border: 1px solid var(--ink-soft); border-radius: 5px; padding: 3px 6px; display: inline-block; margin: 1px; }
+.ime-help ul { margin: 0; padding-inline-start: 1.2em; } .ime-help li { margin: 4px 0; }
+.ime-try { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; margin-top: 16px; font-size: 0.92rem; }
+.ime-try div { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; border-bottom: 1px solid var(--line); padding: 4px 0; }
+.ime-try b { font: 400 34px/1.35 WJGodum, sans-serif; min-width: 78px; }
+.ime-help .ime-credit { margin: 22px 0 0; font-size: 0.85rem; color: var(--ink-soft); }
+
+@media (max-width: 1000px) { .ime-fonts { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ime-keys { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 860px) {
+  .ime-four { display: none; }
+  .ime-pad { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .ime-edit, .ime-board { grid-column: 1; grid-row: auto; }
+  .ime-fonts { gap: 4px; margin-bottom: 8px; } .ime-fonts button { font-size: 0.82rem; min-height: 38px; }
+  .ime-box textarea, .ime-mir { font-size: 32px; padding: 8px 12px; } .ime-box textarea { min-height: 112px; height: 112px; }
+  .ime-ex { min-height: 44px; } .ime-ex button { min-height: 38px; padding: 4px 10px; }
+  .ime-k button { font-size: 28px; } .ime-k button.t { font-size: 12px; } .ime-row { grid-template-columns: 1.6fr 1.2fr 1.4fr; } .ime-row button { font-size: 0.95rem; } .ime-k .tone small { font-size: 11px; } .ime-k .tone { gap: 3px; } .ime-k .tone i { width: 6px; height: 6px; }
+  .ime-try { grid-template-columns: minmax(0, 1fr); } .ime-swnote { display: block; margin: 8px 0 0; }
+}
+@media (max-width: 480px) { .ime-keys { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .ime-bar { animation: none; } }
