@@ -31,6 +31,10 @@ export const K = {
   looks: `${P}t:looks`, // hash: "font|Rye", "col|5" -> count
   wroteLast: `${P}t:wrote:last`, // list of the newest words (JSON)
   events: `${P}t:events`, // hash: "YYYY-MM-DD|event" -> count (Korean day)
+  refs: `${P}ref:days`, // hash: "YYYY-MM-DD|source|visit" (or make, share) -> count (Korean day)
+  refTags: `${P}ref:tags`, // hash: "tag" from ?from= -> visits
+  promoPosts: `${P}promo:posts`, // list of places we posted (JSON), newest first
+  promoNums: `${P}promo:nums`, // hash: "post id|YYYY-MM-DD|views" (or likes, comments) -> number seen that day
   commentList: (path: string) => `${P}comments:${encodeURIComponent(path)}`,
 };
 
@@ -77,6 +81,12 @@ export async function hincr(key: string, field: string, by = 1): Promise<number>
   const v = (h.get(field) ?? 0) + by;
   h.set(field, v);
   return v;
+}
+
+export async function hset(key: string, field: string, value: number): Promise<void> {
+  const kv = await kvClient();
+  if (kv) await kv.hset(key, { [field]: value });
+  else memHash(key).set(field, value);
 }
 
 export async function hgetAll(key: string): Promise<Record<string, number>> {

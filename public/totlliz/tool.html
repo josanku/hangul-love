@@ -398,7 +398,7 @@ const send=async(b,p)=>{const o=b.dataset.o??=b.textContent,done=t=>{b.textConte
  if(touch&&navigator.share){try{await navigator.share({title:'토틀리즈 한글 TOTL LIZ',url:await p});return say('')}catch(e){if(e.name=='AbortError')return say('')}}
  try{try{await navigator.clipboard.write([new ClipboardItem({'text/plain':p.then(u=>new Blob([u],{type:'text/plain'}))})])}catch(x){await navigator.clipboard.writeText(await p)}done('링크 복사됨');say('')}catch(x){say('주소를 복사하지 못했습니다. '+await p)}};
 // 이용 통계: 무엇을 했는지만 세고 누구인지는 보내지 않는다. 방문자는 브라우저마다 하루 한 번만 센다
-const hit=e=>{try{navigator.sendBeacon('/api/totlliz/event',JSON.stringify({e}))}catch(x){}};
+const hit=e=>{try{navigator.sendBeacon('/api/totlliz/event',JSON.stringify({e,src:sessionStorage.getItem('hl.src')}))}catch(x){}};
 // 내보낸 글(저장, 공유, 복사, 올리기)의 말과 모양을 이름 없이 센다. 같은 글은 한 번만
 const wrote=new Set(),note=()=>{const text=S.text.replace(/\s+/g,' ').trim(),w={text,font:S.mf?'섞기':F[S.font][0],col:S.col,oh:S.oh,tri:S.tri,sq:S.sq,lang:document.documentElement.lang||'ko'},k=JSON.stringify(w);if(!text||wrote.has(k))return;wrote.add(k);try{navigator.sendBeacon('/api/totlliz/wrote',k)}catch(x){}};
 addEventListener('click',e=>{if(e.target.closest?.('#save,#share,#link,#sns,#post,#qa,#qb'))note()},true);

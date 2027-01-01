@@ -30,7 +30,7 @@ export async function toolReady() {
   for (let i = 0; i < 100 && !tool(); i++) await new Promise((r) => setTimeout(r, 150));
   return tool();
 }
-export const hit = (e: string) => navigator.sendBeacon?.("/api/totlliz/event", JSON.stringify({ e }));
+export const hit = (e: string) => navigator.sendBeacon?.("/api/totlliz/event", JSON.stringify({ e, src: sessionStorage.getItem("hl.src") }));
 
 export function toStage(behavior: ScrollBehavior = "smooth") {
   const f = frame(), wall = f?.contentDocument?.getElementById("wall");

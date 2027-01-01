@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useLang } from "@/lib/i18n";
 
-const hit = () => navigator.sendBeacon?.("/api/totlliz/event", JSON.stringify({ e: "share_sns" }));
+const hit = () => navigator.sendBeacon?.("/api/totlliz/event", JSON.stringify({ e: "share_sns", src: sessionStorage.getItem("hl.src") }));
 
 /** Buttons that open each network's own posting screen with the words and the link filled in. */
 export default function SnsLinks({ url, words, lead }: { url: string | null; words: string; lead?: string }) {

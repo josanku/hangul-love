@@ -148,3 +148,9 @@
 - 화면과 도구의 글을 열두 언어로 더 씀(`src/locales`, `public/totlliz/ui`). 고르기 목록은 `LANGS` 전체. 새 글을 `tt()`로 더하면 열두 언어 파일에도 더해야 하고, 없으면 영어가 나옴. 책 본문, `intro.html`, `/totlliz/about` 아래 글은 한국어와 영어만. 원어민 검수는 받지 않음.
 - 일본어, 중국어, 태국어는 띄어쓰기가 없어 `keep-all`을 풀어 줌(`globals.css`).
 - 실험작: `/totlliz/reverse`(한글 낱자로 영어), `/totlliz/hanja`(영문 대문자로 한자). 소개 맨 아래에만 링크. 한자 획 자료는 Arphic Public License라 `ARPHICPL.TXT`와 출처 줄을 지우지 말고 CC BY-NC-ND를 붙이지 않음.
+
+## 2027-01-01 홍보 효과 (운영자 화면)
+- `/admin` 맨 위 '홍보 효과': 방문을 온 곳별로 세고(`src/lib/promo.ts`의 `SOURCES`), 온 곳마다 글자 만들기와 저장·공유를 셈. 온 사이트의 이름만 보고 전체 주소나 개인 정보는 남기지 않음.
+- 링크 끝에 `?from=x-newyear`처럼 붙이면 첫 `-` 앞이 온 곳, 전체가 꼬리표로 세어짐. 새로 올리는 글에는 붙이는 것이 좋음.
+- 올린 글의 조회·좋아요·댓글은 화면에서 적음. 유튜브만 `YOUTUBE_API_KEY`(YouTube Data API v3)를 넣으면 저절로 들어옴. X, 페이스북, 링크드인은 자동 수집을 약관이 막아 가져오지 않음.
+- 도구(`tool.html`)의 새 판에는 `hit`의 `src:sessionStorage.getItem('hl.src')`를 다시 넣어야 함.

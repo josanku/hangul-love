@@ -37,7 +37,7 @@ export default function ShareDialog({ work, gift, onClose }: { work: Work; gift?
   }, [work, gift]);
 
   const picture = async () => {
-    navigator.sendBeacon?.("/api/totlliz/event", JSON.stringify({ e: "share_sns" }));
+    navigator.sendBeacon?.("/api/totlliz/event", JSON.stringify({ e: "share_sns", src: sessionStorage.getItem("hl.src") }));
     if (sheet) {
       try {
         await navigator.share({ files: [file] });

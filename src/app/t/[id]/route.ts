@@ -24,7 +24,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
 <meta property="og:description" content="${g ? "친구가 영문 글자로 쓴 한글을 선물했습니다. 열어 보세요." : "영문 대문자를 돌리고 쌓아 쓴 한글입니다. 열어서 이어서 만들어 보세요."}">
 <meta property="og:url" content="https://hangul.love/t/${id}${g ? "?g=1" : ""}"><meta property="og:image" content="https://hangul.love/t/${id}/image.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<script>location.replace(${JSON.stringify(to)})</script><noscript><meta http-equiv="refresh" content="0;url=${to}"></noscript></head>
+<script>try{sessionStorage.getItem("hl.ref")||sessionStorage.setItem("hl.ref",document.referrer||"short:")}catch(e){}location.replace(${JSON.stringify(to)})</script><noscript><meta http-equiv="refresh" content="0;url=${to}"></noscript></head>
 <body><a href="${to}">토틀리즈 한글 열기</a></body></html>`;
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } });
 }
