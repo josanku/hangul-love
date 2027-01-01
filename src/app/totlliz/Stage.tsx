@@ -8,10 +8,12 @@ import FilmDialog from "./FilmDialog";
 import FullFrame from "./FullFrame";
 import PostDialog, { type Draft } from "./PostDialog";
 import ShareDialog, { type Work } from "./ShareDialog";
+import { useMeans } from "./useMeans";
 
 /** The writing tool with its sharing and posting windows. `gift` is the friend's name while a gift is on screen. */
 export default function Stage({ gift, fans }: { gift?: string; fans?: boolean }) {
-  const { ko, tt } = useLang();
+  const { tt } = useLang();
+  const means = useMeans();
   const [text, setText] = useState("");
   const [draft, setDraft] = useState<Draft | null>(null);
   const [work, setWork] = useState<Work | null>(null);
@@ -31,8 +33,8 @@ export default function Stage({ gift, fans }: { gift?: string; fans?: boolean })
     return () => window.removeEventListener("message", onMessage);
   }, []);
 
-  // What the words mean, under the picture, in the visitor's language. Korean readers do not need it.
-  const en = ko ? "" : meaningOf(text), said = en && tt("", en);
+  // What the words mean, under the picture, in the visitor's language
+  const said = means(meaningOf(text));
   useEffect(() => { tool()?.mean(said); }, [said, text]);
 
   return (

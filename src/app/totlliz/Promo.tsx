@@ -5,10 +5,12 @@ import { useEffect, useState } from "react";
 import { useLang } from "@/lib/i18n";
 import { THEMES, toolReady } from "./themes";
 import { h2 } from "./ui";
+import { useMeans } from "./useMeans";
 
 /** Doors to the four theme pages, each with one example drawn by the tool. */
 export default function Promo() {
   const { tt } = useLang();
+  const means = useMeans();
   const [shots, setShots] = useState<string[]>([]);
   useEffect(() => {
     let live = true;
@@ -32,7 +34,9 @@ export default function Promo() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               {shots[i] && <img src={shots[i]} alt="" width={600} height={315} style={{ display: "block", width: "100%", height: "auto" }} />}
             </span>
-            <span style={{ display: "block", padding: "10px 12px", fontWeight: 700 }}>{tt(x.ko, x.en)}</span>
+            <span style={{ display: "block", padding: "10px 12px", fontWeight: 700 }}>{tt(x.ko, x.en)}
+              {x.means && <span style={{ display: "block", marginTop: 2, fontWeight: 400, fontSize: "0.88rem", wordBreak: "keep-all" }}>{x.sample.text.replace(/\s+/g, " ")}<span dir="auto" style={{ display: "block" }}>{means(x.means)}</span></span>}
+            </span>
           </Link>
         ))}
       </div>

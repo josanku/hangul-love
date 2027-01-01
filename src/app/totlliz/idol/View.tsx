@@ -8,6 +8,7 @@ import NameField from "../NameField";
 import Pills from "../Pills";
 import ThemePage from "../ThemePage";
 import { h2 } from "../ui";
+import { useMeans } from "../useMeans";
 import { LINES } from "./lines";
 
 type Name = [hangul: string, latin: string];
@@ -28,6 +29,7 @@ const call = (n: string, group: boolean) => {
 
 export default function View() {
   const { ko, tt } = useLang();
+  const means = useMeans();
   const [name, setName] = useState("지민");
   const [g, setG] = useState(0);
   const [at, setAt] = useState<number | null>(0);
@@ -56,7 +58,7 @@ export default function View() {
         <NameField label={tt("다른 이름 쓰기", "Or type a name")} value={name} placeholder="우리 별" onChange={setName} />
       </div>
       <Pills label={tt("쓸 말", "Kind of message")} items={LINES.map((l) => tt(l.ko, l.en))} at={g} onPick={(i) => { setG(i); setAt(0); }} />
-      <Looks small looks={looks} notes={ko ? undefined : LINES[g].list.map(([, en]) => tt("", en))} chosen={at} onChoose={setAt} />
+      <Looks small looks={looks} means={LINES[g].list.map(([, en]) => means(en))} chosen={at} onChoose={setAt} />
       <p style={{ margin: "12px 0 0", fontSize: "0.9rem", color: "var(--ink-soft)" }}>{tt("팬이 마음을 전하도록 만든 예시입니다. 가수나 소속사와 관계가 없습니다.", "Examples for fans to send their love. Not affiliated with the artists or their agencies.")}</p>
       <section style={{ marginTop: 30 }}>
         <h2 style={h2}>{tt("영상으로 보는 아이돌 새해 인사", "New Year wishes to idols on film")}</h2>

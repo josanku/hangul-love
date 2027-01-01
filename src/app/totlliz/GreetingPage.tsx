@@ -5,13 +5,16 @@ import { useLang } from "@/lib/i18n";
 import { frame, tool, toStage, toolReady, type Look, type Theme } from "./themes";
 import HangulKeys from "./HangulKeys";
 import Looks from "./Looks";
+import { meaningOf } from "./meaning";
 import NameField from "./NameField";
 import ThemePage from "./ThemePage";
 import { field } from "./ui";
+import { useMeans } from "./useMeans";
 
 /** Many ready-made greetings at once, each in its own font. `?n=7` in the address opens the seventh in the tool. */
 export default function GreetingPage({ id, list, title, lead, children, compose }: { id: Theme; list: (Look & { en: string })[]; title: string; lead: string; children?: ReactNode; /** Shows a box for the visitor's own words and a button that sends the result. */ compose?: boolean }) {
-  const { ko, tt } = useLang();
+  const { tt } = useLang();
+  const means = useMeans();
   const [to, setTo] = useState("");
   const [at, setAt] = useState<number | null>(0);
   const [own, setOwn] = useState("");
@@ -59,7 +62,7 @@ export default function GreetingPage({ id, list, title, lead, children, compose 
           <p style={{ margin: 0, fontSize: "0.92rem", color: "var(--ink-soft)" }}>{tt("쓰지 않으면 아래에서 고른 인사를 보냅니다.", "Leave it empty to send the greeting chosen below.")}</p>
         </div>
       )}
-      <Looks small looks={looks} notes={[...(mine ? [tt("내가 쓴 말", "My words")] : []), ...list.map((l) => (ko ? "" : `${tt("", l.en)} · `) + (l.font ?? "Monoton"))]} chosen={mine && (at ?? 0) < 0 ? 0 : at === null ? null : at + shift} onChoose={(i) => setAt(i - shift)} />
+      <Looks small looks={looks} means={[...(mine ? [means(meaningOf(mine))] : []), ...list.map((l) => means(l.en))]} notes={[...(mine ? [tt("내가 쓴 말", "My words")] : []), ...list.map((l) => l.font ?? "Monoton")]} chosen={mine && (at ?? 0) < 0 ? 0 : at === null ? null : at + shift} onChoose={(i) => setAt(i - shift)} />
       {children}
     </ThemePage>
   );

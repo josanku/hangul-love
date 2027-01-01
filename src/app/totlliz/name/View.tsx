@@ -7,6 +7,7 @@ import Looks from "../Looks";
 import NameField from "../NameField";
 import ThemePage from "../ThemePage";
 import { field, h2, pill } from "../ui";
+import { useMeans } from "../useMeans";
 
 const WISHES: [string, string][] = [["", "이름만"], ["반가워", "반가워"], ["고마워", "고마워"], ["사랑해", "사랑해"], ["생일 축하해", "생일 축하해"], ["새해 복 많이 받아", "새해 복 많이 받아"]];
 // The Hangul is what gets written; visitors who do not read it see the meaning beside it.
@@ -20,6 +21,7 @@ const recognizer = () => {
 
 export default function View() {
   const { lang, ko, tt: t } = useLang();
+  const means = useMeans();
   const [input, setInput] = useState("");
   const [asked, setAsked] = useState("");
   const [result, setResult] = useState<NameResult | null>(null);
@@ -147,7 +149,7 @@ export default function View() {
       )}
 
       <div style={{ marginTop: 18 }}>
-        <Looks looks={mine} chosen={at.g === "me" ? at.i : null} onChoose={(i) => setAt({ g: "me", i })} min={220} />
+        <Looks looks={mine} means={["", "", "", ko ? `I am ${me}` : t("", "I am {n}", { n: me })]} chosen={at.g === "me" ? at.i : null} onChoose={(i) => setAt({ g: "me", i })} min={220} />
       </div>
 
       <section id="gift" aria-labelledby="gift-title" style={{ marginTop: 34, scrollMarginTop: 80 }}>
@@ -161,7 +163,7 @@ export default function View() {
             <button key={label} type="button" aria-pressed={i === wish} className="btn btn-ghost" style={{ ...pill, borderColor: i === wish ? "var(--ink)" : undefined }} onClick={() => setWish(i)}>{ko || !w ? t(label, WISHES_EN[i]) : `${w} (${t(label, WISHES_EN[i])})`}</button>
           ))}
         </div>
-        <Looks looks={gifts} chosen={at.g === "gift" ? at.i : null} onChoose={(i) => setAt({ g: "gift", i })} min={220} />
+        <Looks looks={gifts} means={gifts.map(() => (wish ? means(WISHES_EN[wish]) : ""))} chosen={at.g === "gift" ? at.i : null} onChoose={(i) => setAt({ g: "gift", i })} min={220} />
         <button type="button" className="btn btn-primary" style={{ marginTop: 14 }} disabled={!friend.trim()} onClick={send}>{t("선물 보내기", "Send the gift")}</button>
         {!friend.trim() && <span style={{ marginLeft: 12, color: "var(--ink-soft)" }}>{t("친구 이름을 먼저 써 주세요.", "Type your friend's name first.")}</span>}
       </section>

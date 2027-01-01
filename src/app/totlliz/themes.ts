@@ -19,13 +19,13 @@ export const STYLES: Omit<Look, "text">[] = [
 ];
 
 export type Theme = "newyear" | "birthday" | "name" | "idol" | "oed" | "words";
-export const THEMES: { id: Theme; href: string; ko: string; en: string; sample: Look }[] = [
-  { id: "newyear", href: "/totlliz/newyear", ko: "새해 인사 쓰기", en: "New Year greetings", sample: { text: "새해 복 많이 \n받으세요\n2027" } },
-  { id: "birthday", href: "/totlliz/birthday", ko: "생일 축하 쓰기", en: "Birthday greetings", sample: { text: "생일\n축하해", font: "Cherry", col: 5, oh: 5 } },
+export const THEMES: { id: Theme; href: string; ko: string; en: string; sample: Look; /** What the sample says. */ means?: string }[] = [
+  { id: "newyear", href: "/totlliz/newyear", ko: "새해 인사 쓰기", en: "New Year greetings", sample: { text: "새해 복 많이 \n받으세요\n2027" }, means: "Happy New Year 2027" },
+  { id: "birthday", href: "/totlliz/birthday", ko: "생일 축하 쓰기", en: "Birthday greetings", sample: { text: "생일\n축하해", font: "Cherry", col: 5, oh: 5 }, means: "Happy birthday" },
   { id: "name", href: "/totlliz/name", ko: "내 이름 쓰기", en: "Write my name", sample: { text: "하늘", ...STYLES[5] } },
-  { id: "idol", href: "/totlliz/idol", ko: "나의 아이돌에게 쓰기", en: "Write to my idol", sample: { text: "우리 별\n사랑해", font: "Rye", col: 9, oh: 2 } },
-  { id: "oed", href: "/totlliz/oed", ko: "옥스퍼드 사전 속 한국말", en: "Korean words in the Oxford dictionary", sample: { text: "대박", ...STYLES[3] } },
-  { id: "words", href: "/totlliz/words", ko: "인기 한국 단어", en: "Popular Korean words", sample: { text: "사랑해", font: "Lobster", col: 12, oh: 2 } },
+  { id: "idol", href: "/totlliz/idol", ko: "나의 아이돌에게 쓰기", en: "Write to my idol", sample: { text: "우리 별\n사랑해", font: "Rye", col: 9, oh: 2 }, means: "I love you, my star" },
+  { id: "oed", href: "/totlliz/oed", ko: "옥스퍼드 사전 속 한국말", en: "Korean words in the Oxford dictionary", sample: { text: "대박", ...STYLES[3] }, means: "jackpot, awesome" },
+  { id: "words", href: "/totlliz/words", ko: "인기 한국 단어", en: "Popular Korean words", sample: { text: "사랑해", font: "Lobster", col: 12, oh: 2 }, means: "I love you" },
 ];
 
 export const frame = () => document.querySelector<HTMLIFrameElement>("#try iframe");

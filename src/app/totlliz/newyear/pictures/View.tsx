@@ -8,12 +8,14 @@ import Rights from "../../Rights";
 import SubNav from "../../SubNav";
 import { savePictureLink } from "../../photo";
 import { hit } from "../../themes";
+import { useMeans } from "../../useMeans";
 
 const small = { padding: "0.4em 0.8em", fontSize: "0.9rem" } as const;
 
 /** Finished New Year pictures, ready to save. The files are made in advance: public/totlliz/cards/newyear-01.jpg and so on. */
 export default function View() {
-  const { ko, tt } = useLang();
+  const { tt } = useLang();
+  const means = useMeans();
   useEffect(() => { hit("page_pictures"); }, []);
   const save = () => hit("save_picture");
   return (
@@ -36,7 +38,7 @@ export default function View() {
                   <img src={src} alt={words} width={1080} height={1080} loading={i < 8 ? "eager" : "lazy"} style={{ display: "block", width: "100%", height: "auto" }} />
                 </Link>
                 <div style={{ padding: "10px 12px 12px", display: "flex", flexDirection: "column", gap: 8, flex: 1, wordBreak: "keep-all" }}>
-                  <span style={{ flex: 1 }}>{words}{!ko && <span style={{ display: "block", color: "var(--ink-soft)", fontSize: "0.85rem" }}>{tt("", l.en)}</span>}</span>
+                  <span style={{ flex: 1 }}><strong style={{ display: "block", fontWeight: 700 }}>{words}</strong><span dir="auto" style={{ display: "block", fontSize: "0.92rem" }}>{means(l.en)}</span></span>
                   <span style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                     <a href={src} download={`totlliz-newyear-${n}.jpg`} className="btn btn-primary" style={small} onClick={(e) => { save(); savePictureLink(e); }}>{tt("내려받기", "Download")}</a>
                     <Link href={`/totlliz/newyear?n=${i + 1}`} className="btn btn-ghost" style={small}>{tt("바꿔 쓰기", "Edit")}</Link>
