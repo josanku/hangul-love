@@ -7,7 +7,7 @@ type Tool = { text(): string; mean(s: string): void; draw(o: Look, height?: numb
 export type FilmFile = { blob: Blob; name: string; mute: boolean; sec: number };
 
 // col: 0 root colors, 2 photo colors (no button any more), 4 by sound, 5 mixed, 6 traditional, 7 dancheong, 8 Seoul, 9 Yeouido, 10 BTS, 11 Blackpink, 12 candy.
-// oh (circle ㅇ): 2 heart, 3 flower, 5 flowers, 6 sun. tri (triangle ㅅ): 1 tent ... 6 mountain, 7 mixed. sq (square ㅁ): 1 gift ... 6 TV, 7 mixed.
+// oh (circle ㅇ): 2 heart, 3 flower, 5 flowers, 6 sun. tri (triangle ㅅ): 1 tent ... 6 mountain, 7 mixed. sq (square ㅁ): 1 gift ... 6 TV, 7 mixed, 8 dollar bill, 9 safe.
 const PLAIN = { lay: 0, same: false, oh: 0 } as const;
 export const STYLES: Omit<Look, "text">[] = [
   { col: 5, oh: 3 },
