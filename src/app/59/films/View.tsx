@@ -100,6 +100,7 @@ export default function View() {
           ["read", tt("2편 읽기 연습 · 2분 39초", "Part 2. Reading practice · 2 min 39 sec"), tt("낱말을 먼저 읽어 보세요. 잠시 뒤 답이 나옵니다.", "Read each word out loud, then check the answer.")],
           ["along", tt("3편 따라 읽기 · 59초", "Part 3. Read along · 59 sec"), tt("낱말 서른 개를 쉬지 않고 읽습니다.", "30 words, no stopping.")],
           ["street", tt("4편 거리에서 한글 찾기 · 59초", "Part 4. Hangul hiding in the street · 59 sec"), tt("거리에서 만나는 모양 속에 한글 낱자가 숨어 있습니다.", "Hangul letters are hiding in the shapes of the street.")],
+          ["words59", tt("낱말 쉰아홉 · 4분 54초", "59 words · 4 min 54 sec"), tt("모든 닿소리와 홀소리가 들어간 낱말을 되풀이해 읽습니다.", "Practice every basic letter, slowly first, then 59 words in 59 seconds.")],
         ] as const).map(([name, title, about]) => (
           <section key={name}>
             <h2 className="serif" style={{ ...h2, fontSize: "1.3rem" }}>{title}</h2>
@@ -108,6 +109,20 @@ export default function View() {
           </section>
         ))}
       </div>
+
+      <Part id="arirang" t={tt("아리랑으로 한글 깨우치기", "Read Hangul with Arirang")} d={tt("낱자 넷이면 아리랑을 읽습니다. 한 줄씩 부르며 읽어 보세요.", "Four letters are enough to read “Arirang”. Learn line by line, then sing.")}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "26px 18px", alignItems: "flex-start" }}>
+          {/* The short one is tall only: first on a phone, second on a computer */}
+          {(phone ? [true, false] : [false, true]).map((short) => (
+            <section key={String(short)} style={{ minWidth: 0, flex: phone ? "1 1 100%" : short ? "0 1 220px" : "1 1 440px" }}>
+              <h3 style={{ margin: "0 0 8px", fontSize: "1.05rem" }}>{short ? tt("짧은 판 · 56초", "Short · 56 sec") : tt("긴 판 · 3분 32초", "Full lesson · 3 min 32 sec")}</h3>
+              <Film name={`arirang-${short ? "short-" : ""}${ko ? "ko" : "en"}-${short || phone ? "tall" : "wide"}`} tall={short || phone} at="#arirang" tail="#아리랑 #한글 #hangul" label={tt("아리랑으로 한글 깨우치기", "Read Hangul with Arirang")} />
+            </section>
+          ))}
+        </div>
+        <p style={{ ...soft, margin: "14px 0", fontSize: "0.9rem" }}>{tt("아티스트, 소속사와 관계없는 영상입니다.", "Not affiliated with any artist or agency.")}</p>
+        <a href={`${front59(lang)}#ari`} className="btn btn-ghost">{tt("아리랑을 한 줄씩 읽는 놀이", "Play Arirang, line by line")}</a>
+      </Part>
 
       <Part id="songs" t={tt("노래 속 한글", "Hangul in K-pop")} d={tt("노래에 나오는 낱말로 한글을 읽습니다.", "Learn to read Hangul with words you hear in songs.")}>
         <div style={{ display: "grid", gap: "30px 18px", gridTemplateColumns: "repeat(auto-fill, minmax(min(340px, 100%), 1fr))" }}>
