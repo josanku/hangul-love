@@ -111,6 +111,7 @@ export function storyData(lang: Lang) {
     "@graph": [
       { "@type": "AboutPage", "@id": `${SITE}${ABOUT[lang]}`, url: `${SITE}${ABOUT[lang]}`, name: s.title, description: s.lead, inLanguage: lang, datePublished: "2027-01-01", mainEntity: { "@id": `${SITE}/totlliz#work` }, primaryImageOfPage: `${SITE}/totlliz/og-about.jpg` },
       { "@type": ["WebApplication", "CreativeWork"], "@id": `${SITE}/totlliz#work`, url: `${SITE}/totlliz`, name: "TOTL LIZ", alternateName: ["토틀리즈 한글", "토틀리즈", "TOTLLIZ"], description: s.lead, applicationCategory: "DesignApplication", operatingSystem: "Web", isAccessibleForFree: true, offers: { "@type": "Offer", price: 0, priceCurrency: "KRW" }, image: `${SITE}/totlliz/og.jpg`, datePublished: "2027-01-01", creator: { "@id": maker } },
+      { "@type": "FAQPage", "@id": `${SITE}${ABOUT[lang]}#faq`, inLanguage: lang, mainEntity: s.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
       { "@type": "Person", "@id": maker, name: "Jo SanKu", alternateName: ["조산구", "Josanku"], url: `${SITE}/about`, sameAs: ["https://x.com/JoSanKu", "https://www.hangulart.com"], affiliation: { "@type": "Organization", name: "Wehome", alternateName: "위홈", url: "https://www.wehome.me" } },
     ],
   };

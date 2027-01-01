@@ -46,6 +46,7 @@ export default function TotllizView() {
 
   return (
     <>
+      <h1 className="unseen">{tt("토틀리즈 한글: 영문 글자로 한글 쓰기", "TOTL LIZ: write Hangul with English letters")}</h1>
       <SubNav here="tool" />
       {shared && (
         <div className="container" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12, padding: "0 20px 14px" }}>

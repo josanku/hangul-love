@@ -176,3 +176,6 @@ html[lang] body [lang="ko"], html[lang] body [lang="ko"] * { word-break: keep-al
 .sig svg:nth-child(2) { color: #12a552; }
 .sig svg:nth-child(3) { color: #e3200c; }
 @media (prefers-color-scheme: dark) { .sig svg:nth-child(n) { color: #fff; } }
+
+/* A page title for screen readers and search engines, where the tool itself opens the page. */
+.unseen { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

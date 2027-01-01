@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
-import { themeMeta } from "../themeMeta";
+import PageData from "@/components/PageData";
+import { meta } from "@/lib/seo";
 import View from "./View";
 
-export const metadata: Metadata = themeMeta("samples", "글꼴과 모양 보기", "'사랑해요 위홈'을 온갖 글꼴과 색, 바탕, 배치, 그림으로 써 본 견본 모음. 마음에 드는 것을 눌러 내 말로 바꿔 써 보세요.");
+export const metadata = meta("/totlliz/samples");
 
 export default function Page() {
-  return <View />;
+  return <><PageData path="/totlliz/samples" /><View /></>;
 }

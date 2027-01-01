@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { stay } from "@/lib/enPath";
 import { LANGS, useLang, tr, type Lang } from "@/lib/i18n";
 
 const LINKS = [
@@ -20,6 +22,7 @@ const LINKS = [
 export default function Nav() {
   const { lang, setLang, tt } = useLang();
   const [open, setOpen] = useState(false);
+  const here = usePathname() ?? "/";
   const short = ["ko", "ja", "zh"].includes(lang);
   const wide = lang === "ko" ? 1080 : lang === "zh" ? 1120 : lang === "ja" ? 1200 : lang === "en" ? 1290 : 1350; // the menu's words are longer in the other languages
 
@@ -39,7 +42,7 @@ export default function Nav() {
         style={{ display: "flex", alignItems: "center", height: 60, gap: 16, maxWidth: short ? undefined : 1350 }}
       >
         <Link
-          href="/"
+          href={stay(here, "/")}
           onClick={() => setOpen(false)}
           style={{ textDecoration: "none", fontWeight: 800, fontSize: "1.1rem", letterSpacing: "-0.01em", whiteSpace: "nowrap", flexShrink: 0, display: "flex", alignItems: "center", gap: 8 }}
         >
@@ -69,7 +72,7 @@ export default function Nav() {
           {LINKS.map((l) => (
             <Link
               key={l.href}
-              href={l.key === "nav.pulche" && lang !== "ko" ? `${l.href}?en` : l.href}
+              href={l.key === "nav.pulche" && lang !== "ko" ? `${l.href}?en` : stay(here, l.href)}
               onClick={() => setOpen(false)}
               style={{ textDecoration: "none", whiteSpace: "nowrap", fontWeight: 600, padding: open ? "8px 4px" : 0 }}
             >

@@ -1,11 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { stay } from "@/lib/enPath";
 import { useLang, tr } from "@/lib/i18n";
 import Signature from "./Signature";
 
 export default function Footer() {
   const { lang } = useLang();
+  const here = usePathname() ?? "/";
   return (
     <footer style={{ borderTop: "1px solid var(--line)", marginTop: 64, padding: "36px 0", color: "var(--ink-soft)" }}>
       <div className="container" style={{ display: "flex", flexWrap: "wrap", gap: 24, justifyContent: "space-between", alignItems: "center" }}>
@@ -17,17 +20,17 @@ export default function Footer() {
           <div style={{ fontSize: "0.9rem" }}>{tr("site.tagline", lang)}</div>
         </div>
         <nav style={{ display: "flex", gap: 18, flexWrap: "wrap", fontSize: "0.9rem" }}>
-          <Link href="/book" style={{ textDecoration: "none" }}>{tr("nav.book", lang)}</Link>
-          <Link href="/learn" style={{ textDecoration: "none" }}>{tr("nav.learn", lang)}</Link>
-          <Link href="/59" style={{ textDecoration: "none" }}>{tr("nav.59", lang)}</Link>
-          <Link href="/ime" style={{ textDecoration: "none" }}>{tr("nav.ime", lang)}</Link>
-          <Link href="/art" style={{ textDecoration: "none" }}>{tr("nav.art", lang)}</Link>
-          <Link href="/totlliz" style={{ textDecoration: "none" }}>{tr("nav.totlliz", lang)}</Link>
+          <Link href={stay(here, "/book")} style={{ textDecoration: "none" }}>{tr("nav.book", lang)}</Link>
+          <Link href={stay(here, "/learn")} style={{ textDecoration: "none" }}>{tr("nav.learn", lang)}</Link>
+          <Link href={stay(here, "/59")} style={{ textDecoration: "none" }}>{tr("nav.59", lang)}</Link>
+          <Link href={stay(here, "/ime")} style={{ textDecoration: "none" }}>{tr("nav.ime", lang)}</Link>
+          <Link href={stay(here, "/art")} style={{ textDecoration: "none" }}>{tr("nav.art", lang)}</Link>
+          <Link href={stay(here, "/totlliz")} style={{ textDecoration: "none" }}>{tr("nav.totlliz", lang)}</Link>
           <a href={`https://www.hangulart.com/pulche${lang === "ko" ? "" : "?en"}`} style={{ textDecoration: "none" }}>{tr("nav.pulche", lang)}</a>
-          <Link href="/propose" style={{ fontWeight: 700 }}>{tr("nav.propose", lang)}</Link>
+          <Link href={stay(here, "/propose")} style={{ fontWeight: 700 }}>{tr("nav.propose", lang)}</Link>
           <a href="https://myhangulname.com" target="_blank" rel="noopener" style={{ textDecoration: "none" }}>myhangulname.com ↗</a>
           <a href="https://hangulart.com" target="_blank" rel="noopener" style={{ textDecoration: "none" }}>hangulart.com ↗</a>
-          <Link href="/wehome" style={{ textDecoration: "none" }}>{tr("nav.wehome", lang)}</Link>
+          <Link href={stay(here, "/wehome")} style={{ textDecoration: "none" }}>{tr("nav.wehome", lang)}</Link>
           <a href="https://wehome.me" target="_blank" rel="noopener" style={{ textDecoration: "none" }}>wehome.me ↗</a>
         </nav>
       </div>

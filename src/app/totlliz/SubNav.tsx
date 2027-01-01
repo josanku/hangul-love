@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { stay } from "@/lib/enPath";
 import { useLang } from "@/lib/i18n";
 
 const PAGES = [
@@ -17,10 +19,11 @@ const PAD = "0.45em clamp(0.75em, 2.6vw, 1.1em)"; // tighter on phones, so that 
 /** Moves between the TOTL LIZ pages. */
 export default function SubNav({ here }: { here?: (typeof PAGES)[number]["id"] }) {
   const { tt } = useLang();
+  const at = usePathname() ?? "/";
   return (
     <nav className="container" aria-label={tt("토틀리즈 한글", "TOTL LIZ")} style={{ display: "flex", flexWrap: "wrap", gap: "clamp(5px, 1.4vw, 8px)", padding: "14px 20px", fontSize: "clamp(0.86rem, 2.4vw, 1rem)" }}>
       {PAGES.map((p) => (
-        <Link key={p.id} href={p.href} aria-current={p.id === here ? "page" : undefined} className="btn btn-ghost"
+        <Link key={p.id} href={stay(at, p.href)} aria-current={p.id === here ? "page" : undefined} className="btn btn-ghost"
           style={{ padding: PAD, fontSize: "inherit", borderColor: p.id === here ? "var(--ink)" : undefined }}>
           {tt(p.ko, p.en)}
         </Link>

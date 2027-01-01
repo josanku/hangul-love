@@ -21,7 +21,7 @@ function readIfExists(p: string): string | null {
 export function renderKo(ch: Chapter): string {
   const raw = readIfExists(path.join(BOOK_DIR, "ko", ch.koFile));
   if (!raw) return "";
-  return marked.parse(raw, { async: false }) as string;
+  return (marked.parse(raw, { async: false }) as string).replace(/<(\/?)h1/g, "<$1h2"); // the page has its own h1
 }
 
 /** English pdftotext output → tidy paragraph HTML. */

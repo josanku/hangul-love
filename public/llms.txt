@@ -1,27 +1,54 @@
 # Hangul Love (한글.love)
 
-> A free site for reading, learning and enjoying Hangul, the Korean alphabet, by Hangul artist Jo SanKu (조산구). It holds two books on Hunminjeongeum, a short lesson on how Hangul works, generative Hangul art, and TOTL LIZ, a typeface and web tool that writes Hangul with turned and stacked English capital letters.
+> A free site for reading, learning and enjoying Hangul, the Korean alphabet, by Hangul artist Jo SanKu (조산구). It holds two books on Hunminjeongeum, a 59-second way into the letters, an online keyboard for modern and old Hangul, generative Hangul art, and TOTL LIZ, a typeface and web tool that writes Hangul with turned and stacked English capital letters. It is a Social Value Creation project of Wehome (위홈), where Jo is CEO.
+
+Every page has a Korean address and an English one: https://hangul.love/59 and https://hangul.love/en/59. No sign-in is needed.
+
+## Key facts
+
+- Hangul was created by King Sejong in the winter of 1443 and published with its explanation, the Hunminjeongeum Haerye, in 1446.
+- The basic consonants picture where the sound is made: ㅇ throat, ㄱ tongue root, ㄴ tongue, ㅅ tooth, ㅁ mouth. The basic vowels are sky (ㆍ), earth (ㅡ) and person (ㅣ).
+- TOTL LIZ is 한글 itself spelled with English capitals: turn and stack T, O, T, L / L, I, Z and they read 한글. It is not romanization. Released January 1, 2027.
+- Onsul (온슬, "the wisdom of the whole world") is a Korean name proposed by Jo SanKu for AI and superintelligence. Hansul (한슬) is the proposed name for AI for everyone.
+
+## Learn Hangul
+
+- [Hangul in 59 seconds](https://hangul.love/en/59): free films and charts that lead from a circle, a triangle and a square to reading syllables
+- [About Hangul in 59 seconds](https://hangul.love/en/59/about): letters in 59 seconds, reading within 59 minutes as the goal
+- [Learn Hangul, AhSiMeu](https://hangul.love/en/learn): three marks, sky, person and earth, with a letter builder
+- [Hangul keyboard](https://hangul.love/en/ime): type modern and 15th-century Hangul in the browser and copy it
+
+## Books
+
+- [The books](https://hangul.love/en/book): HANGUL, The Cosmic Philosophy (English, 428 pages) and 『한글정음』 (Korean, 388 pages), free to read
+- [Full contents](https://hangul.love/en/book/contents)
+- [King Sejong's preface](https://hangul.love/en/book/hunmin-sejong)
+- [Principles of creation](https://hangul.love/en/book/principles): how the consonants and vowels were made
+- [Initial consonants](https://hangul.love/en/book/initials), [medial vowels](https://hangul.love/en/book/medials), [final consonants](https://hangul.love/en/book/finals), [three sounds in one syllable](https://hangul.love/en/book/harmony), [example words](https://hangul.love/en/book/usage)
+- [Afterword by Jeong In-ji](https://hangul.love/en/book/jeong-inji)
+- [Jeongeum Braille](https://hangul.love/en/book/jeoma): dots arranged in the shape of each letter
 
 ## TOTL LIZ (토틀리즈 한글)
 
 - [What is TOTL LIZ?](https://hangul.love/totlliz/about/en): definition, letter table, examples, earlier work, license (English)
 - [토틀리즈 한글이란?](https://hangul.love/totlliz/about): 정의, 낱자표, 예시, 앞선 작업, 저작권 (한국어)
-- [Web tool](https://hangul.love/totlliz): type Korean and choose from 45 English fonts
-- [Fonts and styles](https://hangul.love/totlliz/samples): the same words in every font, color, background and layout of the tool
-- [Hangul in other scripts](https://hangul.love/totlliz/scripts): write Hangul with Japanese kana, Arabic, Hebrew, Thai, Tamil, Devanagari, Canadian Aboriginal syllabics or Unicode shapes
-- [Old Hangul in TOTL LIZ](https://hangul.love/totlliz/old): 15th-century Korean words and the preface to Hunminjeongeum written with English capitals, with meanings and sources
-- [TOTL LIZ films](https://hangul.love/totlliz/films): short and long films that show and teach TOTL LIZ
-- [Write a name](https://hangul.love/totlliz/name): a name in any language, turned into Hangul by its sound
+- [Web tool](https://hangul.love/en/totlliz): type Korean and choose from 53 English fonts and 8 Hangul fonts
+- [Write a name](https://hangul.love/en/totlliz/name): a name in any language, turned into Hangul by its sound
+- [Popular Korean words](https://hangul.love/en/totlliz/words) and [Korean words in the Oxford English Dictionary](https://hangul.love/en/totlliz/oed), with meanings
+- [New Year greetings](https://hangul.love/en/totlliz/newyear), [birthday wishes](https://hangul.love/en/totlliz/birthday), [lines for K-pop idols](https://hangul.love/en/totlliz/idol)
+- [Old Hangul](https://hangul.love/en/totlliz/old): 15th-century words and the preface to Hunminjeongeum, with meanings and sources
+- [Hangul in other scripts](https://hangul.love/en/totlliz/scripts): Japanese kana, Arabic, Hebrew, Thai, Tamil, Devanagari, Canadian Aboriginal syllabics and Unicode shapes
+- [Fonts and styles](https://hangul.love/en/totlliz/samples), [gallery](https://hangul.love/en/totlliz/gallery), [films](https://hangul.love/en/totlliz/films)
 
-## Books and learning
+## Art and words
 
-- [The books](https://hangul.love/book): 『한글정음』 (Korean) and HANGUL, The Cosmic Philosophy (English), free to read
-- [Learn Hangul](https://hangul.love/learn): three marks, sky, person and earth
-- [JoSanKu Pulche](https://www.hangulart.com/pulche): 조산구 풀체, Hangul written out in one line in the artist's own handwriting; type and save as a picture
-- [Hangul art](https://hangul.love/art): generative art made of Hangul letters
+- [Hangul art](https://hangul.love/en/art): generative art made of Hangul letters
+- [JoSanKu Pulche](https://www.hangulart.com/pulche): 조산구 풀체, Hangul written out in one line in the artist's own handwriting
+- [Onsul and Hansul](https://hangul.love/en/onsul): native Korean words for AI terms
 
 ## About
 
-- [About this site](https://hangul.love/about)
-- [Onsul and Hansul](https://hangul.love/onsul): proposed native Korean names for AI and superintelligence (온슬) and for "AI for everyone" (한슬), with Korean words for AI terms
-- [Wehome and Hangul](https://hangul.love/wehome): the company whose Social Value Creation project this is
+- [About this site](https://hangul.love/en/about)
+- [Jo SanKu](https://www.hangulart.com/profile): profile of the artist
+- [Wehome and Hangul](https://hangul.love/en/wehome)
+- [Work with us](https://hangul.love/en/propose): licensing, exhibitions, education, press

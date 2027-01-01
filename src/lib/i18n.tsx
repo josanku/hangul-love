@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import {
   createContext,
   useCallback,
@@ -9,6 +10,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { isEn, langOf } from "./enPath";
 
 /** Site languages, each under its own name. Korean and English are written in the code; the rest live in src/locales, keyed by the English text. */
 export const LANGS = [
@@ -119,17 +121,19 @@ export function tr(key: string, lang: Lang): string {
   return e ? pickText(lang, e.ko, e.en) : key;
 }
 
-/** The visitor's choice, or a language named in the address (?lang=ja), or the browser's. */
+/** The visitor's choice, or a language named in the address (?lang=ja, /en), or the browser's. Search engines get each page in its own language. */
 function firstLang(): Lang {
   const asked = new URLSearchParams(location.search).get("lang");
   if (isLang(asked)) {
     try { localStorage.setItem("hl.lang", asked); } catch {}
     return asked;
   }
+  if (/bot|crawl|spider|slurp|yeti|inspectiontool/i.test(navigator.userAgent)) return langOf(location.pathname);
   try {
     const saved = localStorage.getItem("hl.lang");
     if (isLang(saved)) return saved;
   } catch {}
+  if (isEn(location.pathname)) return "en";
   for (const l of navigator.languages ?? [navigator.language]) {
     const code = l.slice(0, 2).toLowerCase();
     if (isLang(code)) return code;
@@ -147,7 +151,7 @@ type Ctx = {
 const LangContext = createContext<Ctx>({ lang: "ko", ko: true, setLang: () => {}, tt: (ko) => ko });
 
 export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, show] = useState<Lang>("ko");
+  const [lang, show] = useState<Lang>(langOf(usePathname() ?? "/"));
 
   const turn = useCallback(async (l: Lang) => {
     await learn(l).catch(() => {});

@@ -1,24 +1,20 @@
 import type { MetadataRoute } from "next";
 import { BOOK_TOTAL, type Lang, pageSrc } from "@/lib/bookPages";
 import { NEW_YEAR } from "./totlliz/greetings";
-import { FILMS } from "@/lib/films";
-import { SCRIPTS } from "./totlliz/scripts/list";
-import { CHAPTERS } from "@/lib/chapters";
+import { at, PAGES } from "@/lib/seo";
 
 const BASE = "https://hangul.love";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPages = ["", "/book", "/book/contents", "/book/jeoma", "/learn", "/59", "/59/about", "/ime", "/art", "/totlliz", "/totlliz/newyear", "/totlliz/newyear/pictures", "/totlliz/birthday", "/totlliz/oed", "/totlliz/name", "/totlliz/idol", "/totlliz/words", "/totlliz/old", "/totlliz/samples", "/totlliz/scripts", ...SCRIPTS.map((s) => s.href), "/totlliz/gallery", "/totlliz/films", "/totlliz/about", "/totlliz/about/en", "/name", "/wehome", "/onsul", "/propose", "/search", "/about"].map((p) => ({
-    url: `${BASE}${p}`,
-    changeFrequency: "weekly" as const,
-    priority: p === "" ? 1 : 0.7,
-  }));
-
-  const chapterPages = CHAPTERS.map((c) => ({
-    url: `${BASE}/book/${c.slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
+  // Every page in Korean and in English, each naming the other.
+  const pages: MetadataRoute.Sitemap = Object.keys(PAGES).flatMap((p) => (["ko", "en"] as const).map((l) => ({
+    url: BASE + at(p, l).replace(/^\/$/, ""),
+    changeFrequency: p.startsWith("/book/") || p.startsWith("/totlliz/films/") ? ("monthly" as const) : ("weekly" as const),
+    priority: p === "/" ? 1 : p.startsWith("/book/") || p.startsWith("/totlliz/films/") ? 0.6 : 0.7,
+    alternates: { languages: { ko: BASE + p.replace(/^\/$/, ""), en: BASE + at(p, "en") } },
+  })));
+  const about = { languages: { ko: `${BASE}/totlliz/about`, en: `${BASE}/totlliz/about/en` } };
+  for (const url of Object.values(about.languages)) pages.push({ url, changeFrequency: "weekly", priority: 0.7, alternates: about });
 
   const readPages: MetadataRoute.Sitemap = [];
   (["ko", "en"] as Lang[]).forEach((lang) => {
@@ -34,7 +30,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const cards = NEW_YEAR.map((_, i) => ({ url: `${BASE}/totlliz/newyear/pictures/${i + 1}`, changeFrequency: "yearly" as const, priority: 0.4 }));
 
-  const films = FILMS.map((f) => ({ url: `${BASE}/totlliz/films/${f.id}`, changeFrequency: "yearly" as const, priority: 0.5 }));
 
-  return [...staticPages, ...films, ...cards, ...chapterPages, ...readPages];
+  return [...pages, ...cards, ...readPages];
 }

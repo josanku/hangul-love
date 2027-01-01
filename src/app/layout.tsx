@@ -4,6 +4,9 @@ import { LangProvider } from "@/lib/i18n";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import TrackView from "@/components/TrackView";
+import Main from "@/components/Main";
+import { Ld } from "@/components/PageData";
+import { SITE_DATA } from "@/lib/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://hangul.love"),
@@ -43,10 +46,11 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <Ld data={SITE_DATA} />
         <LangProvider>
           <TrackView />
           <Nav />
-          <main>{children}</main>
+          <Main>{children}</Main>
           <Footer />
         </LangProvider>
       </body>

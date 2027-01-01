@@ -2,11 +2,12 @@
 
 import { useCallback, useState } from "react";
 import { usePathname } from "next/navigation";
+import { plain } from "@/lib/enPath";
 import { useLang } from "@/lib/i18n";
 import LikeButton from "./LikeButton";
 
 export default function Reactions({ title }: { title?: string }) {
-  const pathname = usePathname() || "/";
+  const pathname = plain(usePathname() || "/");
   const { lang, tt } = useLang();
   const [copied, setCopied] = useState(false);
 

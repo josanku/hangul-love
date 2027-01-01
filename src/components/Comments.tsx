@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { plain } from "@/lib/enPath";
 import { useLang } from "@/lib/i18n";
 
 type Comment = { id: string; name: string; text: string; ts: string };
@@ -15,7 +16,7 @@ function timeAgo(ts: string, lang: string): string {
 }
 
 export default function Comments({ heading, placeholder }: { heading?: string; placeholder?: string } = {}) {
-  const pathname = usePathname() || "/";
+  const pathname = plain(usePathname() || "/");
   const { lang, tt } = useLang();
   const t = tt;
 

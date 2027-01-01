@@ -2,12 +2,13 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { plain } from "@/lib/enPath";
 
 const get = (k: string) => { try { return sessionStorage.getItem(k); } catch { return null; } };
 const set = (k: string, v: string) => { try { sessionStorage.setItem(k, v); } catch {} };
 
 export default function TrackView() {
-  const pathname = usePathname();
+  const pathname = plain(usePathname() ?? "");
   useEffect(() => {
     if (!pathname) return;
     // Fire-and-forget; ignore errors and admin path.
