@@ -817,6 +817,7 @@ const rankHome=()=>{const t=S.rk!=null,n=rk(),i=dayNo()%59,a=one('L',i),b=one('W
 const bindRank=()=>{if($('#rm'))$('#rm').onclick=()=>go('my');if($('#rc2'))$('#rc2').onclick=()=>go('cert');if($('#rt'))$('#rt').onclick=()=>go('test','');$$('[data-fn]').forEach(b=>b.onclick=()=>go('test',b.dataset.fn));$$('[data-o]').forEach(b=>b.onclick=()=>b.dataset.o=='S'?go('send','T'):b.dataset.o=='T'?go('today'):go('day',b.dataset.o))};
 // 주소 끝의 #: 달력에서 온 사람은 그날의 글자로
 const hashGo=()=>{const h=location.hash.slice(1),z=h.match(/^c=([0-7])\.(.*)$/);if(z){let n='';try{n=decodeURIComponent(z[2])}catch(e){}return go('seal',+z[1],[...n].filter(isH).slice(0,7).join(''))}const rd=h.match(/^(read|test)=(\w+)$/);if(rd)return rd[1]=='read'?LSET().some(x=>x.id==rd[2])?go('loud',rd[2]+'!'):go('loud'):fanOf(rd[2])?go('test',rd[2]):LSET().some(x=>x.id==rd[2])?go('loud',rd[2]+'!'):go('test','');const m=h.match(/^([LW])(\d+)$/);if(m&&+m[2]<59)go('day',m[1],+m[2]);else if(['test','me','send','say','ari','drama','loud','cert','today','badges','rank','run'].includes(h))go(h=='me'?'my':h)};
+addEventListener("hashchange",()=>location.hash.length>1?hashGo():go("home"));
 
 // 한글 인증서: 하사땅 아이가 응애에서 세종대왕 수제자까지 자란다. 이름은 한글로, 그림과 주소로 나눈다
 const CT=[
