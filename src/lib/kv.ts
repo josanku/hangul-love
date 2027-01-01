@@ -28,6 +28,7 @@ export const K = {
   proposal: (id: string) => `${P}prop:${id}`, // one proposal (expires after a year)
   filmVotes: `${P}film:votes`, // hash: "/59/fast-ko|like" (or sent, fast, hard …) -> count
   filmNotes: `${P}film:notes`, // list of one-line opinions (JSON), newest first
+  rank59: (board: string) => `${P}59:rank:${board}`, // 59한글: list of places (JSON), one per person
   reports: `${P}t:reports`, // hash: post id -> count
   wrote: (month: string) => `${P}t:wrote:${month}`, // hash: words -> how many times they were saved, shared or copied
   wroteIn: (lang: string, month: string) => `${P}t:wrotein:${lang}:${month}`, // the same by page language ("all" too), one person once an hour

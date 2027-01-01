@@ -44,6 +44,18 @@ const never = () => () => {};
 /** Chosen once, when the page opens: turning the phone must not swap a film that is playing. */
 const usePhone = () => useSyncExternalStore(never, () => matchMedia("(max-width: 640px)").matches, () => false);
 
+/** From a film straight to its own test on the 59한글 page. */
+function Tests({ read, test }: { read: string; test?: string }) {
+  const { lang, tt } = useLang();
+  const at = front59(lang), look = { padding: "0.4em 0.9em", fontSize: "0.92rem" } as const;
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 12 }}>
+      <a href={`${at}#read=${read}`} className="btn btn-ghost" style={look}>{tt("소리 내어 읽기 시험", "Read-aloud test")}</a>
+      {test && <a href={`${at}#test=${test}`} className="btn btn-ghost" style={look}>{tt("뜻 맞히기 시험", "Meaning test")}</a>}
+    </div>
+  );
+}
+
 function Film({ name, label, tall = false, at = "", tail }: { name: string; label: string; tall?: boolean; /** Part of the page a shared link opens, such as #songs */ at?: string; tail?: string }) {
   const { tt } = useLang();
   return (
@@ -57,13 +69,14 @@ function Film({ name, label, tall = false, at = "", tail }: { name: string; labe
 }
 
 /** Words heard in songs, song by song under each artist. The names only say which song it is: no logos, photos, lyrics or offers beside them. */
-const SONGS: { artist: [string, string]; songs: { file: string; name: [string, string]; year: number; wide: string; tall: string }[] }[] = [
-  { artist: ["트레저", "TREASURE"], songs: [{ file: "song-treasure-nallina", name: ["난리나", "NALLY-NA"], year: 2026, wide: "2:17", tall: "0:38" }] },
-  { artist: ["코르티스", "CORTIS"], songs: [{ file: "song-cortis-redred", name: ["REDRED", "REDRED"], year: 2026, wide: "2:25", tall: "0:40" }] },
+const SONGS: { artist: [string, string]; songs: { file: string; /** Its name in the tests: #read= and #test= */ test: string; name: [string, string]; year: number; wide: string; tall: string }[] }[] = [
+  { artist: ["트레저", "TREASURE"], songs: [{ file: "song-treasure-nallina", test: "nanrina", name: ["난리나", "NALLY-NA"], year: 2026, wide: "2:17", tall: "0:38" }] },
+  { artist: ["코르티스", "CORTIS"], songs: [{ file: "song-cortis-redred", test: "redred", name: ["REDRED", "REDRED"], year: 2026, wide: "2:25", tall: "0:40" }] },
 ];
 /** Short phrases heard in a drama, each with its episode on screen. No photos or logos here either. */
-const DRAMAS: { file: string; name: [string, string]; year: number; wide: string; tall: string }[] = [
-  { file: "drama-tantara", name: ["천천히 강렬하게", "Tantara"], year: 2026, wide: "3:14", tall: "0:53" },
+const DRAMAS: { file: string; test: string; on: string; name: [string, string]; year: number; wide: string; tall: string }[] = [
+  { file: "drama-agentkim", test: "agentkim", on: "SBS", name: ["김부장", "Agent Kim Reactivated"], year: 2026, wide: "3:03", tall: "0:49" },
+  { file: "drama-tantara", test: "tantara", on: "Netflix", name: ["천천히 강렬하게", "Tantara"], year: 2026, wide: "3:14", tall: "0:53" },
 ];
 
 /** From circle, triangle and square to reading a syllable, in the order the author gave. */
@@ -106,6 +119,7 @@ export default function View() {
             <h2 className="serif" style={{ ...h2, fontSize: "1.3rem" }}>{title}</h2>
             <Film name={`${name}-${ko ? "ko" : "en"}-${phone ? "tall" : "wide"}`} tall={phone} label={title} />
             <p style={{ ...soft, margin: "10px 0 0" }}>{about}</p>
+            {(name === "along" || name === "words59") && <Tests read={name} />}
           </section>
         ))}
       </div>
@@ -121,7 +135,8 @@ export default function View() {
           ))}
         </div>
         <p style={{ ...soft, margin: "14px 0", fontSize: "0.9rem" }}>{tt("아티스트, 소속사와 관계없는 영상입니다.", "Not affiliated with any artist or agency.")}</p>
-        <a href={`${front59(lang)}#ari`} className="btn btn-ghost">{tt("아리랑을 한 줄씩 읽는 놀이", "Play Arirang, line by line")}</a>
+        <Tests read="ari" />
+        <p style={{ margin: "12px 0 0" }}><a href={`${front59(lang)}#ari`} className="btn btn-ghost">{tt("아리랑을 한 줄씩 읽는 놀이", "Play Arirang, line by line")}</a></p>
       </Part>
 
       <Part id="songs" t={tt("노래 속 한글", "Hangul in K-pop")} d={tt("노래에 나오는 낱말로 한글을 읽습니다.", "Learn to read Hangul with words you hear in songs.")}>
@@ -135,6 +150,7 @@ export default function View() {
                   <h4 style={{ margin: "0 0 8px", fontSize: "1.05rem" }}>{tt("〈{song}〉 속 낱말", "Words in “{song}”", { song: s.name[ko ? 0 : 1] })} · {phone ? s.tall : s.wide}</h4>
                   <Film name={`${s.file}-${ko ? "ko" : "en"}-${phone ? "tall" : "wide"}`} tall={phone} at="#songs" tail="#한글 #hangul" label={ko ? `노래 속 한글: 〈${s.name[0]}〉 속 낱말` : `Hangul in K-pop: words in “${s.name[1]}”`} />
                   <p style={{ ...soft, margin: "10px 0 0" }}>{tt("{artist} 노래 〈{song}〉({year})에 나오는 낱말입니다.", "Words that appear in “{song}” ({year}) by {artist}.", { artist: artist[ko ? 0 : 1], song: s.name[ko ? 0 : 1], year: s.year })}</p>
+                  <Tests read={s.test} test={s.test} />
                 </div>
               ))}
             </div>
@@ -151,11 +167,12 @@ export default function View() {
             <section key={s.file} style={{ minWidth: 0 }}>
               <h3 style={{ margin: "0 0 8px", fontSize: "1.15rem" }}>{ko ? s.name[0] : s.name[1]} · {phone ? s.tall : s.wide}</h3>
               <Film name={`${s.file}-${ko ? "ko" : "en"}-${phone ? "tall" : "wide"}`} tall={phone} at="#dramas" tail="#한글 #hangul" label={ko ? `드라마 말로 한글 익히기: ${s.name[0]}` : `Hangul from K-drama lines: ${s.name[1]}`} />
-              <p style={{ ...soft, margin: "10px 0 0" }}>{tt("넷플릭스 시리즈 『{show}』({year})에 나온 말입니다.", "Lines heard in “{show}” (Netflix, {year}).", { show: s.name[ko ? 0 : 1], year: s.year })}</p>
+              <p style={{ ...soft, margin: "10px 0 0" }}>{ko ? `${s.on === "Netflix" ? "넷플릭스 시리즈" : `${s.on} 드라마`} 『${s.name[0]}』(${s.year})에 나온 말입니다.` : tt("", "Lines heard in “{show}” ({on}, {year}).", { show: s.name[1], on: s.on, year: s.year })}</p>
+              <Tests read={s.test} />
             </section>
           ))}
         </div>
-        <p style={{ ...soft, margin: "14px 0", fontSize: "0.9rem" }}>{tt("드라마, 제작사, 넷플릭스와 관계없는 영상입니다.", "Not affiliated with the drama, its producers or Netflix.")}</p>
+        <p style={{ ...soft, margin: "14px 0", fontSize: "0.9rem" }}>{tt("드라마, 제작사, 방송사, 넷플릭스와 관계없는 영상입니다.", "Not affiliated with the dramas, their producers, broadcasters or Netflix.")}</p>
         <a href={`${front59(lang)}#drama`} className="btn btn-ghost">{tt("드라마에서 자주 들리는 말 맞히기", "Play with lines you often hear in K-dramas")}</a>
       </Part>
 

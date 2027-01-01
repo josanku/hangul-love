@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Ranks59 from "./Ranks59";
 import FilmTalks from "./FilmTalks";
 import Promo from "./Promo";
 import Proposals from "./Proposals";
@@ -76,6 +77,7 @@ export default function Admin() {
 
           <Promo adminKey={okKey} />
           <FilmTalks adminKey={okKey} />
+          <Ranks59 adminKey={okKey} />
           <Proposals adminKey={okKey} />
           <Wrote adminKey={okKey} />
           <TotllizStats adminKey={okKey} />
