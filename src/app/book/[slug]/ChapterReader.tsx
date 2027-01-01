@@ -25,7 +25,7 @@ export default function ChapterReader({
   const hasLang = html.trim().length > 0;
 
   return (
-    <div className="container-narrow" style={{ padding: "36px 0 24px" }}>
+    <div className="container-narrow" style={{ paddingTop: 36, paddingBottom: 24 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
         <Link href="/book" style={{ textDecoration: "none", color: "var(--ink-soft)" }}>
           ← {tr("book.toc", lang)}

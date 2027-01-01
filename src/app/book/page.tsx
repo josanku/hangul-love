@@ -9,7 +9,7 @@ export default function BookIndex() {
   const T = (k: string) => tr(k, lang);
 
   return (
-    <div className="container" style={{ padding: "40px 0 8px" }}>
+    <div className="container" style={{ paddingTop: 40, paddingBottom: 8 }}>
       <h1 className="serif" style={{ fontSize: "2.4rem", fontWeight: 800, margin: "0 0 8px" }}>{T("book.title")}</h1>
       <p style={{ color: "var(--ink-soft)", marginBottom: 16, maxWidth: 640 }}>
         {tt("표지를 눌러 실제 책처럼 좌우로 넘겨 보세요. 각 페이지의 본문 텍스트도 함께 볼 수 있고, 전체 검색이 됩니다.", "Tap a cover to flip through the real pages. Each page's full text is available too, and everything is searchable.")}
