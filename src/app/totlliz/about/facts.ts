@@ -44,6 +44,11 @@ export const STORY = {
   ko: {
     title: "토틀리즈 한글(TOTL LIZ)이란?",
     lead: "토틀리즈 한글(TOTL LIZ, TOTLLIZ)은 영문 대문자를 돌리고, 눕히고, 쌓아서 한글을 쓰는 글꼴이자 웹 도구입니다. 한글을 치면 바로 그 모양으로 바뀝니다. 한글 아티스트 조산구가 만들어 2027년 1월 1일 한글.love에 공개했습니다.",
+    beautyT: "다른 글자로 써도 아름다운 한글",
+    beauty: [
+      "한글은 동그라미, 세모, 네모, 점, 선처럼 단순한 도형으로 이루어진 글자입니다. 그리고 이 낱자들을 한 칸에 모아씁니다. 첫소리, 가운뎃소리, 받침이 위아래와 옆으로 자리를 잡으면서, 글자 하나가 작은 그림처럼 짜입니다.",
+      "그래서 낱자를 다른 것으로 바꾸어도 한글로 읽힙니다. 영문 T를 돌려 ㅗ를 놓고 O로 ㅇ을 놓아도, ㅇ 자리에 꽃이나 해를 넣어도 짜임이 남아 있기 때문입니다. 토틀리즈 한글은 다른 글자와 기호를 빌려 써도 아름다운, 한글의 조형미를 보여 줍니다.",
+    ],
     lettersT: "어떤 영문이 어떤 한글이 되나요?",
     letters: "기본 닿소리 14자와 홀소리 10자, 모두 24자를 영문 대문자 12자(A D E F I K L O T U V Z)로 씁니다. T를 90도씩 돌리면 ㅏㅓㅗㅜ, F를 90도씩 돌리면 ㅑㅕㅛㅠ가 됩니다. ㅐ는 H로 쓰고, 나머지 겹글자는 기본 낱자를 모아 씁니다. 아래는 기본 모양이며, 도구에서 다른 영문으로 바꿀 수 있는 낱자도 있습니다.",
     lettersH: ["한글", "영문", "놓는 법"],
@@ -53,7 +58,7 @@ export const STORY = {
     faqT: "자주 묻는 것",
     faq: [
       ["로마자 표기법과 같은 것인가요?", "아닙니다. 로마자 표기는 소리를 옮겨 ‘한글’을 Hangul로 적습니다. 토틀리즈 한글은 모양을 빌려 영문 글자로 한글 자체를 그립니다. TOTL LIZ는 ‘토틀 리즈’라는 뜻의 영어가 아니라, 한글로 읽는 글자입니다."],
-      ["어디에서 써 볼 수 있나요?", "hangul.love/totlliz 에서 로그인 없이 무료로 씁니다. 영문 글꼴 45가지와 배치, 크기, 색을 고르고 그림으로 저장하거나 공유할 수 있습니다."],
+      ["어디에서 써 볼 수 있나요?", "hangul.love/totlliz 에서 로그인 없이 무료로 씁니다. 영문 글꼴 45가지와 배치, 크기, 색, 바탕색을 고르고 그림으로 저장하거나 공유할 수 있습니다."],
       ["외국 이름도 쓸 수 있나요?", "hangul.love/totlliz/name 에서 이름을 소리 나는 대로 한글로 바꾼 뒤 토틀리즈 한글로 그려 줍니다."],
       ["예전에도 이런 작업이 있었나요?", "있었습니다. 조산구도 이전부터 영문 글자로 한글을 쓰는 시도를 해 왔고, 앞서 이런 작업을 한 작가로 부산에서 활동하는 설치미술작가 황지희가 있습니다. 2012년 4월, 영어 알파벳을 돌려 붙여 쓴 한글 문장이 지하도 벽에서 화제가 되었습니다. 토틀리즈 한글은 이 작품도 참고했습니다."],
       ["그림과 글꼴을 써도 되나요?", "소개 글, 그림, 한글표는 이름을 밝히고 고치지 않은 채 비상업적으로 나눌 수 있습니다(CC BY-NC-ND 4.0). 상업적으로 쓰려면 사전 서면 허가가 필요합니다. 글꼴 파일은 SIL Open Font License 1.1을 따릅니다."],
@@ -65,6 +70,11 @@ export const STORY = {
   en: {
     title: "What is TOTL LIZ (토틀리즈 한글)?",
     lead: "TOTL LIZ, also written TOTLLIZ, is a typeface and free web tool that writes Hangul, the Korean alphabet, by turning, laying down and stacking capital letters from English fonts. Type Korean and it is drawn that way at once. Hangul artist Jo SanKu made it and released it on Hangul.love on January 1, 2027.",
+    beautyT: "Hangul stays beautiful, even in borrowed letters",
+    beauty: [
+      "Hangul is built from simple geometric elements: circle, triangle, square, dot and line. Its letters are then gathered into a block. The first sound, the vowel and the final consonant take their places above, below and beside one another, so each syllable is composed like a small picture.",
+      "That is why the parts can be swapped and the word can still be read. Turn a T to make ㅗ, set an O for ㅇ, or put a flower or a sun where ㅇ goes, and the composition holds. TOTL LIZ shows this beauty of form: Hangul can be drawn beautifully even with the letters and symbols of others.",
+    ],
     lettersT: "Which English letter becomes which Korean letter?",
     letters: "The 24 basic Hangul letters, 14 consonants and 10 vowels, are written with 12 capitals: A D E F I K L O T U V Z. Turn a T by quarter turns and it becomes ㅏ, ㅓ, ㅗ and ㅜ. Turn an F and it becomes ㅑ, ㅕ, ㅛ and ㅠ. The vowel ㅐ uses H, and other compound letters are put together from the basic ones. These are the default shapes; the tool offers other choices for some letters.",
     lettersH: ["Hangul", "English", "Placed as"],
@@ -74,7 +84,7 @@ export const STORY = {
     faqT: "Common questions",
     faq: [
       ["Is this romanization?", "No. Romanization spells the sound, so 한글 is written Hangul. TOTL LIZ borrows the shapes of English letters to draw the Korean letters themselves. The result is read as Korean, not as English."],
-      ["Where can I try it?", "At hangul.love/totlliz, free and without signing in. Choose from 45 English fonts, set the layout, size and color, then save or share the picture."],
+      ["Where can I try it?", "At hangul.love/totlliz, free and without signing in. Choose from 45 English fonts, set the layout, size, color and background, then save or share the picture."],
       ["Can it write my name in Korean?", "Yes. At hangul.love/totlliz/name, a name is turned into Hangul by its sound and then drawn in TOTL LIZ."],
       ["Has anyone done this before?", "Yes. Jo SanKu had been trying to write Hangul with English letters for some time, and Hwang Jihee, an installation artist based in Busan, was among those who did so earlier. In April 2012 a Korean sentence made of turned English letters on an underpass wall drew wide attention. TOTL LIZ also drew on that work."],
       ["May I use the pictures and fonts?", "The texts, pictures and Hangul chart may be shared unchanged, with credit, for non-commercial purposes (CC BY-NC-ND 4.0). Commercial use requires prior written permission. The font files follow the SIL Open Font License 1.1."],
