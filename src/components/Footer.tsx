@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useLang, tr } from "@/lib/i18n";
+import Signature from "./Signature";
 
 export default function Footer() {
   const { lang } = useLang();
@@ -33,6 +34,7 @@ export default function Footer() {
       <div className="container" style={{ marginTop: 20, fontSize: "0.8rem" }}>
         © {2026} 조산구 (Josanku) · 『한글정음』 · 『HANGUL, The Cosmic Philosophy』
       </div>
+      <div className="container" style={{ marginTop: 8, fontSize: "0.9rem" }}><Signature /></div>
     </footer>
   );
 }
