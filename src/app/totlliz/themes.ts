@@ -1,6 +1,6 @@
 /** Settings of the drawing tool; anything left out keeps its first-screen value. `pick` is the part of `text` selected for editing. */
-export type Look = { text: string; pick?: [number, number]; font?: string; lay?: number; col?: number; oh?: number; ohw?: number; same?: boolean; fl?: number };
-type Tool = { draw(o: Look): Promise<string>; open(o: Look, from: number, to: number, quiet?: boolean): void };
+export type Look = { text: string; pick?: [number, number]; font?: string; lay?: number; col?: number; oh?: number; ohw?: number; ink?: string; same?: boolean; fl?: number };
+type Tool = { draw(o: Look, height?: number): Promise<string>; open(o: Look, from: number, to: number, quiet?: boolean): void };
 
 // col: 0 root colors, 2 photo colors, 4 by sound, 5 mixed. oh: 2 heart, 3 flower, 5 flowers, 6 sun.
 const PLAIN = { lay: 0, same: false, oh: 0 } as const;
