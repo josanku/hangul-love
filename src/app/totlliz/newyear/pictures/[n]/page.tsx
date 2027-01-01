@@ -10,7 +10,7 @@ export const generateStaticParams = () => NEW_YEAR.map((_, i) => ({ n: String(i 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { n } = await params, l = NEW_YEAR[+n - 1];
   if (!l) return {};
-  const title = `${l.text.replace(/\s+/g, " ").trim()} · 토틀리즈 한글`, description = "영문 글자만으로 쓴 한글 새해 인사. 내려받거나 내 말로 바꿔 보내세요.";
+  const title = `${l.text.replace(/\s+/g, " ").trim()} · 토틀리즈 한글`, description = "독특한 토틀리즈 한글로 새해 인사를 전해 보세요.";
   const url = `/totlliz/newyear/pictures/${n}`, image = `/totlliz/cards/newyear-${n.padStart(2, "0")}.jpg`;
   return {
     title, description,
