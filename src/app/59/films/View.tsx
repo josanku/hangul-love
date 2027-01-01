@@ -89,6 +89,7 @@ export default function View() {
         {([
           ["read", tt("2편 읽기 연습 · 2분 39초", "Part 2. Reading practice · 2 min 39 sec"), tt("낱말을 먼저 읽어 보세요. 잠시 뒤 답이 나옵니다.", "Read each word out loud, then check the answer.")],
           ["along", tt("3편 따라 읽기 · 59초", "Part 3. Read along · 59 sec"), tt("낱말 서른 개를 쉬지 않고 읽습니다.", "30 words, no stopping.")],
+          ["street", tt("4편 거리에서 한글 찾기 · 59초", "Part 4. Hangul hiding in the street · 59 sec"), tt("거리에서 만나는 모양 속에 한글 낱자가 숨어 있습니다.", "Hangul letters are hiding in the shapes of the street.")],
         ] as const).map(([name, title, about]) => (
           <section key={name}>
             <h2 className="serif" style={{ ...h2, fontSize: "1.3rem" }}>{title}</h2>

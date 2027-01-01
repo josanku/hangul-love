@@ -1,5 +1,14 @@
 # WORKLOG — hangul.love
 
+## 2027-01-02 영상마다 의견 받기, 59초 한글 4편
+- 사용자: "각각의 영상에 대해서 사람들의 피드백을 받아서 조정할 수 있게끔 피드백 시스템을 만들어."
+- `ShareFilm`이 있는 모든 영상 아래에 좋아요와 '의견 남기기'(`components/FilmTalk.tsx`). 고르기 일곱 가지와 한 줄 의견. 이름과 연락처는 받지 않음. 공개되는 것은 좋아요 수뿐.
+- 59한글 대문은 React가 아니라 `public/59/talk.js`가 같은 일을 함(`put59.mjs`가 이어 줌). `<figure><video src="/59/…">`이면 저절로 붙음. 고르는 말을 바꾸면 `src/lib/filmTalk.ts`와 함께 고칠 것.
+- 새 영상: `public/59`, `public/totlliz/film`, `public/book-films`에 mp4를 넣으면 됨(`next.config.ts`가 빌드 때 목록을 만듦). 다른 폴더를 쓰면 그 목록에 더함. 운영자 화면의 이름은 `admin/FilmTalks.tsx`의 `NAMES`.
+- 가로와 세로는 한 편으로 세고, 한국어판과 영어판은 따로 셈. 저장은 `hl:film:votes`, `hl:film:notes`. 한 사람이 같은 영상에 한 시간에 다섯 번까지.
+- `/admin` '영상 의견': 의견이 다섯 건 이상이고 30%가 같은 말이면 고칠 것을 알려 줌.
+- '거리에서 한글 찾기'를 4편으로 올림(`street-{ko,en}-{wide,tall}`).
+
 ## 2027-01-01 59한글 새 대문
 - `/59`(영어)와 `/59/ko`(한국어)는 따로 만든 한 파일짜리 화면. `public/59/index.html`, `ko.html`을 `next.config.ts`의 rewrites로 그대로 내보냄. React로 다시 쓰지 않음.
 - 새 판을 받으면 `node scripts/put59.mjs <사이트파일 폴더>`. 공통 서명(첫 화면에서만 보임), 방문 수, 주소가 언어를 정하는 것, `/59#films`와 `/59#slow`를 `/59/films`로 보내는 것만 더함. HTML을 손으로 고치지 않음.

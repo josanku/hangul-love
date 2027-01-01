@@ -1,6 +1,11 @@
+import { readdirSync } from "node:fs";
 import type { NextConfig } from "next";
 
+// Films people can speak about (src/app/api/film): every mp4 in these folders.
+const FILM_FILES = ["59", "totlliz/film", "book-films"].flatMap((d) => readdirSync(`public/${d}`).filter((f) => f.endsWith(".mp4")).map((f) => `/${d}/${f}`)).join("\n");
+
 const nextConfig: NextConfig = {
+  env: { FILM_FILES },
   async headers() {
     return [{ source: "/totlliz/fonts/:file", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }];
   },

@@ -47,6 +47,7 @@ const FILMS_59: [file: string, sec: number, name: Two, about: Two][] = [
   ["fast", 59, ["59초 한글", "Hangul in 59 seconds"], ["동그라미, 세모, 네모에서 한글까지 59초에 봅니다.", "From circle, triangle and square to Hangul in 59 seconds."]],
   ["read", 159, ["59초 한글 2편, 읽기 연습", "Hangul in 59 seconds, part 2: reading practice"], ["낱말을 먼저 읽고 답을 확인합니다.", "Read each word out loud, then check the answer."]],
   ["along", 59, ["59초 한글 3편, 따라 읽기", "Hangul in 59 seconds, part 3: read along"], ["낱말 서른 개를 쉬지 않고 읽습니다.", "Read 30 words without stopping."]],
+  ["street", 59, ["59초 한글 4편, 거리에서 한글 찾기", "Hangul in 59 seconds, part 4: Hangul hiding in the street"], ["거리에서 만나는 모양 속에서 한글 낱자를 찾습니다.", "Find Hangul letters in the shapes of the street."]],
   ["shapes", 152, ["동그라미 세모 네모에서 한글까지", "From circle, triangle and square to Hangul"], ["세 도형에서 한글 낱자가 나오는 차례를 천천히 봅니다.", "How the letters of Hangul grow out of three shapes, step by step."]],
 ];
 

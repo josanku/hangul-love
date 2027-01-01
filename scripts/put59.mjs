@@ -20,6 +20,7 @@ for (const [f, page] of [["index.html", "/59"], ["ko.html", "/59/ko"]]) {
   let s = fs.readFileSync(path.join(from, f), "utf8");
   s = once(s, "</style></head>", `${css}</style></head>`);
   s = once(s, "</div><script>{", `</div>${sign("ko")}${sign("en")}<script>${js(page)}</script><script>{`);
+  s = once(s, "</body>", '<script src="/59/talk.js" defer></script></body>'); // likes and opinions under each film
   fs.writeFileSync(path.join(to, f), s);
 }
 // Pictures that are already here are the same ones at full size: keep them.

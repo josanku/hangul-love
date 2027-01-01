@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import FilmTalks from "./FilmTalks";
 import Promo from "./Promo";
 import Proposals from "./Proposals";
 import TotllizStats from "./TotllizStats";
@@ -74,6 +75,7 @@ export default function Admin() {
           <div style={{ fontSize: "0.85rem", color: "var(--ink-soft)", marginBottom: 16 }}>저장소: {stats.storage}</div>
 
           <Promo adminKey={okKey} />
+          <FilmTalks adminKey={okKey} />
           <Proposals adminKey={okKey} />
           <Wrote adminKey={okKey} />
           <TotllizStats adminKey={okKey} />

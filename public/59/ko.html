@@ -591,4 +591,4 @@ V.card=()=>{app.innerHTML=frame('');bindX();$('#ask').textContent=T('자랑 카�
  draw();$('#cn').oninput=draw;$('#b').onclick=()=>go('home');$('#sv').onclick=async e=>{const f=new File([bl],'59hangul.png',{type:'image/png'});if(!window.claude?.use&&/Android|iPhone|iPad/.test(navigator.userAgent)&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(x){if(x.name=='AbortError')return}}if(!await saveFile(bl,'59hangul.png'))$('#cm').textContent=T('여기서는 바로 저장할 수 없어요. 그림을 길게 눌러 저장하세요.','Press and hold the picture to save it here.')}};
 document.documentElement.lang=S.lang;go('home');
 
-}</script></body></html>
+}</script><script src="/59/talk.js" defer></script></body></html>

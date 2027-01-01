@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import SnsLinks from "@/app/totlliz/SnsLinks";
+import FilmTalk from "./FilmTalk";
 import { useLang } from "@/lib/i18n";
 
 type Props = {
@@ -16,17 +17,18 @@ type Props = {
 
 const count = () => navigator.sendBeacon?.("/api/totlliz/event", JSON.stringify({ e: "share_sns", src: sessionStorage.getItem("hl.src") }));
 
-/** One button under a film: send its link, or send the film file. Nothing is fetched until the box is opened. */
+/** Under a film: send its link or its file, like it, or say how it was. The film file is fetched only when the share box is opened on a phone. */
 export default function ShareFilm(props: Props) {
   const { tt } = useLang();
   const [open, setOpen] = useState(false);
   return (
-    <>
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
       <button type="button" className="btn btn-ghost" aria-haspopup="dialog" aria-label={`${tt("공유하기", "Share")}: ${props.title}`} onClick={() => setOpen(true)} style={{ padding: "0.4em 1em", fontSize: "0.92rem" }}>
         {tt("공유하기", "Share")}
       </button>
       {open && <Box {...props} onClose={() => setOpen(false)} />}
-    </>
+      <FilmTalk src={props.src} title={props.title} />
+    </div>
   );
 }
 
