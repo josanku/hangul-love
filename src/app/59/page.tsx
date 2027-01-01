@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import View from "./View";
 
-const title = "59초 한글 · Hangul in 59 seconds", description = "59초 영상 두 편으로 만나는 한글. 점 하나와 선 두 개로 홀소리의 짝을 찾고, 미소를 읽어 봅니다. Two 59-second films on how Hangul works.";
+const title = "59초 한글 · Hangul in 59 seconds", description = "동그라미, 세모, 네모에서 시작해 한글 낱자를 모두 익히고 글자를 읽습니다. 5×5 한글표와 한눈표. Learn to read Hangul from a circle, a triangle and a square.";
 
 export const metadata: Metadata = {
   title, description,

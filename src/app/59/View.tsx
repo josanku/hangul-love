@@ -1,18 +1,49 @@
 "use client";
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { useLang } from "@/lib/i18n";
+import Glance from "./Glance";
+import { EARTH, Jamo, PERSON, SKY } from "./letters";
 
-const SKY = "#3b82f6", PERSON = "#00994d", EARTH = "#e5202b"; // circle, triangle and square colors of the book
 const h2 = { fontSize: "clamp(1.35rem, 4vw, 1.8rem)", fontWeight: 800, lineHeight: 1.3, margin: "0 0 8px", wordBreak: "keep-all" } as const;
 const soft = { margin: "0 0 16px", maxWidth: 680, color: "var(--ink-soft)", wordBreak: "keep-all" } as const;
-const mark = { width: 84, height: 84, display: "block" } as const;
+// The drawings keep the book's white page in dark mode too, so its colors stay true.
+const sheet = { background: "#fff", color: "#111", border: "1px solid var(--line)", borderRadius: 14, padding: "20px 14px" } as const;
+const line = { display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: "18px clamp(14px, 4vw, 36px)" } as const;
 
-// Roman letters as printed in the book (AhSiMeu chart)
-const LETTERS: [color: string, list: [hangul: string, roman: string][]][][] = [
-  [[SKY, [["ㅇ", "-ng"], ["ㅎ", "h"]]], [PERSON, [["ㅅ", "s"], ["ㅈ", "j"], ["ㅊ", "ch"]]], [EARTH, [["ㅁ", "m"], ["ㅂ", "b"], ["ㅍ", "p"], ["ㄴ", "n"], ["ㄷ", "d"], ["ㅌ", "t"], ["ㄹ", "r/l"], ["ㄱ", "g"], ["ㅋ", "k"]]]],
-  [[SKY, [["ㆍ", "[ʌ]"]]], [PERSON, [["ㅣ", "i"], ["ㅏ", "a"], ["ㅓ", "eo"], ["ㅑ", "ya"], ["ㅕ", "yeo"]]], [EARTH, [["ㅡ", "eu"], ["ㅗ", "o"], ["ㅜ", "u"], ["ㅛ", "yo"], ["ㅠ", "yu"]]]],
+const SHAPES = [
+  <circle key="c" cx="50" cy="50" r="42" fill="none" stroke={SKY} strokeWidth="12" />,
+  <path key="t" d="M50 12 92 92H8Z" fill="none" stroke={PERSON} strokeWidth="12" />,
+  <path key="s" d="M10 10H90V90H10Z" fill="none" stroke={EARTH} strokeWidth="12" />,
 ];
+const GROW = ["ㅇㅎ", "ㅅㅈㅊ", "ㅁㅂㅍ", "ㄴㄷㅌㄹ", "ㄱㅋ"];
+const MOVE = ["ㆍ", "ㅣㅏㅓㅑㅕ", "ㅡㅗㅜㅛㅠ"];
+const FIVE = ["ㅇㅅㅁㅂㅍ", "ㅎㅈㄴㄷㅌ", "ㆍㅊㄱㅋㄹ", "ㅣㅏㅓㅑㅕ", "ㅡㅗㅜㅛㅠ"];
+const BLOCKS: [string, string, string][] = [["ㄱㅏ", "가", "ga"], ["ㄱㅗ", "고", "go"], ["ㄱㅏㅇ", "강", "gang"], ["ㅎㅏㄴ", "한", "han"], ["ㄱㅡㄹ", "글", "geul"]];
+
+function Shape({ i, size = 72 }: { i: number; size?: number }) {
+  return <svg viewBox="0 0 100 100" aria-hidden="true" style={{ width: size, height: size, display: "block", flex: "none" }}>{SHAPES[i]}</svg>;
+}
+/** Each shape and the letter it turns into, always three side by side. */
+function Turn({ to }: { to: string }) {
+  return (
+    <div style={{ ...sheet, display: "flex", justifyContent: "center", gap: "clamp(28px, 10vw, 80px)" }}>
+      {[...to].map((k, i) => <span key={k} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}><Shape i={i} size={56} /><span aria-hidden="true" style={{ color: "#888", fontSize: "1.3rem", lineHeight: 1 }}>↓</span><Jamo k={k} size={56} /></span>)}
+    </div>
+  );
+}
+const Arrow = () => <span aria-hidden="true" style={{ color: "#888", fontSize: "1.3rem" }}>→</span>;
+
+function Part({ id, t, d, children }: { id?: string; t: string; d?: string; children: ReactNode }) {
+  return (
+    <section id={id} style={{ marginTop: 48, scrollMarginTop: 80 }}>
+      <h2 className="serif" style={h2}>{t}</h2>
+      {d && <p style={soft}>{d}</p>}
+      {children}
+    </section>
+  );
+}
 
 function Film({ name, label }: { name: string; label: string }) {
   return (
@@ -22,59 +53,107 @@ function Film({ name, label }: { name: string; label: string }) {
   );
 }
 
-/** Two 59-second films: how the vowels are built, then reading a first word. */
+/** From circle, triangle and square to reading a syllable, in the order the author gave. */
 export default function View() {
-  const { tt } = useLang();
-  const upright = <path d="M34 8v68" stroke={PERSON} strokeWidth="7" />;
-  const steps = [
-    { art: <circle cx="42" cy="42" r="11" fill={SKY} />, r: "[ʌ]", t: ["ㆍ", tt("하늘", "Sky")], d: tt("옛글자 하늘아(arae-a)입니다.", "A letter from old Hangul, called arae-a.") },
-    { art: <>{upright}<circle cx="52" cy="42" r="9" fill={SKY} /></>, r: "i", t: ["ㅣ", tt("사람", "Person")], d: tt("점이 오른쪽이면 ㅏ(a), 왼쪽이면 ㅓ(eo).", "Dot on the right: ㅏ(a). Dot on the left: ㅓ(eo).") },
-    { art: <><path d="M8 52h68" stroke={EARTH} strokeWidth="7" /><circle cx="42" cy="34" r="9" fill={SKY} /></>, r: "eu", t: ["ㅡ", tt("땅", "Earth")], d: tt("점이 위면 ㅗ(o), 아래면 ㅜ(u).", "Dot above: ㅗ(o). Dot below: ㅜ(u).") },
-    { art: <>{upright}<circle cx="52" cy="30" r="9" fill={SKY} /><circle cx="52" cy="54" r="9" fill={SKY} /></>, r: "", t: ["ㆍㆍ", tt("점이 둘이면", "Two dots")], d: tt("ㅑ(ya), ㅕ(yeo), ㅛ(yo), ㅠ(yu)가 됩니다.", "They make ㅑ(ya), ㅕ(yeo), ㅛ(yo) and ㅠ(yu).") },
+  const { ko, tt } = useLang();
+  const book = ko ? "『한글정음』" : "HANGUL, The Cosmic Philosophy";
+  const pages: [n: string, koPage: number, enPage: number, title: string][] = [
+    ["01", 361, 407, tt("동그라미, 세모, 네모", "Circle, triangle, square")],
+    ["02", 359, 405, tt("원세네에서 ᄋᆞ시므로", "From three shapes to AhSiMeu")],
+    ["03", 357, 403, tt("모양에서 글자까지", "From shapes to letters")],
+    ["04", 102, 117, tt("홀소리 만드는 법", "How the vowels are made")],
+    ["08", 362, 404, tt("세 갈래 정리표", "Three families of letters")],
+    ["09", 363, 408, tt("5×5 원세네 한글표", "The 5×5 Hangul chart")],
+    ["10", 367, 412, tt("닿소리와 홀소리가 만나는 한눈표", "The whole chart at a glance")],
+    ["07", 184, 213, tt("모아쓰기", "Building a syllable")],
+    ["12", 261, 303, "0 1 2"],
   ];
   return (
     <div className="container" style={{ maxWidth: 960, paddingTop: 32, paddingBottom: 24 }}>
       <h1 className="serif" style={{ fontSize: "clamp(2rem, 6vw, 3rem)", fontWeight: 800, lineHeight: 1.15, margin: "0 0 10px" }}>{tt("59초 한글", "Hangul in 59 seconds")}</h1>
-      <p style={soft}>{tt("점 하나가 자리를 옮기면 다른 글자가 됩니다. 소리 없는 영상이니 눈으로 짝을 찾아보세요.", "Move one dot and the vowel changes. This film is silent: watch for the pairs.")}</p>
-      <Film name="vowels59" label={tt("59초 한글, 홀소리의 짝 (소리 없음, 영어 자막)", "Hangul in 59 seconds: pairs of vowels (silent, English captions)")} />
+      <p style={soft}>{tt("동그라미, 세모, 네모. 오징어 게임에서 많이 보셨지요? 이 셋에서 한글이 모두 나옵니다.", "Circle, triangle, square. You know them from Squid Game. All of Hangul grows from these three.")}</p>
+      <div style={{ ...sheet, display: "flex", justifyContent: "center", gap: "clamp(18px, 6vw, 56px)", padding: "32px 14px" }}>{[0, 1, 2].map((i) => <Shape key={i} i={i} size={84} />)}</div>
 
-      <section style={{ marginTop: 44 }}>
-        <h2 className="serif" style={h2}>{tt("점 하나와 선 두 개로 홀소리를 만듭니다", "One dot and two lines make the vowels")}</h2>
-        <div style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fit, minmax(min(200px, calc(50% - 7px)), 1fr))", marginTop: 16 }}>
-          {steps.map((s) => (
-            <div key={s.t[0]} className="card" style={{ padding: 18 }}>
-              <svg viewBox="0 0 84 84" aria-hidden="true" style={mark}>{s.art}</svg>
-              <div style={{ fontWeight: 700, margin: "8px 0 4px" }}><span className="jamo">{s.t[0]}</span> {s.r && <bdi lang="en" style={{ color: "var(--accent)" }}>{s.r} </bdi>}{s.t[1]}</div>
-              <div style={{ color: "var(--ink-soft)", fontSize: "0.95rem", wordBreak: "keep-all" }}>{s.d}</div>
+      <Part t={tt("이 셋이 그대로 한글입니다", "They are already Korean letters")} d={tt("ㅇ은 첫소리일 때 소리가 없고, 받침일 때 ng 소리가 납니다.", "ㅇ is silent at the start of a syllable and sounds like ng at the end.")}>
+        <Turn to="ㅇㅅㅁ" />
+      </Part>
+
+      <Part t={tt("네모는 ㄴ(n)과 ㄱ(g)으로 나뉩니다", "Split the square: ㄴ(n) and ㄱ(g)")}>
+        <div style={{ ...sheet, ...line }}><Jamo k="ㅁ" size={60} /><Arrow /><Jamo k="ㄴ" size={60} /><Jamo k="ㄱ" size={60} /></div>
+      </Part>
+
+      <Part t={tt("선을 긋고 점을 더하면 닿소리가 됩니다", "Add a line or a dot to make the consonants")} d={tt("책에서는 이것을 덧그음과 덧점이라고 부릅니다. 다섯 글자에서 열네 글자가 나옵니다.", "Five letters grow into fourteen.")}>
+        <div style={{ ...sheet, display: "grid", gap: 20, justifyContent: "center" }}>
+          {GROW.map((g) => <div key={g} dir="ltr" style={{ display: "flex", alignItems: "center", gap: "clamp(8px, 3vw, 22px)" }}>{[...g].map((k, i) => <span key={k} style={{ display: "contents" }}>{i > 0 && <Arrow />}<Jamo k={k} /></span>)}</div>)}
+        </div>
+      </Part>
+
+      <Part t={tt("같은 세 도형에서 홀소리도 나옵니다", "The same shapes give the vowels")} d={tt("동그라미에서 점 ㆍ, 세모에서 선 ㅣ, 네모에서 선 ㅡ가 나옵니다. 점 ㆍ는 지금은 쓰지 않는 옛글자 하늘아(arae-a)입니다.", "The circle gives a dot ㆍ, the triangle an upright line ㅣ, the square a flat line ㅡ. The dot is an old letter called arae-a, no longer used today.")}>
+        <Turn to="ㆍㅣㅡ" />
+        <h3 style={{ margin: "26px 0 8px", fontSize: "1.1rem", wordBreak: "keep-all" }}>{tt("둘을 합치면 ᄋᆞ시므(AhSiMeu)", "Put them together: ᄋᆞ시므, AhSiMeu")}</h3>
+        <div dir="ltr" style={{ ...sheet, ...line }}>
+          {[["ᄋᆞ", "Ah", SKY], ["시", "Si", PERSON], ["므", "Meu", EARTH]].map(([h, r, c]) => <span key={h} style={{ textAlign: "center" }}><span className="serif" style={{ display: "block", fontWeight: 700, fontSize: "3.4rem", lineHeight: 1.25, color: c }}>{h}</span><span lang="en" style={{ color: "#444" }}>{r}</span></span>)}
+        </div>
+        <h3 style={{ margin: "26px 0 4px", fontSize: "1.1rem", wordBreak: "keep-all" }}>{tt("점이 움직이면 소리가 바뀝니다", "Move the dot and the sound changes")}</h3>
+        <p style={soft}>{tt("점이 오른쪽이면 ㅏ(a), 왼쪽이면 ㅓ(eo), 위면 ㅗ(o), 아래면 ㅜ(u)입니다. 점이 하나 더 붙으면 ㅑ(ya), ㅕ(yeo), ㅛ(yo), ㅠ(yu)가 됩니다.", "Right is ㅏ(a), left is ㅓ(eo), above is ㅗ(o), below is ㅜ(u). A second dot adds a y sound: ㅑ(ya), ㅕ(yeo), ㅛ(yo), ㅠ(yu).")}</p>
+        <div style={{ ...sheet, display: "grid", gap: 20, justifyContent: "center" }}>
+          {MOVE.slice(1).map((g) => <div key={g} dir="ltr" style={{ display: "flex", gap: "clamp(14px, 4vw, 30px)" }}>{[...g].map((k) => <Jamo key={k} k={k} />)}</div>)}
+        </div>
+      </Part>
+
+      <Part t={tt("이게 다입니다, 5×5 한글표", "That is all of it: the 5×5 chart")}>
+        <div dir="ltr" style={{ ...sheet, maxWidth: 520, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "22px 6px", justifyItems: "center" }}>{FIVE.flatMap((r) => [...r]).map((k) => <Jamo key={k} k={k} />)}</div>
+      </Part>
+
+      <Part t={tt("차례대로 읽어 보세요", "Now read them in order")} d={tt("위는 닿소리, 아래는 홀소리입니다.", "Consonants first, vowels below.")}>
+        <div dir="ltr" style={{ ...sheet, display: "grid", gap: 24 }}>
+          {[GROW, MOVE].map((row, i) => <div key={i} style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "16px 24px" }}>{row.map((g) => <span key={g} style={{ display: "inline-flex", gap: 12 }}>{[...g].map((k) => <Jamo key={k} k={k} size={30} />)}</span>)}</div>)}
+        </div>
+      </Part>
+
+      <Part t={tt("묶으면 글자가 됩니다", "Stack them into a syllable")} d={tt("닿소리와 홀소리를 옆이나 아래로 붙이고, 그 밑에 받침을 놓습니다. 한(han)과 글(geul)을 모으면 한글입니다.", "Put the vowel beside or below the consonant, then a final consonant underneath. 한(han) and 글(geul) make 한글, Hangul.")}>
+        <div style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit, minmax(min(250px, 100%), 1fr))" }}>
+          {BLOCKS.map(([parts, h, r]) => (
+            <div key={h} dir="ltr" style={{ ...sheet, display: "flex", alignItems: "center", justifyContent: "center", gap: 12 }}>
+              {[...parts].map((k) => <Jamo key={k} k={k} size={30} />)}<Arrow />
+              <span style={{ textAlign: "center" }}><span className="serif" style={{ display: "block", fontWeight: 700, fontSize: "2.8rem", lineHeight: 1.2 }}>{h}</span><span lang="en" style={{ color: "#444" }}>{r}</span></span>
             </div>
           ))}
         </div>
-      </section>
+      </Part>
 
-      <section style={{ marginTop: 48 }}>
-        <h2 className="serif" style={h2}>{tt("낱자와 영문자", "The letters in Roman letters")}</h2>
-        <p style={soft}>{tt("하늘의 ㅇ과 ㆍ, 사람의 ㅅ과 ㅣ, 땅의 ㅁ과 ㅡ를 모으면 ᄋᆞ시므(AhSiMeu)입니다.", "Sky gives ㅇ and ㆍ, person ㅅ and ㅣ, earth ㅁ and ㅡ. Together they read ᄋᆞ시므, AhSiMeu.")}</p>
-        {LETTERS.map((row, k) => (
-          <ul key={k} dir="ltr" style={{ listStyle: "none", margin: "0 0 10px", padding: 0, display: "grid", gap: 8, gridTemplateColumns: "repeat(auto-fill, minmax(58px, 1fr))" }}>
-            {row.flatMap(([color, list]) => list.map(([h, r]) => (
-              <li key={h} className="card" style={{ padding: "8px 4px", textAlign: "center" }}>
-                <span className="jamo" style={{ display: "block", fontSize: "1.8rem", lineHeight: 1.3, color }}>{h}</span>
-                <span lang="en" style={{ fontSize: "0.95rem" }}>{r}</span>
-              </li>
-            )))}
-          </ul>
-        ))}
-      </section>
+      <Part t={tt("만나는 곳을 읽습니다, 한눈표", "Pick a row and a column")} d={tt("글자를 눌러 보세요. 미(mi)와 소(so)를 찾으면 미소(miso)입니다.", "Tap any syllable. Find 미(mi) and 소(so), and you can read 미소(miso), a smile.")}>
+        <Glance />
+      </Part>
 
-      <section style={{ marginTop: 48 }}>
-        <h2 className="serif" style={h2}>{tt("이제 ‘미소’(miso)를 읽어 보세요", "Now read your first word: 미소(miso)")}</h2>
-        <p style={soft}>{tt("ㅁ(m), ㅅ(s), ㅣ(i), ㅗ(o) 네 글자로 첫 낱말을 읽습니다. 이 영상은 소리가 나옵니다.", "Four letters are enough: ㅁ(m), ㅅ(s), ㅣ(i) and ㅗ(o). This film has sound.")}</p>
-        <Film name="miso59" label={tt("59초 한글, 미소 읽기 (영어 자막, 소리 있음)", "Hangul in 59 seconds: reading 미소 (English captions, with sound)")} />
+      <Part id="films" t={tt("59초 영상으로 보기", "Watch the 59-second films")} d={tt("앞의 영상은 소리 없이 홀소리의 짝을 찾고, 뒤의 영상은 소리와 함께 미소(miso)를 읽습니다.", "The first is silent: find the pairs of vowels. The second has sound and reads 미소(miso).")}>
+        <div style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))" }}>
+          <Film name="vowels59" label={tt("59초 한글, 홀소리의 짝 (소리 없음, 영어 자막)", "Hangul in 59 seconds: pairs of vowels (silent, English captions)")} />
+          <Film name="miso59" label={tt("59초 한글, 미소 읽기 (영어 자막, 소리 있음)", "Hangul in 59 seconds: reading 미소 (English captions, with sound)")} />
+        </div>
+      </Part>
+
+      <Part t={tt("책 속의 그림과 표", "Charts from the book")} d={tt("다 읽으셨다면 이제 뜻을 더해 보세요. 동그라미는 하늘, 세모는 사람, 네모는 땅입니다. 그림을 누르면 크게 보입니다.", "Now that you can read, here is the meaning: the circle is heaven, the triangle is the human, the square is earth. Tap a picture to enlarge it.")}>
+        <div style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fill, minmax(min(260px, 100%), 1fr))" }}>
+          {pages.map(([n, k, e, t]) => {
+            const src = `/59/book/${ko ? "ko" : "en"}${n}.jpg`;
+            return (
+              <figure key={n} className="card" style={{ margin: 0, padding: 0, overflow: "hidden" }}>
+                <a href={src} target="_blank" rel="noopener" style={{ display: "block", background: "#fff" }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={src} alt={t} loading="lazy" style={{ display: "block", width: "100%", height: 300, objectFit: "contain" }} />
+                </a>
+                <figcaption style={{ padding: "10px 14px", fontSize: "0.9rem", wordBreak: "keep-all" }}>{t}<br /><span style={{ color: "var(--ink-soft)" }}>{book} {ko ? `${k}쪽` : `p. ${e}`}</span></figcaption>
+              </figure>
+            );
+          })}
+        </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 20 }}>
           <Link href="/learn" className="btn btn-primary">{tt("자모 조합기로 글자 쌓기", "Build syllables yourself")}</Link>
+          <Link href="/book/ashimeu" className="btn btn-ghost">{tt("책에서 더 읽기 · ᄋᆞ시므 AhSiMeu", "Read more in the book · AhSiMeu")}</Link>
           <Link href="/totlliz/words" className="btn btn-ghost">{tt("인기 한국 단어 쓰기", "Popular Korean words")}</Link>
         </div>
-      </section>
+      </Part>
       <p style={{ margin: "36px 0 0", color: "var(--ink-soft)", fontSize: "0.9rem" }}>『한글정음』 조산구 · @josanku</p>
     </div>
   );
