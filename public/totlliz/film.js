@@ -2,7 +2,7 @@
 // 모두 방문자의 브라우저 안에서 그리고 소리도 여기서 계산한다. 서버나 AI는 쓰지 않는다.
 // 도구(tool.html)가 window.totlliz.in 으로 내어 준 그리기 코드를 쓰므로, 도구에서 보던 모양 그대로 끝난다.
 {
-const {S,mk,fam,put,glyph,hue,rnd,layout,see,fresh}=totlliz.in,W=1080,H=1920,POSE=12,FPS=30,RATE=48000,INK='#17171a';
+const {S,mk,fam,put,glyph,hue,rnd,layout,see,chars,fresh}=totlliz.in,W=1080,H=1920,POSE=12,FPS=30,RATE=48000,INK='#17171a';
 const MAX=5,LONG=21; // 이어 붙이는 그림 수와 그때의 길이(초)
 const E=[0,.34,.82,1.07,1]; // 손으로 돌리듯 네 장에 나누어 돌린다
 const AT=document.getElementById('at').textContent,BY=document.getElementById('by').textContent;
@@ -18,7 +18,7 @@ function scene(set,cap){return as(set,()=>{fresh();const P=960,Q=1060,s=S.size;l
   ps.push({p,sx,sy,a:u.a,x:X+(l.dx+u.x+x*C-y*N)*k,y:Y+(l.dy+u.y+x*N+y*C)*k,turn:u.a*180/Math.PI+p.r*90,zx:(p.r%2?sy:sx)*p.s,zy:(p.r%2?sx:sy)*p.s,m:glyph(p.c,p.ft)})}}
  ps.sort((a,b)=>a.p.i-b.p.i);
  // 온글자(같은 차례)끼리 묶고, 줄은 낱말 사이에서 나눈다. 숫자와 영문은 붙여 쓴다
- const word=[];let wn=0;for(const c of S.text){if(/\s/.test(c))wn++;if(c!='\n')word.push([wn,/[가-힣ㄱ-ㅣ]/.test(c)])}
+ const word=[];let wn=0;for(const c of chars(S.text)){if(/\s/.test(c))wn++;if(c!='\n')word.push([wn,/[가-힣ㄱ-ㅣ]/.test(c)])}
  const gap=(a,b)=>{const[w,h]=word[a[0].p.i]??[],[v,k]=word[b[0].p.i]??[];return w!=v?1.15:h||k?.6:.16};
  const ws=[];for(const q of ps){if(ws.at(-1)?.[0].p.i!==q.p.i)ws.push([]);ws.at(-1).push(q)}
  const wide=g=>g.reduce((t,q)=>t+q.m.w+.16,-.16);let rows,z;
@@ -107,7 +107,7 @@ totlliz.arm=()=>{if(window.AudioEncoder||ac)return;try{ac=new(window.AudioContex
 // looks 가 없으면 지금 도구에 있는 글로 만든다. 돌려주는 값: {blob, name, mute}
 totlliz.film=async({looks,caps=[],by=BY,tick=()=>{},stop})=>{
  const clean={cap:false,how:false,sig:false,size:120},sets=(looks?.length?looks.slice(0,MAX).map(mk):[structuredClone({...S})]).map(s=>({...s,...clean,text:s.text.slice(0,120).trim()}));if(sets.some(s=>!s.text))throw Error('empty');
- await Promise.allSettled(sets.flatMap(s=>s.mf?Array.from({length:s.mx},(_,i)=>i):[s.font]).flatMap(i=>{const[w,f]=fam(i);return f.split(',').slice(0,-1).map(x=>document.fonts.load(`${w} 40px ${x}`,'TFOL'))}).concat([500,800].map(w=>document.fonts.load(`${w} 40px "Gothic A1"`,'가'))));
+ await Promise.allSettled(sets.flatMap(s=>(s.mf?Array.from({length:s.mx},(_,i)=>i):[s.font]).map(i=>[i,s.text])).flatMap(([i,t])=>{const[w,f]=fam(i,t);return f.split(',').slice(0,-1).map(x=>document.fonts.load(`${w} 40px ${x}`,'TFOL'))}).concat([500,800].map(w=>document.fonts.load(`${w} 40px "Gothic A1"`,'가'))));
  const scenes=sets.map((s,i)=>scene(s,caps[i]));if(!scenes.some(c=>c.ps.length))throw Error('empty');
  const{end,ev}=plan(scenes),sec=end/POSE,pcm=sound(ev,sec),cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d',{alpha:false});let last=-1;
  const frame=(t,force)=>{const f=Math.min(end-1,Math.floor(t*POSE+1e-6));if(f!=last||force){last=f;draw(g,scenes,f,by)}};

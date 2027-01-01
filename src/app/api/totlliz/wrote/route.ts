@@ -4,7 +4,7 @@ import { allowed, koreanDay } from "@/lib/totlliz";
 
 export const runtime = "nodejs";
 
-const LANG = /^[a-z]{2}$/, FONT = /^[A-Za-z섞기 ]{2,20}$/;
+const LANG = /^[a-z]{2}$/, FONT = /^[A-Za-z가-힣 ]{2,20}$/;
 
 /** Counts the words someone saved, shared or copied, and how they looked. Nothing about the person is kept, and words holding an address or a long number are skipped. */
 export async function POST(req: Request) {

@@ -58,7 +58,7 @@ export const STORY = {
     faqT: "자주 묻는 것",
     faq: [
       ["로마자 표기법과 같은 것인가요?", "아닙니다. 로마자 표기는 소리를 옮겨 ‘한글’을 Hangul로 적습니다. 토틀리즈 한글은 모양을 빌려 영문 글자로 한글 자체를 그립니다. TOTL LIZ는 ‘토틀 리즈’라는 뜻의 영어가 아니라, 한글로 읽는 글자입니다."],
-      ["어디에서 써 볼 수 있나요?", "hangul.love/totlliz 에서 로그인 없이 무료로 씁니다. 영문 글꼴 53가지와 배치, 크기, 색, 바탕색을 고르고 그림으로 저장하거나 공유할 수 있습니다."],
+      ["어디에서 써 볼 수 있나요?", "hangul.love/totlliz 에서 로그인 없이 무료로 씁니다. 영문 글꼴 53가지와 한글 글꼴 8가지, 배치, 크기, 색, 바탕색을 고르고 그림으로 저장하거나 공유할 수 있습니다."],
       ["외국 이름도 쓸 수 있나요?", "hangul.love/totlliz/name 에서 이름을 소리 나는 대로 한글로 바꾼 뒤 토틀리즈 한글로 그려 줍니다."],
       ["예전에도 이런 작업이 있었나요?", "있었습니다. 조산구도 이전부터 영문 글자로 한글을 쓰는 시도를 해 왔고, 앞서 이런 작업을 한 작가로 부산에서 활동하는 설치미술작가 황지희가 있습니다. 2012년 4월, 영어 알파벳을 돌려 붙여 쓴 한글 문장이 지하도 벽에서 화제가 되었습니다. 토틀리즈 한글은 이 작품도 참고했습니다."],
       ["그림과 글꼴을 써도 되나요?", "소개 글, 그림, 한글표는 이름을 밝히고 고치지 않은 채 비상업적으로 나눌 수 있습니다(CC BY-NC-ND 4.0). 상업적으로 쓰려면 사전 서면 허가가 필요합니다. 글꼴 파일은 SIL Open Font License 1.1을 따릅니다."],
@@ -84,7 +84,7 @@ export const STORY = {
     faqT: "Common questions",
     faq: [
       ["Is this romanization?", "No. Romanization spells the sound, so 한글 is written Hangul. TOTL LIZ borrows the shapes of English letters to draw the Korean letters themselves. The result is read as Korean, not as English."],
-      ["Where can I try it?", "At hangul.love/totlliz, free and without signing in. Choose from 53 English fonts, set the layout, size, color and background, then save or share the picture."],
+      ["Where can I try it?", "At hangul.love/totlliz, free and without signing in. Choose from 53 English fonts and 8 Hangul fonts, set the layout, size, color and background, then save or share the picture."],
       ["Can it write my name in Korean?", "Yes. At hangul.love/totlliz/name, a name is turned into Hangul by its sound and then drawn in TOTL LIZ."],
       ["Has anyone done this before?", "Yes. Jo SanKu had been trying to write Hangul with English letters for some time, and Hwang Jihee, an installation artist based in Busan, was among those who did so earlier. In April 2012 a Korean sentence made of turned English letters on an underpass wall drew wide attention. TOTL LIZ also drew on that work."],
       ["May I use the pictures and fonts?", "The texts, pictures and Hangul chart may be shared unchanged, with credit, for non-commercial purposes (CC BY-NC-ND 4.0). Commercial use requires prior written permission. The font files follow the SIL Open Font License 1.1."],
