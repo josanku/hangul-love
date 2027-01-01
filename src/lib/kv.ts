@@ -28,6 +28,7 @@ export const K = {
   proposal: (id: string) => `${P}prop:${id}`, // one proposal (expires after a year)
   reports: `${P}t:reports`, // hash: post id -> count
   wrote: (month: string) => `${P}t:wrote:${month}`, // hash: words -> how many times they were saved, shared or copied
+  wroteIn: (lang: string, month: string) => `${P}t:wrotein:${lang}:${month}`, // the same by page language ("all" too), one person once an hour
   looks: `${P}t:looks`, // hash: "font|Rye", "col|5" -> count
   wroteLast: `${P}t:wrote:last`, // list of the newest words (JSON)
   events: `${P}t:events`, // hash: "YYYY-MM-DD|event" -> count (Korean day)

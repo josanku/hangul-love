@@ -15,6 +15,12 @@ const all = () => (table ??= [
   [bare("고마워요"), "Thank you"], [bare("감사합니다"), "Thank you"], [bare("안녕하세요"), "Hello"],
 ].sort((a, b) => b[0].length - a[0].length) as [string, string][]);
 
+/** True only for the very words we offer. A greeting with a name added is not one of them. */
+export function offered(text: string): boolean {
+  const s = bare(text);
+  return !!s && all().some(([w]) => w === s);
+}
+
 /**
  * English meaning of words we know: the greetings and words offered on these pages. A name of up to
  * twelve letters may stand before or after. Anything else gives "": there is no translator behind this.

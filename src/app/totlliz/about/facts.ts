@@ -48,6 +48,7 @@ export const STORY = {
     beauty: [
       "한글은 동그라미, 세모, 네모, 점, 선처럼 단순한 도형으로 이루어진 글자입니다. 그리고 이 낱자들을 한 칸에 모아씁니다. 첫소리, 가운뎃소리, 받침이 위아래와 옆으로 자리를 잡으면서, 글자 하나가 작은 그림처럼 짜입니다.",
       "그래서 낱자를 다른 것으로 바꾸어도 한글로 읽힙니다. 영문 T를 돌려 ㅗ를 놓고 O로 ㅇ을 놓아도, ㅇ 자리에 꽃이나 해를 넣어도 짜임이 남아 있기 때문입니다. 토틀리즈 한글은 다른 글자와 기호를 빌려 써도 아름다운, 한글의 조형미를 보여 줍니다.",
+      "빌려 쓰는 글자는 영문 대문자에 머물지 않습니다. 일본 가나, 아랍, 히브리, 태국, 타밀, 데바나가리, 캐나다 원주민 글자, 그리고 ●▲■ 같은 도형으로도 한글을 씁니다. 세계의 문자가 저마다의 표정으로 한글을 그립니다.",
     ],
     lettersT: "어떤 영문이 어떤 한글이 되나요?",
     letters: "기본 닿소리 14자와 홀소리 10자, 모두 24자를 영문 대문자 12자(A D E F I K L O T U V Z)로 씁니다. T를 90도씩 돌리면 ㅏㅓㅗㅜ, F를 90도씩 돌리면 ㅑㅕㅛㅠ가 됩니다. ㅐ는 H로 쓰고, 나머지 겹글자는 기본 낱자를 모아 씁니다. 아래는 기본 모양이며, 도구에서 다른 영문으로 바꿀 수 있는 낱자도 있습니다.",
@@ -64,6 +65,7 @@ export const STORY = {
       ["그림과 글꼴을 써도 되나요?", "소개 글, 그림, 한글표는 이름을 밝히고 고치지 않은 채 비상업적으로 나눌 수 있습니다(CC BY-NC-ND 4.0). 상업적으로 쓰려면 사전 서면 허가가 필요합니다. 글꼴 파일은 SIL Open Font License 1.1을 따릅니다."],
     ],
     makerT: "누가 만들었나요?",
+    world: "세계 문자로 쓴 한글 보기",
     maker: "조산구(Jo SanKu, @josanku)는 한글 아티스트이자 『한글정음』의 지은이입니다. 글꼴 자체를 작품으로 빚는 일을 artgraphy(글빚음)라고 부르며, 토틀리즈 한글은 그 작품 가운데 하나입니다. 한글.love는 조산구가 대표로 있는 위홈의 사회적 가치 창출 프로젝트입니다.",
     go: "토틀리즈 한글 써 보기", other: "Read in English",
   },
@@ -74,6 +76,7 @@ export const STORY = {
     beauty: [
       "Hangul is built from simple geometric elements: circle, triangle, square, dot and line. Its letters are then gathered into a block. The first sound, the vowel and the final consonant take their places above, below and beside one another, so each syllable is composed like a small picture.",
       "That is why the parts can be swapped and the word can still be read. Turn a T to make ㅗ, set an O for ㅇ, or put a flower or a sun where ㅇ goes, and the composition holds. TOTL LIZ shows this beauty of form: Hangul can be drawn beautifully even with the letters and symbols of others.",
+      "English capitals are only the beginning. Hangul can also be written with Japanese kana, Arabic, Hebrew, Thai, Tamil, Devanagari and Canadian Aboriginal syllabics, and with plain shapes such as ●▲■. Each script of the world gives Hangul a face of its own.",
     ],
     lettersT: "Which English letter becomes which Korean letter?",
     letters: "The 24 basic Hangul letters, 14 consonants and 10 vowels, are written with 12 capitals: A D E F I K L O T U V Z. Turn a T by quarter turns and it becomes ㅏ, ㅓ, ㅗ and ㅜ. Turn an F and it becomes ㅑ, ㅕ, ㅛ and ㅠ. The vowel ㅐ uses H, and other compound letters are put together from the basic ones. These are the default shapes; the tool offers other choices for some letters.",
@@ -90,6 +93,7 @@ export const STORY = {
       ["May I use the pictures and fonts?", "The texts, pictures and Hangul chart may be shared unchanged, with credit, for non-commercial purposes (CC BY-NC-ND 4.0). Commercial use requires prior written permission. The font files follow the SIL Open Font License 1.1."],
     ],
     makerT: "Who made it?",
+    world: "See Hangul in the scripts of the world",
     maker: "Jo SanKu (조산구, @josanku) is a Hangul artist and the author of Hangul Jeongeum, published in English as HANGUL, The Cosmic Philosophy. Jo uses the word artgraphy for making a typeface itself a work of art, and TOTL LIZ is one such work. Hangul.love is a Social Value Creation project of Wehome, where Jo is CEO.",
     go: "Try TOTL LIZ", other: "한국어로 읽기",
   },

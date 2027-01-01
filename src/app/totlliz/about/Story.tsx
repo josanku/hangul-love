@@ -17,6 +17,7 @@ export default function Story({ lang }: { lang: Lang }) {
       <p><Link href="/totlliz">{s.go}</Link> · <Link href={ABOUT[other]} hrefLang={other} lang={other}>{s.other}</Link></p>
       <h2>{s.beautyT}</h2>
       {s.beauty.map((p) => <p key={p}>{p}</p>)}
+      <p><Link href="/totlliz/scripts">{s.world}</Link></p>
       <h2>{s.lettersT}</h2>
       <p>{s.letters}</p>
       {table(s.lettersH, LETTERS)}

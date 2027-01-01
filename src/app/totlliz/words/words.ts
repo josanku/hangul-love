@@ -6,6 +6,14 @@ export const WORDS: Group[] = [
     ["보고 싶어", "bogo sipeo", "그리운 마음", "I miss you"], ["행복", "haengbok", "기쁘고 넉넉함", "happiness"],
     ["힘내", "himnae", "기운을 북돋는 말", "cheer up"], ["괜찮아", "gwaenchana", "달래는 말", "it's okay"],
     ["설렘", "seollem", "두근거리는 마음", "a fluttering heart"], ["정", "jeong", "오래 쌓인 따뜻한 마음", "deep affection"]] },
+  { ko: "모양으로 보는 말", en: "Words that look like what they mean", words: [
+    ["빵", "ppang", "동그란 빵 위로 부푼 반죽", "bread", "two puffs of dough over a round loaf"], ["옷", "ot", "팔을 벌리고 선 사람", "clothes", "a person standing, arms out"],
+    ["웃음", "useum", "두 팔 벌려 웃는 사람", "laughter", "someone laughing with arms wide"], ["춤", "chum", "모자 쓰고 춤추는 사람", "dance", "a dancer in a hat"],
+    ["숲", "sup", "덤불 위로 솟은 나무", "forest", "a pointed tree above the undergrowth"], ["산", "san", "높은 봉우리 하나", "mountain", "one high peak"],
+    ["우산", "usan", "펼친 우산과 손잡이", "umbrella", "an open umbrella and its handle"], ["포옹", "poong", "서로 안은 두 사람", "hug", "two people holding each other"],
+    ["뿔", "ppul", "나란한 뿔 두 개", "horn", "two horns side by side"], ["솥", "sot", "뚜껑 덮고 발 달린 솥", "iron pot", "a pot with a lid and feet"],
+    ["못", "mot", "머리가 넓은 못", "nail", "a nail with a broad head"], ["종", "jong", "고리에 매달린 종", "bell", "a bell hanging from a hook"],
+    ["공", "gong", "땅에 놓인 공", "ball", "a ball on the ground"], ["응", "eung", "거꾸로 돌려도 그대로인 것", "yes (to a friend)", "the same when turned upside down"]] },
   { ko: "소리와 몸짓", en: "Sounds and moves", words: [
     ["찰랑찰랑", "challang-challang", "물결이나 머릿결이 가볍게 흔들림", "rippling softly"], ["출렁출렁", "chulleong-chulleong", "큰 물이 넘실거림", "rolling in big waves"],
     ["반짝반짝", "banjjak-banjjak", "작은 빛이 빛남", "twinkle, twinkle"], ["두근두근", "dugeun-dugeun", "가슴이 뜀", "heart going pit-a-pat"],
@@ -57,5 +65,14 @@ export const WORDS: Group[] = [
     ["노을", "noeul", "해 질 녘의 붉은 하늘", "sunset glow"], ["달빛", "dalbit", "달이 비추는 빛", "moonlight"],
     ["첫눈", "cheonnun", "그해 처음 내리는 눈", "first snow"], ["이슬", "iseul", "풀잎에 맺힌 물방울", "dew"],
     ["바람", "baram", "움직이는 공기, 바라는 마음", "wind; also a wish"], ["꽃잎", "kkonnip", "꽃을 이루는 잎", "petal"],
-    ["꽃길", "kkotgil", "꽃이 핀 길, 좋은 앞날", "a path of flowers"], ["시나브로", "sinabeuro", "모르는 사이에 조금씩", "little by little"]] },
+    ["꽃길", "kkotgil", "꽃이 핀 길, 좋은 앞날", "a path of flowers"], ["시나브로", "sinabeuro", "모르는 사이에 조금씩", "little by little"],
+    ["누리", "nuri", "세상을 예스럽게 이르는 말", "the world (an old word)"], ["또바기", "ttobagi", "언제나 한결같이", "always just the same"],
+    ["안다미로", "andamiro", "그릇에 넘치도록 많이", "filled to overflowing"], ["도담도담", "dodam-dodam", "아이가 탈 없이 잘 자라는 모양", "growing up well and happily"]] },
+  { ko: "하늘과 물", en: "Sky and water", words: [
+    ["샛별", "saetbyeol", "새벽 동쪽 하늘에 밝은 별", "the morning star"], ["해돋이", "haedoji", "해가 떠오르는 때", "sunrise"],
+    ["함박눈", "hambangnun", "굵고 탐스럽게 내리는 눈", "snow in big soft flakes"], ["달무리", "dalmuri", "달 둘레에 생기는 둥근 테", "a ring around the moon"],
+    ["여우비", "yeoubi", "볕이 난 날 잠깐 오다 그치는 비", "a sunshower"], ["는개", "neungae", "안개비보다 조금 굵고 이슬비보다 가는 비", "very fine rain, a little thicker than mist"],
+    ["볕뉘", "byeonnwi", "작은 틈으로 잠시 비치는 햇볕", "sunlight slipping in through a small gap"], ["물비늘", "mulbineul", "잔물결이 햇살에 비치는 모양", "calm water shining like scales"],
+    ["너울", "neoul", "바다의 크고 사나운 물결", "great rough waves at sea"], ["여울", "yeoul", "물살이 세게 흐르는 곳", "rapids, where a stream runs fast"],
+    ["아지랑이", "ajirangi", "봄볕에 아른거리는 기운", "shimmering air on a warm day"], ["소나기", "sonagi", "갑자기 쏟아지다 그치는 비", "a sudden shower"]] },
 ];

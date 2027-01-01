@@ -9,8 +9,9 @@ const PAGE = 12;
 const clean = (v: unknown, n: number) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, n);
 
 export async function GET(req: Request) {
-  const from = Math.max(0, Math.floor(Number(new URL(req.url).searchParams.get("from")) || 0));
-  const posts = await listPosts(from, PAGE);
+  const q = new URL(req.url).searchParams;
+  const from = Math.max(0, Math.floor(Number(q.get("from")) || 0));
+  const posts = await listPosts(from, PAGE, q.get("sort") === "likes");
   return NextResponse.json({ posts, next: posts.length ? from + PAGE : null });
 }
 

@@ -1,7 +1,7 @@
 import "server-only";
 import { postPath } from "@/app/totlliz/paths";
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
-import { K, del, hdel, hgetMany, hincr, jsonGetMany, listPush, listRange, listRemove, strSetNew, withinRate } from "@/lib/kv";
+import { K, del, hdel, hgetAll, hgetMany, hincr, jsonGetMany, listPush, listRange, listRemove, strSetNew, withinRate } from "@/lib/kv";
 
 /** What people make with the TOTL LIZ tool: `s` is the tool's packed state (words and look). */
 export type Post = { id: string; s: string; text: string; name: string; note: string; ts: string; key: string };
@@ -69,8 +69,13 @@ export async function getPost(id: string): Promise<Post | null> {
   return ID.test(id) ? (await jsonGetMany<Post>([K.post(id)]))[0] : null;
 }
 
-export async function listPosts(from: number, count: number): Promise<PostView[]> {
-  const ids = await listRange(K.posts, from, from + count - 1);
+/** Newest first, or most liked first (among the newest thousand; equal likes keep the newest first). */
+export async function listPosts(from: number, count: number, liked = false): Promise<PostView[]> {
+  let ids = await listRange(K.posts, liked ? 0 : from, liked ? 999 : from + count - 1);
+  if (liked) {
+    const n = await hgetMany(K.likes, ids.map(postPath));
+    ids = ids.map((id, i) => ({ id, n: n[i], i })).sort((a, b) => b.n - a.n || a.i - b.i).slice(from, from + count).map((x) => x.id);
+  }
   const paths = ids.map(postPath);
   const [posts, likes, comments, views] = await Promise.all([
     jsonGetMany<Post>(ids.map(K.post)),
@@ -130,6 +135,21 @@ export const EVENTS = {
   remix: "이어서 만들기",
 } as const;
 export type EventName = keyof typeof EVENTS;
+
+// ── Words written most ───────────────────────────────────────────────
+// Shown in public, so only words used by several people. A word we do not know may be someone's name and needs more of them.
+const SEVERAL = 3, MANY = 10;
+const FOUL = /씨발|시발|씨팔|ㅅㅂ|ㅆㅂ|병신|ㅂㅅ|개새|새끼|좆|존나|지랄|보지|자지|섹스|창녀|걸레|년아|놈아|fuck|shit|bitch|nigg|sex|porn|dick|cunt|죽어|죽여|자살|일베|한남충|김치녀/i;
+
+/** This month's and last month's words, most used first. `known` tells whether it is a word we offer ourselves. */
+export async function popularWords(lang: string, known: (w: string) => boolean): Promise<{ text: string; n: number }[]> {
+  const now = koreanDay(), last = koreanDay(new Date(Date.parse(`${now.slice(0, 7)}-01T00:00:00+09:00`) - 86_400_000));
+  const sum = new Map<string, number>();
+  for (const m of [now, last]) for (const [w, n] of Object.entries(await hgetAll(K.wroteIn(lang, m.slice(0, 7))))) sum.set(w, (sum.get(w) ?? 0) + n);
+  return [...sum].map(([text, n]) => ({ text, n }))
+    .filter(({ text, n }) => n >= SEVERAL && text.length <= 30 && !FOUL.test(text.replace(/\s/g, "")) && !/\d{5,}/.test(text) && (n >= MANY || known(text)))
+    .sort((a, b) => b.n - a.n).slice(0, 20);
+}
 
 /** YYYY-MM-DD in Korea. */
 export const koreanDay = (d = new Date()) => new Date(d.getTime() + 9 * 3600_000).toISOString().slice(0, 10);

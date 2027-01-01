@@ -4,19 +4,20 @@ import { useCallback, useEffect, useState } from "react";
 import { useLang } from "@/lib/i18n";
 
 /** Likes are counted per path; one like per browser. */
-export default function LikeButton({ path }: { path: string }) {
+export default function LikeButton({ path, count }: { path: string; /** Known already, so it is not asked for again. */ count?: number }) {
   const { tt } = useLang();
-  const [likes, setLikes] = useState<number | null>(null);
+  const [likes, setLikes] = useState<number | null>(count ?? null);
   const [liked, setLiked] = useState(false);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setLiked(localStorage.getItem(`hl.like.${path}`) === "1");
+    if (count !== undefined) return;
     fetch(`/api/like?path=${encodeURIComponent(path)}`)
       .then((r) => r.json())
       .then((d) => setLikes(d.count ?? 0))
       .catch(() => setLikes(0));
-  }, [path]);
+  }, [path, count]);
 
   const like = useCallback(async () => {
     if (liked) return;

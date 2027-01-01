@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { createHash } from "node:crypto";
 import { hcount, hincr, K, listPush } from "@/lib/kv";
 import { allowed, koreanDay } from "@/lib/totlliz";
 
@@ -17,7 +18,11 @@ export async function POST(req: Request) {
   if (FONT.test(b.font)) looks.push(`font|${b.font}`);
   if (LANG.test(b.lang)) looks.push(`lang|${b.lang}`);
   for (const k of ["col", "oh", "tri", "sq"]) if (Number.isInteger(b[k]) && b[k] >= 0 && b[k] <= (k === "col" ? 25 : 12)) looks.push(`${k}|${b[k]}`);
+  // For the public list, the same words from one person count once an hour.
+  const month = koreanDay().slice(0, 7), once = await allowed(req, `w:${createHash("sha256").update(text).digest("hex").slice(0, 16)}`, 1);
+  const places = once ? ["all", ...(LANG.test(b.lang) ? [b.lang as string] : [])] : [];
   await Promise.all([
+    ...places.map(async (l) => (await hcount(K.wroteIn(l, month))) < 20_000 && hincr(K.wroteIn(l, month), text)),
     (await hcount(key)) < 20_000 ? hincr(key, text) : null,
     listPush(K.wroteLast, JSON.stringify({ text, ts: new Date().toISOString() }), 300),
     ...looks.map((l) => hincr(K.looks, l)),
