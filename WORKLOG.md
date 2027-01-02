@@ -6,6 +6,7 @@
 - '모두의 글자' 보기 여섯 점은 실제로 올린 글이고, `paths.ts`의 `EXAMPLES`에 적힌 것만 '보기' 표시가 붙고 사람들이 올린 글자 뒤에 나옴. 지울 때는 운영자 화면에서 지우고 이 목록에서도 뺌.
 
 ## 2027-01-02 노래 속 한글, 59한글 2판
+- 59한글 6판, 사진 찍어 한글 읽기(`/59#eye`, `/59/ko#eye`): 눈 파일은 `public/59/eye/v1/`(오래 기억하게 함. 바꿀 때는 v2 폴더를 새로 만들고 화면의 `EYED` 주소를 고침). 사진은 방문자 기기 안에서만 읽음. 고른 낱말만 위키백과와 위키낱말사전에 물어봄. AI 비용, 서버 코드, 환경 변수 없음. 글자 읽는 모형은 PaddleOCR(Apache 2.0), ONNX Runtime Web(MIT, 공식 배포본과 같음을 확인).
 - 59한글 5판, 가입(아직 닫혀 있음): `src/lib/join59.ts`, `/api/59/{me,save,join,mail,daily}`, `/59/privacy`. 구글, 애플, 페이스북, X, 디스코드, 라인, 카카오, 이메일, 휴대폰. `JOIN59_SECRET`과 방법마다의 열쇠가 Vercel에 있을 때만 보인다. 열쇠는 사용자가 개인정보 책임자를 정한 뒤 직접 넣는다. 책임자 이름은 `privacy/page.tsx`의 `WHO`. `vercel.json`의 하루 한 번 일은 `CRON_SECRET`이 없으면 401로 끝난다.
 - `/59/films#songs` '노래 속 한글': 가수 아래에 곡별로 놓음. 새 곡은 `public/59/song-<가수>-<곡>-{ko,en}-{wide,tall}.mp4/.jpg`를 넣고 `films/View.tsx`의 `SONGS`, `seo.ts`의 `FILMS_59`, `admin/FilmTalks.tsx`의 `NAMES`에 한 줄씩. 트레저 〈난리나〉, 코르티스 〈REDRED〉.
 - `/59/films#dramas` '드라마 말로 한글 익히기': `DRAMAS`에 한 줄. 『천천히 강렬하게』(`drama-tantara-*`), 『김부장』(`drama-agentkim-*`), 영화 『기생충』(`drama-parasite-*`, `on`을 비우면 영화). 드라마 사진과 로고를 붙이지 않고 '관계없음' 문구를 둠.
