@@ -13,16 +13,21 @@ export const KINDS = [
   { id: "layout", ko: "배치마다", en: "By layout" },
   { id: "picture", ko: "그림 넣기", en: "With pictures" },
   { id: "hangul", ko: "한글 글꼴", en: "Hangul fonts" },
+  { id: "word", ko: "낱말마다 다른 글꼴", en: "A new font for every word" },
   { id: "mixed", ko: "글꼴 섞기", en: "Mixed fonts" },
 ] as const;
 export type Kind = (typeof KINDS)[number]["id"];
+
+/** Every word in its own font (mf 3). No font comes twice until all have been used. */
+const byWord = (k: Kit): Sample[] => Array.from({ length: 36 }, (_, i) => ({ f: "Times", mf: 3, mx: k.latin, fs: i + 1, lay: i % 3 === 1 ? 1 : 0, amt: 60, seed: i + 1, tone: i + 1, col: one([0, 12, 5, 3, 6, 20, 7, 17], i), oh: i % 4 === 3 ? 2 : 0, ...(i % 8 === 3 ? { ink: "#ffffff", bg: one(k.bgs.slice(9), i) } : {}) }));
 
 /** Every sample of one kind, in order. "all" goes on with new mixtures each time. */
 export function listOf(kind: Kind, k: Kit): Sample[] {
   const latin = k.fonts.slice(0, k.latin), hangul = k.fonts.slice(k.latin);
   const cols = Array.from({ length: k.cols + 1 }, (_, i) => i).filter((c) => c !== 2 && c !== 3); // 2 has no button, 3 is one ink
   switch (kind) {
-    case "all": return [...k.looks, ...Array.from({ length: 202 }, k.made)];
+    case "all": return [...byWord(k).slice(0, 2), ...k.looks, ...Array.from({ length: 202 }, k.made)];
+    case "word": return byWord(k);
     case "font": return [
       ...latin.map((f) => ({ f })),
       ...latin.map((f, i) => ({ f, lay: 1, amt: 70, seed: i + 1, tone: i + 1, col: one(cols, i * 5 + 3), oh: i % 8, fl: i % 6 })),

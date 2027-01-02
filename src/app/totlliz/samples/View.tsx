@@ -13,7 +13,11 @@ import { KINDS, listOf, type Kind } from "./lists";
 const STEP = 24, WORDS = ["사랑해요\n위홈", "위홈"];
 
 /** The two texts take turns, but pictures for ㅅ and ㅁ need the longer one. */
-const say = (words: string[], s: Sample, i: number) => words[s.tri || s.sq ? 0 : i % words.length];
+const say = (words: string[], s: Sample, i: number) => {
+  if (s.mf !== 3) return words[s.tri || s.sq ? 0 : i % words.length];
+  const w = words[0].replace(/\s+/g, " "); // word by word: say it again and again, so that the fonts can be compared
+  return w.includes(" ") ? [w, w].join("\n") : [w, w, w].join("\n");
+};
 
 /** "I love you, Wehome" in every font, color and style. Pictures are drawn by the tool above as the visitor scrolls. */
 export default function View() {
@@ -92,14 +96,14 @@ export default function View() {
         {failed && <p role="status">{tt("견본을 그리지 못했습니다. 화면을 새로 열어 주세요.", "The samples could not be drawn. Please reload the page.")}</p>}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(190px, calc((100% - 10px) / 2)), 1fr))", gap: 10 }}>
           {shown.map((s, i) => (
-            <button key={i} type="button" aria-pressed={i === at} aria-label={`${text(i).replace("\n", " ")}, ${s.mf ? tt("글꼴 섞기", "Mixed fonts") : s.f}`}
+            <button key={i} type="button" aria-pressed={i === at} aria-label={`${text(i).replace("\n", " ")}, ${s.mf === 3 ? tt("낱말마다 다른 글꼴", "A new font for every word") : s.mf ? tt("글꼴 섞기", "Mixed fonts") : s.f}`}
               onClick={() => { tool()?.wear(s, text(i)); setAt(i); hit("promo"); toStage(); }}
               style={{ padding: 0, border: "1px solid", borderColor: i === at ? "var(--ink)" : "var(--line)", borderRadius: 12, overflow: "hidden", background: "var(--paper)", color: "var(--ink-soft)", cursor: "pointer", font: "inherit", fontSize: "0.8rem", textAlign: "left" }}>
               <span style={{ display: "block", aspectRatio: "1", background: "#fff" }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {shots[i] && <img src={shots[i]} alt="" width={360} height={360} style={{ display: "block", width: "100%", height: "auto" }} />}
               </span>
-              <span style={{ display: "block", padding: "5px 9px" }}>{s.mf ? tt("글꼴 섞기", "Mixed fonts") : s.f}</span>
+              <span style={{ display: "block", padding: "5px 9px" }}>{s.mf === 3 ? tt("낱말마다 다른 글꼴", "A new font for every word") : s.mf ? tt("글꼴 섞기", "Mixed fonts") : s.f}</span>
             </button>
           ))}
         </div>
