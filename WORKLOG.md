@@ -1,5 +1,10 @@
 # WORKLOG — hangul.love
 
+## 2027-01-02 토틀리즈 맨 위 메뉴, 모두의 글자 보기
+- 사용자: "새해 인사 쓰기, 생일 축하 쓰기 … 링크를 써보기 옆에다 주르륵 써줘." `SubNav.tsx` 첫 줄은 '써 보기'와 `THEMES`, 다음 줄은 작은 글씨로 나머지. `THEMES`에 더하면 메뉴에도 나옴.
+- "다른 문자 써보기는 그냥 소개에 … 맨 위에 하지 말고." 소개 화면 안의 링크로 옮김. 주소는 그대로.
+- '모두의 글자' 보기 여섯 점은 실제로 올린 글이고, `paths.ts`의 `EXAMPLES`에 적힌 것만 '보기' 표시가 붙고 사람들이 올린 글자 뒤에 나옴. 지울 때는 운영자 화면에서 지우고 이 목록에서도 뺌.
+
 ## 2027-01-02 노래 속 한글, 59한글 2판
 - 59한글 5판, 가입(아직 닫혀 있음): `src/lib/join59.ts`, `/api/59/{me,save,join,mail,daily}`, `/59/privacy`. 구글, 애플, 페이스북, X, 디스코드, 라인, 카카오, 이메일, 휴대폰. `JOIN59_SECRET`과 방법마다의 열쇠가 Vercel에 있을 때만 보인다. 열쇠는 사용자가 개인정보 책임자를 정한 뒤 직접 넣는다. 책임자 이름은 `privacy/page.tsx`의 `WHO`. `vercel.json`의 하루 한 번 일은 `CRON_SECRET`이 없으면 401로 끝난다.
 - `/59/films#songs` '노래 속 한글': 가수 아래에 곡별로 놓음. 새 곡은 `public/59/song-<가수>-<곡>-{ko,en}-{wide,tall}.mp4/.jpg`를 넣고 `films/View.tsx`의 `SONGS`, `seo.ts`의 `FILMS_59`, `admin/FilmTalks.tsx`의 `NAMES`에 한 줄씩. 트레저 〈난리나〉, 코르티스 〈REDRED〉.
