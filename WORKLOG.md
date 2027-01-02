@@ -1,5 +1,9 @@
 # WORKLOG — hangul.love
 
+## 2027-01-02 다른 주소 연결
+- 59seconds.kr은 `/59`, onsul.ai는 `/onsul`, onsul.kr은 onsul.ai, hansul.ai는 wehome.me/svc/hansul로 보냄. 1234.net은 `public/1234/index.html`(준비 중)만 보임. 모두 `next.config.ts`의 `on(주소)`.
+- 59한글은 59seconds.kr에서도 순위표, 사진 읽기, 진짜 거리 사진이 되게 함(`put59.mjs`가 이어 줌). 가입을 열 때는 `join59.ts`의 `SITE59`도 함께 볼 것.
+
 ## 2027-01-02 토틀리즈 맨 위 메뉴, 모두의 글자 보기
 - 사용자: "새해 인사 쓰기, 생일 축하 쓰기 … 링크를 써보기 옆에다 주르륵 써줘." `SubNav.tsx` 첫 줄은 '써 보기'와 `THEMES`, 다음 줄은 작은 글씨로 나머지. `THEMES`에 더하면 메뉴에도 나옴.
 - "다른 문자 써보기는 그냥 소개에 … 맨 위에 하지 말고." 소개 화면 안의 링크로 옮김. 주소는 그대로.
