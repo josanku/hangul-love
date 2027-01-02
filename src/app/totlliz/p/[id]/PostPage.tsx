@@ -8,7 +8,7 @@ import LikeButton from "@/components/LikeButton";
 import { useLang } from "@/lib/i18n";
 import { meaningOf } from "../../meaning";
 import SnsLinks from "../../SnsLinks";
-import { postPath } from "../../paths";
+import { isExample, postPath } from "../../paths";
 
 type Props = { id: string; s: string; text: string; name: string; note: string; ts: string };
 
@@ -70,7 +70,7 @@ export default function PostPage({ id, s, text, name, note, ts }: Props) {
       <h1 style={{ fontSize: "1.4rem", fontWeight: 800, margin: 0, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{note || text.trim()}</h1>
       {!ko && meaningOf(text) && <p style={{ margin: "2px 0 0" }}>{tt("", meaningOf(text))}</p>}
       <p style={{ color: "var(--ink-soft)", margin: "4px 0 18px" }}>
-        {name} · <time dateTime={ts} suppressHydrationWarning>{new Date(ts).toLocaleDateString(lang, { timeZone: "Asia/Seoul" })}</time>
+        {isExample(id) && <>{t("보기", "Example")} · </>}{name} · <time dateTime={ts} suppressHydrationWarning>{new Date(ts).toLocaleDateString(lang, { timeZone: "Asia/Seoul" })}</time>
       </p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginBottom: 14 }}>
         <a href={`/totlliz#s=${s}`} className="btn btn-primary" onClick={() => navigator.sendBeacon?.("/api/totlliz/event", JSON.stringify({ e: "remix", src: sessionStorage.getItem("hl.src") }))}>{t("이어서 만들기", "Remix this")}</a>

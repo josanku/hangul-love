@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import LikeButton from "@/components/LikeButton";
 import { useLang } from "@/lib/i18n";
 import type { PostView } from "@/lib/totlliz";
-import { postPath } from "./paths";
+import { isExample, postPath } from "./paths";
 import SharePost from "./SharePost";
 import { pill } from "./ui";
 
@@ -23,6 +23,7 @@ export default function Gallery({ limit }: { limit?: number }) {
       const r = await fetch(`/api/totlliz/posts?from=${from}&sort=${sort}`);
       if (!r.ok) throw new Error();
       const d = (await r.json()) as { posts: PostView[]; next: number | null };
+      if (sort === "new") d.posts.sort((a, b) => Number(isExample(a.id)) - Number(isExample(b.id)));
       setPosts((old) => { const had = from ? old : []; return [...had, ...d.posts.filter((p) => !had.some((h) => h.id === p.id))]; });
       setNext(d.posts.length < 12 ? null : d.next);
       setState("ready");
@@ -55,6 +56,7 @@ export default function Gallery({ limit }: { limit?: number }) {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`${postPath(p.id)}/image.jpg`} alt={p.text} width={1200} height={630} loading="lazy" style={{ width: "100%", height: "auto", display: "block", background: "#fff" }} />
                 {sort === "likes" && !limit && p.likes > 0 && <b style={{ position: "absolute", top: 10, insetInlineStart: 10, minWidth: 34, height: 34, padding: "0 8px", display: "grid", placeItems: "center", borderRadius: 17, background: "var(--red)", color: "#fff" }}>{i + 1}</b>}
+                {isExample(p.id) && <span style={{ position: "absolute", top: 10, insetInlineEnd: 10, padding: "2px 10px", borderRadius: 12, background: "var(--ink)", color: "var(--paper)", fontSize: "0.82rem" }}>{t("보기", "Example")}</span>}
                 <div style={{ padding: "12px 16px 0" }}>
                   <div style={{ fontWeight: 700, fontSize: "1.05rem", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.note || p.text.replace(/\s+/g, " ")}</div>
                   <div style={{ color: "var(--ink-soft)", fontSize: "0.88rem", marginTop: 2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.name} · {t("의견", "Comments")} {p.comments}</div>
