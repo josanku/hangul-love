@@ -19,16 +19,22 @@ export default function View() {
         <Link href={stay(here, `/jeongeum/${PARTS[0].id}`)} className="btn btn-primary">{tt("처음부터 읽기", "Start reading")}</Link>
         <a href={front59(lang)} className="btn btn-ghost">{tt("59초에 먼저 보기", "See it in 59 seconds")}</a>
       </div>
-      <ol className="jg-toc">
-        {PARTS.map((p, n) => (
-          <li key={p.id}>
-            <Link href={stay(here, `/jeongeum/${p.id}`)}>
-              <span className="jg-n">{n + 1}</span>
-              <span className="jg-t"><strong>{p.t[i]}</strong><small>{p.s[i]}</small></span>
-            </Link>
-          </li>
-        ))}
-      </ol>
+      {[0, 2].map((part) => (
+        <section key={part}>
+          {part > 0 && <h2 className="serif jg-h2">{tt("더 알아보기", "More to discover")}</h2>}
+          {part > 0 && <p className="jg-lead">{tt("책의 보탬에서 고른 일곱 가지 이야기입니다.", "Seven stories from the book's appendix.")}</p>}
+          <ol className="jg-toc">
+            {PARTS.map((p, n) => (p.part ?? 0) === part && (
+              <li key={p.id}>
+                <Link href={stay(here, `/jeongeum/${p.id}`)}>
+                  <span className="jg-n">{n + 1}</span>
+                  <span className="jg-t"><strong>{p.t[i]}</strong><small>{p.s[i]}</small></span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
       <p className="jg-by">{tt("글 조산구. 바탕이 된 책은 『한글정음』입니다.", "Written by Jo SanKu, from his book HANGUL, The Cosmic Philosophy.")} <Link href={stay(here, "/book")}>{tt("책 읽기", "Read the book")}</Link></p>
     </div>
   );

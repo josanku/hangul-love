@@ -1,5 +1,5 @@
 /** 한글정음 2.0: 훈민정음 해례본을 지금 세대에게 다시 쓴 글. 한 편을 더하면 차례, 주소(/jeongeum/<id>), 사이트맵이 따라온다. */
-export type JPart = { id: string; t: [ko: string, en: string]; s: [ko: string, en: string]; /** Our own HTML: paragraphs and drawings */ body: [ko: string, en: string] };
+export type JPart = { id: string; /** 2: 더 알아보기, from the book's appendix */ part?: number; t: [ko: string, en: string]; s: [ko: string, en: string]; /** Our own HTML: paragraphs and drawings */ body: [ko: string, en: string] };
 export const PARTS: JPart[] = [
  {
   "id": "why",
@@ -209,6 +209,118 @@ export const PARTS: JPart[] = [
   "body": [
    "<p>휴대폰의 천지인 자판은 단추 셋, ㅣ, ㆍ, ㅡ로 모든 홀소리를 친다. 1446년의 설계가 오백 년 뒤 작은 단추판에 그대로 들어맞았다.</p><div class=\"jf\"><div><span class=\"jf-b\"><b style=\"color:#12924A\">ㅣ</b></span><span class=\"jf-b\"><b style=\"color:#1590EA\">ㆍ</b></span><span class=\"jf-b\"><b style=\"color:#E5322D\">ㅡ</b></span></div><div><span class=\"jf-b\"><b style=\"color:#12924A\">ㅣ</b></span><span class=\"jf-op\">+</span><span class=\"jf-b\"><b style=\"color:#1590EA\">ㆍ</b></span><span class=\"jf-op\">→</span><span class=\"jf-b\"><b style=\"color:#12924A\">ㅏ</b></span></div></div><p>첫소리 열아홉, 가운뎃소리 스물하나, 끝소리 자리 스물여덟. 곱하면 11,172자다. 오늘의 낱자만으로 만들 수 있는 글자가 그만큼이고, 컴퓨터는 이 곱셈 하나로 한글을 모두 그려 낸다.</p><p>원리를 아는 사람은 글자를 외우지 않고 만들어 쓴다. 동그라미, 세모, 네모에서 시작해 여기까지 왔다면 이미 그렇게 하고 있는 것이다. 이제 읽고, 쓰고, 새로운 것을 지을 차례다.</p>",
    "<p>The Cheonjiin keypad on Korean phones types every vowel with three keys: ㅣ, ㆍ and ㅡ. A design from 1446 fitted a tiny keypad more than five hundred years later, without a change.</p><div class=\"jf\"><div><span class=\"jf-b\"><b style=\"color:#12924A\">ㅣ</b></span><span class=\"jf-b\"><b style=\"color:#1590EA\">ㆍ</b></span><span class=\"jf-b\"><b style=\"color:#E5322D\">ㅡ</b></span></div><div><span class=\"jf-b\"><b style=\"color:#12924A\">ㅣ</b></span><span class=\"jf-op\">+</span><span class=\"jf-b\"><b style=\"color:#1590EA\">ㆍ</b></span><span class=\"jf-op\">→</span><span class=\"jf-b\"><b style=\"color:#12924A\">ㅏ</b></span></div></div><p>Nineteen first sounds, twenty-one middle sounds, twenty-eight choices for the end. Multiply them and you get 11,172 blocks. That is how many today's letters can make, and a computer can find any of them with one line of arithmetic.</p><p>Someone who knows the principle does not memorise letters. They build them. If you started from a circle, a triangle and a square and came this far, you are already doing it. Now it is your turn to read, to write, and to make something new.</p>"
+  ]
+ },
+ {
+  "id": "one-two-three",
+  "part": 2,
+  "t": [
+   "하나 둘 셋의 수수께끼",
+   "The one, two, three mystery"
+  ],
+  "s": [
+   "세 숫자의 첫소리에서 ㅇ, ㅁ, ㅅ이 보인다.",
+   "Listen to how the numbers begin, and you meet ㅇ, ㅁ and ㅅ."
+  ],
+  "body": [
+   "<p>하나, 둘, 셋. 원, 투, 쓰리. 이치, 니, 산. 한글로 적고 첫소리만 보자. 1은 ㅇ과 ㅎ, 2는 ㄷ, ㅌ, ㄴ, 3은 ㅅ과 ㅆ이다.</p><div class=\"jf\"><div><span class=\"jf-b\"><b style=\"color:#1590EA\">ㅇ</b><i>하나 · 원 · 이치</i></span><span class=\"jf-b\"><b style=\"color:#E5322D\">ㅁ</b><i>둘 · 투 · 니</i></span><span class=\"jf-b\"><b style=\"color:#12924A\">ㅅ</b><i>셋 · 쓰리 · 산</i></span></div></div><figure class=\"jp\"><span class=\"jp-w\" style=\"aspect-ratio:750/478;max-width:750px\"><img src=\"/pages/ko/p-257.jpg\" alt=\"하나, 둘, 셋의 첫소리에 겹친 동그라미, 네모, 세모\" width=\"1000\" height=\"1400\" loading=\"lazy\" style=\"width:133.33%;margin:-20.00% 0 0 -17.33%\"></span><figcaption>하나, 둘, 셋의 첫소리에 겹친 동그라미, 네모, 세모</figcaption></figure><p>『한글정음』은 여기서 동그라미, 네모, 세모를 본다. 2의 첫소리인 혓소리 ㄴ, ㄷ, ㅌ은 네모에서 갈라져 나온 글자이므로 ㅁ에 든다. 하늘, 땅, 사람의 차례와도 같다. 입과 혀와 목은 누구나 같으니, 가장 먼저 쓰는 말에서 비슷한 소리가 나왔을 수 있다는 것이 책의 생각이다.</p><p>이것은 해례본에 없는 조산구의 해석이고, 증명된 사실은 아니다. 영어, 스페인어, 힌디어는 뿌리가 같은 말이라 숫자도 닮았고, 일본어의 이치, 니, 산은 중국어에서 왔다. 튀르키예어의 비르, 이키, 위치처럼 맞지 않는 말도 있다. 그래서 수수께끼다.</p><p>친구의 나라 말로 하나, 둘, 셋을 물어보자. 한글로 받아 적으면 바로 확인할 수 있다.</p>",
+   "<p>Hana, dul, set. One, two, three. Ichi, ni, san. Write them in Hangul and look only at the first sound. One begins with ㅇ or ㅎ, two with ㄷ, ㅌ or ㄴ, three with ㅅ or ㅆ.</p><div class=\"jf\"><div><span class=\"jf-b\"><b style=\"color:#1590EA\">ㅇ</b><i>hana · one · ichi</i></span><span class=\"jf-b\"><b style=\"color:#E5322D\">ㅁ</b><i>dul · two · ni</i></span><span class=\"jf-b\"><b style=\"color:#12924A\">ㅅ</b><i>set · three · san</i></span></div></div><figure class=\"jp\"><span class=\"jp-w\" style=\"aspect-ratio:750/478;max-width:750px\"><img src=\"/pages/ko/p-257.jpg\" alt=\"Circle, square and triangle behind the first sounds of one, two, three\" width=\"1000\" height=\"1400\" loading=\"lazy\" style=\"width:133.33%;margin:-20.00% 0 0 -17.33%\"></span><figcaption>Circle, square and triangle behind the first sounds of one, two, three</figcaption></figure><p>Hangul Jeongeum sees the circle, the square and the triangle here. The tongue sounds ㄴ, ㄷ and ㅌ that begin the word for two are letters split from the square, so they count as ㅁ. The order is that of sky, earth and person. Everyone has the same mouth, tongue and throat, the book suggests, so the first words people need may have come out alike.</p><p>This is Jo SanKu's own reading. It is not in the 1446 book, and it is not proven. English, Spanish and Hindi share an ancestor, so their numbers look alike, and the Japanese ichi, ni, san came from Chinese. Some languages do not fit at all: in Turkish it is bir, iki, üç. That is why it is called a mystery.</p><p>Ask a friend to count to three in their language. Write it in Hangul, and you can check for yourself.</p>"
+  ]
+ },
+ {
+  "id": "zero",
+  "part": 2,
+  "t": [
+   "0과 ㅇ",
+   "Zero and ㅇ"
+  ],
+  "s": [
+   "비어 있어서 나머지를 서게 한다.",
+   "Empty, and holding everything else up."
+  ],
+  "body": [
+   "<p>0은 아무것도 없다는 표시다. 그런데 0이 없으면 1과 10과 100을 가려 적기 어렵다. 비어 있는 자리가 다른 숫자에 값을 준다.</p><p>한글의 첫소리 ㅇ도 그렇다. ‘아’의 ㅇ은 소리가 없다. 그래도 그 자리가 있어서 모든 온글자가 같은 짜임을 지킨다.</p><div class=\"jf\"><div><span class=\"jf-b\"><b style=\"color:#1590EA\">0</b><i>빈 수</i></span><span class=\"jf-b\"><b style=\"color:#15151a\">1</b></span><span class=\"jf-op\">→</span><span class=\"jf-b\"><b style=\"color:#15151a\">10</b></span></div><div><span class=\"jf-b\"><b style=\"color:#1590EA\">ㅇ</b><i>빈 소리</i></span><span class=\"jf-b\"><b style=\"color:#12924A\">ㅏ</b></span><span class=\"jf-op\">→</span><span class=\"jf-b\"><b style=\"color:#15151a\">아</b></span></div></div><p>빈자리는 일도 한다. ‘음악’을 읽으면 [으막]이 된다. 앞 글자의 끝소리 ㅁ이 비어 있는 ㅇ의 자리로 건너온다. 노마 히데키는 『한글의 탄생』에서 이 ㅇ을 제로 자모라고 불렀다.</p><p>『한글정음』은 한 걸음 더 나아가 ㅇ, ㅅ, ㅁ을 0, 1, 2에 짝짓는다. 동그라미에서 시작한다는 뜻이다. 모양과 쓰임이 닮았다는 조산구의 해석이며, 0에서 ㅇ이 나왔다는 말은 아니다.</p><figure class=\"jp\"><span class=\"jp-w\" style=\"aspect-ratio:780/400;max-width:780px\"><img src=\"/pages/ko/p-261.jpg\" alt=\"0, 1, 2와 ㅇ, ㅅ, ㅁ\" width=\"1000\" height=\"1400\" loading=\"lazy\" style=\"width:128.21%;margin:-91.67% 0 0 -15.38%\"></span><figcaption>0, 1, 2와 ㅇ, ㅅ, ㅁ</figcaption></figure>",
+   "<p>Zero marks that nothing is there. Yet without it, it is hard to tell 1 from 10 from 100 on paper. The empty place gives the other numbers their value.</p><p>The first-sound ㅇ in Hangul does the same. The ㅇ in 아 makes no sound. But because its place is there, every block keeps the same build.</p><div class=\"jf\"><div><span class=\"jf-b\"><b style=\"color:#1590EA\">0</b><i>no quantity</i></span><span class=\"jf-b\"><b style=\"color:#15151a\">1</b></span><span class=\"jf-op\">→</span><span class=\"jf-b\"><b style=\"color:#15151a\">10</b></span></div><div><span class=\"jf-b\"><b style=\"color:#1590EA\">ㅇ</b><i>no sound</i></span><span class=\"jf-b\"><b style=\"color:#12924A\">ㅏ</b></span><span class=\"jf-op\">→</span><span class=\"jf-b\"><b style=\"color:#15151a\">아</b></span></div></div><p>The empty place also works. Read 음악, music, aloud and it becomes [eumak]: the final ㅁ steps across into the empty place of ㅇ. In his book The Birth of Hangul, Noma Hideki calls this ㅇ a zero letter.</p><p>Hangul Jeongeum goes one step further and pairs ㅇ, ㅅ, ㅁ with 0, 1, 2: everything starts from the circle. This is Jo SanKu's reading of how alike they look and work. It does not claim that ㅇ came from zero.</p><figure class=\"jp\"><span class=\"jp-w\" style=\"aspect-ratio:780/400;max-width:780px\"><img src=\"/pages/ko/p-261.jpg\" alt=\"0, 1, 2 beside ㅇ, ㅅ, ㅁ\" width=\"1000\" height=\"1400\" loading=\"lazy\" style=\"width:128.21%;margin:-91.67% 0 0 -15.38%\"></span><figcaption>0, 1, 2 beside ㅇ, ㅅ, ㅁ</figcaption></figure>"
+  ]
+ },
+ {
+  "id": "how-many",
+  "part": 2,
+  "t": [
+   "한글은 소리를 몇 개나 적을까",
+   "How many sounds can Hangul write?"
+  ],
+  "s": [
+   "11,172에서 398억까지.",
+   "From 11,172 to 39.8 billion."
+  ],
+  "body": [
+   "<p>오늘 쓰는 낱자로 만들 수 있는 글자는 11,172자다. 첫소리 19, 가운뎃소리 21, 끝소리 자리 28을 곱한 수다. 맞춤법에서 쓰는 글자는 이 안에 모두 들어 있다.</p><p>옛 낱자까지 더하면 훨씬 많아진다. 세계 문자 표준인 유니코드에는 첫소리 124, 가운뎃소리 94, 끝소리 자리 138이 올라 있다. 곱하면 1,608,528자다.</p><div class=\"jf\"><div><span class=\"jf-b\"><b style=\"color:#1590EA\">11,172</b><i>오늘의 낱자</i></span></div><div><span class=\"jf-b\"><b style=\"color:#12924A\">1,608,528</b><i>옛 낱자까지</i></span></div><div><span class=\"jf-b\"><b style=\"color:#E5322D\">398억</b><i>낱자를 셋까지 나란히</i></span></div></div><p>해례본은 낱자를 둘이나 셋까지 나란히 쓰는 법도 적었다. 『한글정음』은 첫소리와 끝소리 17자, 가운뎃소리 11자를 저마다 셋까지 이어 쓴다고 놓고 셈한다. 첫소리 5,219, 가운뎃소리 1,463, 끝소리 5,219. 곱하면 39,849,136,943이다.</p><p>398억은 적을 수 있는 짜임의 수이지, 사람이 낼 수 있는 소리의 수는 아니다. 그래도 낱자 스물여덟에서 여기까지 간다. 적은 것으로 많은 것을 만드는 설계가 얼마나 멀리 가는지 보여 주는 숫자다.</p>",
+   "<p>With today's letters you can build 11,172 blocks: 19 first sounds, times 21 middle sounds, times 28 choices for the end. Everything in standard spelling is inside that number.</p><p>Add the old letters and the number jumps. Unicode, the world standard for text, lists 124 first sounds, 94 middle sounds and 138 choices for the end. Multiply them and you get 1,608,528.</p><div class=\"jf\"><div><span class=\"jf-b\"><b style=\"color:#1590EA\">11,172</b><i>today's letters</i></span></div><div><span class=\"jf-b\"><b style=\"color:#12924A\">1,608,528</b><i>with the old letters</i></span></div><div><span class=\"jf-b\"><b style=\"color:#E5322D\">39.8 billion</b><i>up to three letters side by side</i></span></div></div><p>The 1446 book also explains how to write two or three letters side by side. Hangul Jeongeum does the sum: let the 17 consonants and the 11 vowels each run up to three in a row. That gives 5,219 first sounds, 1,463 middle sounds and 5,219 last sounds. Multiplied, 39,849,136,943.</p><p>That is how many combinations can be written, not how many sounds a person can make. Still, it all comes from twenty-eight letters. The number shows how far a design that makes a lot from a little can go.</p>"
+  ]
+ },
+ {
+  "id": "games",
+  "part": 2,
+  "t": [
+   "놀이판 위의 한글",
+   "Hangul on the game board"
+  ],
+  "s": [
+   "오징어 게임과 윷놀이에서 찾은 모양.",
+   "Shapes found in the squid game and yutnori."
+  ],
+  "body": [
+   "<p>오징어 게임은 땅바닥에 동그라미, 세모, 네모를 그리고 노는 아이들 놀이다. 드라마 덕분에 이 세 모양은 세계가 아는 그림이 되었다.</p><figure class=\"jp\"><span class=\"jp-w\" style=\"aspect-ratio:1000/640;max-width:875px\"><img src=\"/pages/ko/p-322.jpg\" alt=\"광장 바닥에 그린 오징어 놀이판\" width=\"1000\" height=\"1400\" loading=\"lazy\" style=\"width:100.00%;margin:-56.00% 0 0 0\"></span><figcaption>광장 바닥에 그린 오징어 놀이판</figcaption></figure><div class=\"jf\"><div><span class=\"jf-b\"><b style=\"color:#1590EA\">○</b></span><span class=\"jf-b\"><b style=\"color:#12924A\">△</b></span><span class=\"jf-b\"><b style=\"color:#E5322D\">□</b></span></div><div><span class=\"jf-b\"><b style=\"color:#1590EA\">ㅇ</b></span><span class=\"jf-b\"><b style=\"color:#12924A\">ㅅ</b></span><span class=\"jf-b\"><b style=\"color:#E5322D\">ㅁ</b></span></div></div><p>한글을 처음 보는 사람에게 이보다 쉬운 시작은 없다. 놀이판의 세 모양을 그대로 읽으면 닿소리 뿌리 셋이 된다. 네모를 나누면 ㄴ과 ㄱ이 나오고, 거기에 선을 더하면 나머지가 따라온다.</p><figure class=\"jp\"><span class=\"jp-w\" style=\"aspect-ratio:640/940;max-width:381px\"><img src=\"/pages/ko/p-323.jpg\" alt=\"놀이판에 놓은 한글 낱자\" width=\"1000\" height=\"1400\" loading=\"lazy\" style=\"width:156.25%;margin:-25.00% 0 0 -37.50%\"></span><figcaption>놀이판에 놓은 한글 낱자</figcaption></figure><p>윷판에서도 비슷한 모양이 보인다. 『한글정음』은 네모난 윷판의 길에서 ㄱ, ㄴ, ㄷ, ㅁ을 찾고, 가운데를 둘러싼 스물여덟 자리와 처음 만든 글자 스물여덟을 나란히 놓는다.</p><figure class=\"jp\"><span class=\"jp-w\" style=\"aspect-ratio:510/500;max-width:510px\"><img src=\"/pages/ko/p-325.jpg\" alt=\"윷판에서 찾은 ㄱ, ㄴ과 홀소리\" width=\"1000\" height=\"1400\" loading=\"lazy\" style=\"width:196.08%;margin:-127.45% 0 0 -49.02%\"></span><figcaption>윷판에서 찾은 ㄱ, ㄴ과 홀소리</figcaption></figure><p>놀이에서 한글이 나왔다는 기록은 없다. 이것은 조산구의 해석이고, 모양을 기억하는 좋은 방법이다.</p>",
+   "<p>The squid game is a children's game played on a circle, a triangle and a square drawn on the ground. A television series made those three shapes known around the world.</p><figure class=\"jp\"><span class=\"jp-w\" style=\"aspect-ratio:1000/640;max-width:875px\"><img src=\"/pages/ko/p-322.jpg\" alt=\"A squid game court painted on a plaza\" width=\"1000\" height=\"1400\" loading=\"lazy\" style=\"width:100.00%;margin:-56.00% 0 0 0\"></span><figcaption>A squid game court painted on a plaza</figcaption></figure><div class=\"jf\"><div><span class=\"jf-b\"><b style=\"color:#1590EA\">○</b></span><span class=\"jf-b\"><b style=\"color:#12924A\">△</b></span><span class=\"jf-b\"><b style=\"color:#E5322D\">□</b></span></div><div><span class=\"jf-b\"><b style=\"color:#1590EA\">ㅇ</b></span><span class=\"jf-b\"><b style=\"color:#12924A\">ㅅ</b></span><span class=\"jf-b\"><b style=\"color:#E5322D\">ㅁ</b></span></div></div><p>For someone new to Hangul there is no easier way in. Read the three shapes on the court and you have three root consonants. Split the square and you get ㄴ and ㄱ. Add strokes, and the rest follow.</p><figure class=\"jp\"><span class=\"jp-w\" style=\"aspect-ratio:640/940;max-width:381px\"><img src=\"/pages/ko/p-323.jpg\" alt=\"Hangul letters placed on the court\" width=\"1000\" height=\"1400\" loading=\"lazy\" style=\"width:156.25%;margin:-25.00% 0 0 -37.50%\"></span><figcaption>Hangul letters placed on the court</figcaption></figure><p>The board of yutnori, a traditional Korean race game, shows similar shapes. Hangul Jeongeum finds ㄱ, ㄴ, ㄷ and ㅁ along the paths of the square board, and sets its twenty-eight places around the centre beside the twenty-eight original letters.</p><figure class=\"jp\"><span class=\"jp-w\" style=\"aspect-ratio:510/500;max-width:510px\"><img src=\"/pages/ko/p-325.jpg\" alt=\"ㄱ, ㄴ and the vowels on a yutnori board\" width=\"1000\" height=\"1400\" loading=\"lazy\" style=\"width:196.08%;margin:-127.45% 0 0 -49.02%\"></span><figcaption>ㄱ, ㄴ and the vowels on a yutnori board</figcaption></figure><p>No record says that Hangul came from these games. This is Jo SanKu's reading, and a good way to remember the shapes.</p>"
+  ]
+ },
+ {
+  "id": "old-shapes",
+  "part": 2,
+  "t": [
+   "더 오래된 동그라미, 세모, 네모",
+   "Older circles, triangles and squares"
+  ],
+  "s": [
+   "거울과 무덤 천장에 먼저 있던 모양.",
+   "Shapes that were already on a mirror and a tomb ceiling."
+  ],
+  "body": [
+   "<p>동그라미, 세모, 네모는 한글보다 훨씬 오래된 모양이다. 한반도의 청동기 사람들은 고운무늬거울 뒷면에 가는 선을 그어 세모와 네모를 채우고, 그것을 동그라미로 둘렀다.</p><div class=\"jf\"><div><span class=\"jf-b\"><b style=\"color:#1590EA\">○</b><i>하늘</i></span><span class=\"jf-b\"><b style=\"color:#12924A\">△</b><i>사람</i></span><span class=\"jf-b\"><b style=\"color:#E5322D\">□</b><i>땅</i></span></div></div><p>고구려 무덤 쌍영총의 천장은 네모와 세모로 줄여 올라가고, 한가운데에 둥근 연꽃이 피어 있다. 아래는 땅, 위는 하늘인 방이다.</p><figure class=\"jp\"><span class=\"jp-w\" style=\"aspect-ratio:750/1050;max-width:400px\"><img src=\"/pages/ko/p-316.jpg\" alt=\"고운무늬거울, 비파형 동검, 쌍영총 천장\" width=\"1000\" height=\"1400\" loading=\"lazy\" style=\"width:133.33%;margin:-17.33% 0 0 -17.33%\"></span><figcaption>고운무늬거울, 비파형 동검, 쌍영총 천장</figcaption></figure><p>『한글정음』은 이런 그림에서 한글의 먼 바탕을 본다. 하늘과 땅과 사람을 세 모양으로 떠올리는 버릇이 이 땅에 오래 있었고, 세종이 그 위에서 글자를 지었다는 생각이다.</p><p>이 연결을 뒷받침하는 기록은 없으며, 조산구의 해석이다. 해례본이 직접 밝힌 바탕은 소리 내는 자리의 모양과 하늘, 땅, 사람이다.</p>",
+   "<p>Circles, triangles and squares are far older than Hangul. On the back of fine-lined bronze mirrors, people of the Korean peninsula filled triangles and squares with hair-thin lines and ringed them with circles.</p><div class=\"jf\"><div><span class=\"jf-b\"><b style=\"color:#1590EA\">○</b><i>sky</i></span><span class=\"jf-b\"><b style=\"color:#12924A\">△</b><i>person</i></span><span class=\"jf-b\"><b style=\"color:#E5322D\">□</b><i>earth</i></span></div></div><p>The ceiling of the Ssangyeong Tomb, from the kingdom of Goguryeo, steps inward in squares and triangles to a round lotus at the centre. It is a room with the earth below and the sky above.</p><figure class=\"jp\"><span class=\"jp-w\" style=\"aspect-ratio:750/1050;max-width:400px\"><img src=\"/pages/ko/p-316.jpg\" alt=\"A fine-lined mirror, a bronze dagger and the Ssangyeong Tomb ceiling\" width=\"1000\" height=\"1400\" loading=\"lazy\" style=\"width:133.33%;margin:-17.33% 0 0 -17.33%\"></span><figcaption>A fine-lined mirror, a bronze dagger and the Ssangyeong Tomb ceiling</figcaption></figure><p>Hangul Jeongeum sees a distant background of Hangul in these images. People here had long pictured sky, earth and person as three shapes, it suggests, and Sejong designed his letters on that ground.</p><p>No document supports this link; it is Jo SanKu's reading. What the 1446 book itself names as its models are the shapes of the speech organs, and sky, earth and person.</p>"
+  ]
+ },
+ {
+  "id": "other-scripts",
+  "part": 2,
+  "t": [
+   "닮은 글자들",
+   "Scripts that look related"
+  ],
+  "s": [
+   "쐐기문자, 캐나다 원주민 문자, 영화 속 외계 문자.",
+   "Cuneiform, Canadian syllabics, and the writing of film aliens."
+  ],
+  "body": [
+   "<p>점과 선과 동그라미로 글자를 만든 사람은 세종만이 아니다. 견주어 보면 한글의 설계가 더 잘 보인다.</p><p>메소포타미아의 쐐기문자는 갈대 끝으로 진흙을 눌러 썼다. 짧은 쐐기 몇 개를 세우고 눕혀 모든 글자를 만든다. 적은 조각으로 많은 글자를 만든다는 점이 한글과 닮았다. 다만 쐐기의 방향이 소리를 알려 주지는 않는다.</p><p>캐나다 원주민 문자는 더 가깝다. 한 모양을 돌리면 닿소리는 그대로이고 홀소리가 바뀐다. 한글에서는 점이 자리를 옮긴다.</p><div class=\"jf\"><div><span class=\"jf-b\"><b style=\"color:#7A3CC8\">ᐱ</b><i>pi</i></span><span class=\"jf-b\"><b style=\"color:#7A3CC8\">ᐳ</b><i>pu</i></span><span class=\"jf-b\"><b style=\"color:#7A3CC8\">ᐸ</b><i>pa</i></span></div><div><span class=\"jf-b\"><b style=\"color:#E5322D\">ㅗ</b><i>위</i></span><span class=\"jf-b\"><b style=\"color:#12924A\">ㅏ</b><i>오른쪽</i></span><span class=\"jf-b\"><b style=\"color:#E5322D\">ㅜ</b><i>아래</i></span><span class=\"jf-b\"><b style=\"color:#12924A\">ㅓ</b><i>왼쪽</i></span></div></div><figure class=\"jp\"><span class=\"jp-w\" style=\"aspect-ratio:560/970;max-width:323px\"><img src=\"/pages/ko/p-310.jpg\" alt=\"위는 쐐기문자, 아래는 캐나다 원주민 문자\" width=\"1000\" height=\"1400\" loading=\"lazy\" style=\"width:178.57%;margin:-21.43% 0 0 -42.86%\"></span><figcaption>위는 쐐기문자, 아래는 캐나다 원주민 문자</figcaption></figure><p>영화 「컨택트」(2016)의 외계인은 먹물 같은 동그라미 하나로 문장 전체를 쓴다. 시작도 끝도 없는 글자다. 동그라미에서 모든 것이 나온다는 한글의 생각과 나란히 놓고 보면 재미있다. 『한글정음』은 이 셋을 모양이 닮은 이웃으로 소개하며, 서로 영향을 주고받았다고 말하지는 않는다.</p>",
+   "<p>Sejong was not the only one to build writing from dots, lines and circles. Set beside the others, the design of Hangul becomes easier to see.</p><p>Mesopotamian cuneiform was pressed into clay with the end of a reed. A few short wedges, upright or lying down, make every sign. Building many signs from few pieces is like Hangul. But the direction of a wedge tells you nothing about the sound.</p><p>Canadian Aboriginal syllabics come closer. Turn one shape and the consonant stays while the vowel changes. In Hangul, it is the dot that moves.</p><div class=\"jf\"><div><span class=\"jf-b\"><b style=\"color:#7A3CC8\">ᐱ</b><i>pi</i></span><span class=\"jf-b\"><b style=\"color:#7A3CC8\">ᐳ</b><i>pu</i></span><span class=\"jf-b\"><b style=\"color:#7A3CC8\">ᐸ</b><i>pa</i></span></div><div><span class=\"jf-b\"><b style=\"color:#E5322D\">ㅗ</b><i>above</i></span><span class=\"jf-b\"><b style=\"color:#12924A\">ㅏ</b><i>right</i></span><span class=\"jf-b\"><b style=\"color:#E5322D\">ㅜ</b><i>below</i></span><span class=\"jf-b\"><b style=\"color:#12924A\">ㅓ</b><i>left</i></span></div></div><figure class=\"jp\"><span class=\"jp-w\" style=\"aspect-ratio:560/970;max-width:323px\"><img src=\"/pages/ko/p-310.jpg\" alt=\"Cuneiform above, Canadian Aboriginal syllabics below\" width=\"1000\" height=\"1400\" loading=\"lazy\" style=\"width:178.57%;margin:-21.43% 0 0 -42.86%\"></span><figcaption>Cuneiform above, Canadian Aboriginal syllabics below</figcaption></figure><p>In the film Arrival (2016) the visitors write a whole sentence as a single ring of ink, with no beginning and no end. It is fun to set that beside the idea that Hangul starts from a circle. Hangul Jeongeum presents all three as neighbours in shape. It does not claim that one influenced another.</p>"
+  ]
+ },
+ {
+  "id": "for-all",
+  "part": 2,
+  "t": [
+   "모두를 위한 새한글",
+   "A Hangul for everyone"
+  ],
+  "s": [
+   "쉬고 있는 글자를 불러 세계의 소리를 적자는 제안.",
+   "A proposal: wake the resting letters and write the sounds of the world."
+  ],
+  "body": [
+   "<p>한글로 영어의 v와 b, f와 p, r과 l을 갈라 적기는 어렵다. 한국말에 없는 소리라 지금 맞춤법에 자리가 없다. 그런데 1446년의 글자에는 쓸 만한 재료가 남아 있다.</p><div class=\"jf\"><div><span class=\"jf-b\"><b style=\"color:#1590EA\">ㅸ</b><i>입술을 가볍게</i></span><span class=\"jf-b\"><b style=\"color:#1590EA\">ㆄ</b><i>입술을 가볍게, 세게</i></span><span class=\"jf-b\"><b style=\"color:#12924A\">ㅿ</b><i>부드러운 ㅅ</i></span><span class=\"jf-b\"><b style=\"color:#E5322D\">ㆍ</b><i>하늘</i></span></div></div><p>해례본은 입술소리 아래에 ㅇ을 이어 쓰면 입술이 가볍게 닿는 소리가 된다고 했다. ㅸ과 ㆄ이 그렇게 만든 글자다. 이런 글자를 v나 f 같은 소리에 쓰자고 약속할 수 있다. 글자는 이미 유니코드에 있다.</p><p>『한글정음』의 제안은 둘이다. 하나는 하늘 ㆍ를 되찾고 창제 원리의 차례로 가르치는 정음한글, 곧 새한글이다. 다른 하나는 국제음성기호처럼 세계의 소리를 적는 한글, IPH다. 사라져 가는 말을 적어 남기는 데에도 쓸 수 있다.</p><p>아직 정해진 표준은 없다. 어떤 소리에 어떤 글자를 쓸지는 여러 나라의 학자와 쓰는 사람이 함께 정해야 한다. 세종이 책의 첫머리에 적은 뜻은 모든 사람이 쉽게 익혀 쓰는 것이었다. 그 ‘모든 사람’을 세계로 넓혀 보자는 제안이다.</p>",
+   "<p>In Hangul it is hard to tell v from b, f from p, or r from l. Korean does not use those contrasts, so today's spelling has no place for them. Yet the letters of 1446 still hold useful material.</p><div class=\"jf\"><div><span class=\"jf-b\"><b style=\"color:#1590EA\">ㅸ</b><i>light lips</i></span><span class=\"jf-b\"><b style=\"color:#1590EA\">ㆄ</b><i>light lips, stronger</i></span><span class=\"jf-b\"><b style=\"color:#12924A\">ㅿ</b><i>soft ㅅ</i></span><span class=\"jf-b\"><b style=\"color:#E5322D\">ㆍ</b><i>the sky dot</i></span></div></div><p>The 1446 book says that writing ㅇ under a lip letter makes a sound in which the lips touch lightly. ㅸ and ㆄ are made that way. People could agree to use letters like these for sounds such as v and f. The letters are already in Unicode.</p><p>Hangul Jeongeum makes two proposals. One is a new Hangul, called SeaHangul (새한글), which brings back the sky dot ㆍ and teaches the letters in the order of their design. The other is an International Phonetic Hangul, or IPH, which would write the sounds of the world as the phonetic alphabet does. It could also help record languages that are disappearing.</p><p>No standard exists yet. Which letter should stand for which sound is for scholars and users from many countries to settle together. Sejong wrote at the start of his book that he wanted everyone to learn the letters easily. This is a proposal to let that “everyone” mean the world.</p>"
   ]
  }
 ];

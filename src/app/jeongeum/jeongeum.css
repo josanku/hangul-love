@@ -33,3 +33,9 @@
 .jf > div:has(> .jf-b:nth-child(5):last-child) { flex-wrap: nowrap; gap: 8px; }
 .jf > div:has(> .jf-b:nth-child(5):last-child) > .jf-b { flex: 1 1 0; min-width: 0; }
 @media (max-width: 480px) { .jf > div:has(> .jf-b:nth-child(5):last-child) i { font-size: 0.8rem; } .jf > div:has(> .jf-b:nth-child(6):last-child) > .jf-b { width: 28%; } }
+.jf-b b { white-space: nowrap; }
+@media (max-width: 480px) { .jf-b b { font-size: 2.6rem; } }
+.jp { margin: 1.6em 0; text-align: center; }
+.jp-w { display: block; overflow: hidden; margin: 0 auto; border-radius: 12px; background: #fff; }
+.jp-w img { display: block; max-width: none; height: auto; }
+.jp figcaption { margin-top: .4em; font-size: .9rem; opacity: .75; }
