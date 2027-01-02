@@ -24,7 +24,9 @@ const nextConfig: NextConfig = {
     // The artist's own handwriting lives at hangulart.com now. Temporary, so it can come back.
     const to = "https://www.hangulart.com/pulche";
     return [
-      { source: "/", has: on("59seconds.kr"), destination: "/59", permanent: false },
+      // 59seconds.kr opens at its own front door, with nothing after the name
+      { source: "/59", has: on("59seconds.kr"), destination: "/", permanent: false },
+      { source: "/59/ko", has: on("59seconds.kr"), destination: "/ko", permanent: false },
       { source: "/", has: on("onsul.ai"), destination: "/onsul", permanent: false },
       { source: "/:path*", has: on("onsul.kr"), destination: "https://onsul.ai/:path*", permanent: false },
       { source: "/:path*", has: on("hansul.ai"), destination: "https://www.wehome.me/svc/hansul", permanent: false },
@@ -37,7 +39,10 @@ const nextConfig: NextConfig = {
     // Serve the standalone p5.js art pieces (copied into public/gallery)
     return {
       // 1234.net shows only its "coming soon" page
-      beforeFiles: [{ source: "/:path*", has: on("1234.net"), destination: "/1234/index.html" }],
+      beforeFiles: [
+        { source: "/", has: on("59seconds.kr"), destination: "/59/index.html" },
+        { source: "/ko", has: on("59seconds.kr"), destination: "/59/ko.html" },
+        { source: "/:path*", has: on("1234.net"), destination: "/1234/index.html" }],
       afterFiles: [
         { source: "/gallery/:file", destination: "/gallery/:file" },
         // 59한글: self-contained pages, put there by scripts/put59.mjs

@@ -13,9 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: p === "/" ? 1 : p.startsWith("/book/") || p.startsWith("/totlliz/films/") ? 0.6 : 0.7,
     alternates: { languages: { ko: BASE + p.replace(/^\/$/, ""), en: BASE + at(p, "en") } },
   })));
-  // The 59 Hangul front page is a pair of plain files (public/59).
-  const front = { languages: { ko: `${BASE}/59/ko`, en: `${BASE}/59` } };
-  for (const url of Object.values(front.languages)) pages.push({ url, changeFrequency: "weekly", priority: 0.9, alternates: front });
+  // The 59 Hangul front page is left out: its own address is 59seconds.kr.
   const about = { languages: { ko: `${BASE}/totlliz/about`, en: `${BASE}/totlliz/about/en` } };
   for (const url of Object.values(about.languages)) pages.push({ url, changeFrequency: "weekly", priority: 0.7, alternates: about });
 

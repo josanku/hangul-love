@@ -30,6 +30,7 @@ export const t: Dict = {
   },
   "nav.home": { ko: "홈", en: "Home" },
   "nav.book": { ko: "책", en: "The Book" },
+  "nav.jeongeum": { ko: "한글정음 2.0", en: "Jeongeum 2.0" },
   "nav.59": { ko: "59초 한글", en: "Hangul in 59 seconds" },
   "nav.ime": { ko: "한글 입력기", en: "Hangul Keyboard" },
   "nav.learn": { ko: "배우기", en: "Learn" },

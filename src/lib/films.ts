@@ -17,6 +17,8 @@ const f = (id: string, file: string, tall: boolean, sec: number, og: string, tit
 const card = (n: string) => `/totlliz/film/og-${n}.jpg`;
 
 export const FILMS: Film[] = [
+  f("only", "only-ko", false, 50, card("only"), ["세상에 하나뿐인 글자", "A letter like no other (Korean)"], ["글꼴, 그림, 놓는 법을 바꾸면 같은 말도 저마다 다른 글자가 됩니다.", "Change the font, the pictures and the layout, and the same word is never the same twice. Narrated in Korean."]),
+  f("only-en", "only-en", false, 50, card("only"), ["세상에 하나뿐인 글자 (영어)", "A letter like no other"], ["글꼴, 그림, 놓는 법을 바꾸면 같은 말도 저마다 다른 글자가 됩니다. 영어 영상입니다.", "Change the font, the pictures and the layout, and the same word is never the same twice."]),
   f("voice", "voice", true, 30, card("voice"), ["같은 말, 다른 목소리", "One word, many voices"], ["‘보고 싶어’ 하나를 글꼴만 바꿔 써 봅니다. 편지처럼, 수줍게, 온 동네 들리게.", "“I miss you”, said in eight English fonts: as a letter, shyly, so the whole town hears."]),
   f("names", "names", true, 33, card("names"), ["내 이름을 한글로", "Your name in Hangul"], ["Mia, Noah, Sofia. 외국 이름을 한글로 쓰고, 그 한글을 영어 대문자로 짓습니다.", "Mia, Noah, Sofia: names written in Hangul, and that Hangul built from English capitals."]),
   f("pictures", "pictures", true, 30, card("pictures"), ["글자가 그림이 되면", "When letters turn into pictures"], ["O가 웃고, V가 산이 되고, D는 선물 상자가 됩니다.", "The O smiles, the V becomes a mountain and the D a gift box."]),

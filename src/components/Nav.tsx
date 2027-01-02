@@ -8,6 +8,7 @@ import { LANGS, useLang, tr, type Lang } from "@/lib/i18n";
 
 const LINKS = [
   { href: "/book", key: "nav.book" },
+  { href: "/jeongeum", key: "nav.jeongeum" },
   { href: "/learn", key: "nav.learn" },
   { href: "/59", key: "nav.59" },
   { href: "/ime", key: "nav.ime" },
@@ -24,7 +25,7 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
   const here = usePathname() ?? "/";
   const short = ["ko", "ja", "zh"].includes(lang);
-  const wide = lang === "ko" ? 1080 : lang === "zh" ? 1120 : lang === "ja" ? 1200 : lang === "en" ? 1290 : 1350; // the menu's words are longer in the other languages
+  const wide = lang === "ko" ? 1180 : lang === "zh" ? 1220 : lang === "ja" ? 1300 : lang === "en" ? 1430 : 1500; // the menu's words are longer in the other languages
 
   return (
     <header
@@ -39,7 +40,7 @@ export default function Nav() {
     >
       <div
         className="container"
-        style={{ display: "flex", alignItems: "center", height: 60, gap: 16, maxWidth: short ? undefined : 1350 }}
+        style={{ display: "flex", alignItems: "center", height: 60, gap: 16, maxWidth: short ? 1240 : 1500 }}
       >
         <Link
           href={stay(here, "/")}

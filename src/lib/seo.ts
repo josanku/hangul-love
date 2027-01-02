@@ -8,6 +8,7 @@ import { CHAPTERS } from "./chapters";
 import { EN } from "./enPath";
 import { FILMS } from "./films";
 import { SCRIPTS } from "@/app/totlliz/scripts/list";
+import { PARTS } from "./jeongeum";
 import { WORDS as ONSUL } from "@/app/onsul/words";
 
 export const SITE = "https://hangul.love";
@@ -44,6 +45,7 @@ const lesson = (l: L, name: string, description: string, url: string, timeRequir
 
 // Names as on the page itself (src/app/59/films/View.tsx).
 const FILMS_59: [file: string, sec: number, name: Two, about: Two][] = [
+  ["birth", 59, ["한글이 자라나는 차례", "How Hangul grows"], ["하늘, 사람, 땅에서 시작해 한글이 나오는 차례를 59초에 봅니다.", "Sky, person, earth: how every letter grows from three shapes, in 59 seconds."]],
   ["fast", 59, ["59초 한글", "Hangul in 59 seconds"], ["동그라미, 세모, 네모에서 한글까지 59초에 봅니다.", "From circle, triangle and square to Hangul in 59 seconds."]],
   ["read", 159, ["59초 한글 2편, 읽기 연습", "Hangul in 59 seconds, part 2: reading practice"], ["낱말을 먼저 읽고 답을 확인합니다.", "Read each word out loud, then check the answer."]],
   ["along", 59, ["59초 한글 3편, 따라 읽기", "Hangul in 59 seconds, part 3: read along"], ["낱말 서른 개를 쉬지 않고 읽습니다.", "Read 30 words without stopping."]],
@@ -79,6 +81,15 @@ export const PAGES: Record<string, Page> = {
     about: ["점의 배열이 곧 낱자의 모양인 정음점자를 소개합니다. 한글을 만든 원리가 점자, 한글아트, 배우기로 뻗어 가는 모습을 봅니다.", "Jeongeum Braille arranges its dots in the shape of each Hangul letter. See how the principle behind Hangul reaches into touch, art and learning."],
     img: [`/jeoma/slide-1.png`, 1200, 675],
   },
+  "/jeongeum": {
+    title: ["한글정음 2.0: 한글을 만든 원리 · Hangul Jeongeum 2.0", "Hangul Jeongeum 2.0: how the Korean alphabet was designed"],
+    about: ["훈민정음 해례본을 지금 세대에게 다시 쓴 글 열네 편. 한자 풀이는 덜어 내고 한글을 만든 원리만 남겼습니다.", "The 1446 book that explained Hangul, rewritten for today in fourteen short pieces about how the letters were designed."],
+    img: PLAIN, data: (l) => [lesson(l, l === "ko" ? "한글정음 2.0" : "Hangul Jeongeum 2.0", PAGES["/jeongeum"].about[i(l)], "/jeongeum")],
+  },
+  ...Object.fromEntries(PARTS.map((p): [string, Page] => [`/jeongeum/${p.id}`, {
+    title: [`${p.t[0]} · 한글정음 2.0`, `${p.t[1]} · Hangul Jeongeum 2.0`], about: p.s, img: PLAIN,
+    data: (l) => [lesson(l, p.t[i(l)], p.s[i(l)], `/jeongeum/${p.id}`)],
+  }])),
   "/learn": {
     title: ["한글 59초 만에 배우기, ᄋᆞ시므(AhSiMeu) · Learn Hangul", "Learn Hangul from three marks: AhSiMeu"],
     about: ["하늘(ㆍ), 사람(ㅣ), 땅(ㅡ) 세 점으로 한글의 원리를 배웁니다. 낱자를 눌러 글자를 만들어 보는 조합기가 있습니다.", "Learn the logic of the Korean alphabet from three marks: sky (ㆍ), person (ㅣ) and earth (ㅡ). Then put letters together in the builder."],
@@ -186,6 +197,11 @@ export const PAGES: Record<string, Page> = {
     title: ["영문으로 옛한글 쓰기 · 토틀리즈 한글", "Old Hangul of the 15th century, in English letters"],
     about: ["ㅿ ㆁ ㆆ ㅸ ㆍ과 여러 낱자가 겹친 옛한글을 영문 글자로 씁니다. 훈민정음 해례본의 낱말과 세종 서문을 고르거나 직접 쳐 보세요.", "Write old Hangul, with letters such as ㅿ ㆁ ㆆ ㅸ ㆍ, using English capitals. Choose words from the Hunminjeongeum Haerye or King Sejong's preface."],
     img: og("/totlliz/og-old.jpg"),
+  },
+  "/totlliz/one": {
+    title: ["한 글자, 여러 모습 · 토틀리즈 한글", "One Korean letter, 25 looks · TOTL LIZ"],
+    about: ["글자 하나를 넣으면 글꼴과 색, 그림이 저마다 다른 스물다섯 가지 모습으로 나옵니다. 섞을 때마다 새로 나오고 한 장으로 저장할 수 있습니다.", "Type one Korean letter and see it in 25 different fonts, colors and styles. Shuffle for more and save them as one picture."],
+    img: og("/totlliz/og-samples.jpg"),
   },
   "/totlliz/samples": {
     title: ["글꼴과 모양 보기 · 토틀리즈 한글", "TOTL LIZ fonts and styles"],

@@ -1,5 +1,13 @@
 # WORKLOG — hangul.love
 
+## 2027-01-02 저녁: 59 Seconds 새 화면, 한글정음 2.0, 토틀리즈 한 글자 여러 모습
+- 59seconds.kr은 `/`(영어)와 `/ko`(한국어)로 바로 열림(`next.config.ts`의 beforeFiles). hangul.love/59도 그대로. 대표 주소(canonical)는 59seconds.kr이라 사이트맵에서는 뺌.
+- 59한글 화면은 이제 `public/59/index.html`과 `ko.html`을 바로 고친다(`put59.mjs`는 7판까지의 방법). 소리는 `public/59/snd/u<유니코드>.mp3`, 이름 소리는 끝에 n. 합성 목소리.
+- 의견과 투표: `/api/59/talk`, 목록은 `src/lib/talk59.ts`와 화면의 `IDEAS`, `TG` 두 곳. 운영자 화면에서 읽음.
+- 한글정음 2.0: `/jeongeum`, 글은 `src/lib/jeongeum.ts`의 `PARTS`. 한 편을 더하면 차례, 주소, 사이트맵이 따라옴.
+- 토틀리즈 `/totlliz/one` '한 글자, 여러 모습': 사용자 "글자 하나 넣으면 여러 가지로 하게 하는 것". 글꼴이 저마다 다른 스물다섯 장, 다시 섞기, 한 장으로 저장.
+- 장점 영상 '세상에 하나뿐인 글자'(`film/only-ko`, `only-en`)를 소개와 영상에 넣음.
+
 ## 2027-01-02 다른 주소 연결
 - 59seconds.kr은 `/59`, onsul.ai는 `/onsul`, onsul.kr은 onsul.ai, hansul.ai는 wehome.me/svc/hansul로 보냄. 1234.net은 `public/1234/index.html`(준비 중)만 보임. 모두 `next.config.ts`의 `on(주소)`.
 - 59한글은 59seconds.kr에서도 순위표, 사진 읽기, 진짜 거리 사진이 되게 함(`put59.mjs`가 이어 줌). 가입을 열 때는 `join59.ts`의 `SITE59`도 함께 볼 것.

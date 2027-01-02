@@ -25,6 +25,17 @@ export function IntroFilm() {
   );
 }
 
+/** Why no two are alike, 50 seconds, in the visitor's language. */
+export function OnlyFilm() {
+  const { ko, tt } = useLang();
+  const file = ko ? "only-ko" : "only-en";
+  return (
+    <><video key={file} controls playsInline preload="none" poster={`/totlliz/film/${file}.jpg`} src={`/totlliz/film/${file}.mp4`} aria-label={tt("세상에 하나뿐인 글자", "A letter like no other")}
+      onPlay={(e) => pauseOthers(e.currentTarget)}
+      style={{ ...film, aspectRatio: "16 / 9" }} /><Share file={file} /></>
+  );
+}
+
 const film = { display: "block", width: "100%", borderRadius: 14, border: "1px solid var(--line)", background: "#fff" } as const;
 
 /** One film in two shapes: tall for phones and wide for computers. */
