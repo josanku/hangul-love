@@ -16,7 +16,7 @@ export default function Experiment({ id }: { id: string }) {
   useEffect(() => { hit("page_scripts"); }, []);
   return (
     <>
-      <SubNav here="scripts" />
+      <SubNav here="about" />
       <h1 className="unseen">{tt(...s.name)}</h1>
       <div className="container" style={{ paddingBottom: 14 }}><Link href="/totlliz/scripts">{tt("다른 문자 모두 보기", "All scripts")}</Link></div>
       <FullFrame src={s.src} title={tt(...s.name)} minHeight={2000} />

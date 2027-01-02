@@ -15,7 +15,7 @@ export default function ThemePage({ id, title, lead, gift, children }: { id: The
   useEffect(() => { hit(`page_${id}`); }, [id]);
   return (
     <>
-      <SubNav />
+      <SubNav here={id} />
       <Stage gift={gift} fans={id === "idol"} />
       <nav className="container" aria-labelledby="themes" style={{ display: "flex", flexWrap: "wrap", gap: 8, paddingTop: 26, paddingBottom: 6 }}>
         <h2 id="themes" style={{ ...h2, flex: "1 1 100%", margin: 0 }}>{tt("무엇을 써 볼까요?", "What will you write?")}</h2>

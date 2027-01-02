@@ -10,7 +10,7 @@ export default function View() {
   const { tt } = useLang();
   return (
     <>
-      <SubNav here="scripts" />
+      <SubNav here="about" />
       <div className="container" style={{ paddingTop: 12, paddingBottom: 32 }}>
         <h1 className="serif" style={{ fontSize: "clamp(1.7rem, 5vw, 2.3rem)", fontWeight: 800, lineHeight: 1.25, margin: "0 0 6px", wordBreak: "keep-all" }}>{tt("다른 문자로 한글 써 보기", "Hangul in other scripts")}</h1>
         <p style={{ margin: "0 0 24px", maxWidth: "44em", wordBreak: "keep-all" }}>{tt("세계 여러 문자의 모양을 빌려 한글을 씁니다. 소리가 아니라 모양만 빌립니다.", "Hangul drawn with the letters of the world's scripts. Only the shapes are borrowed, not the sounds.")}</p>
