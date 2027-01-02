@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
       { source: "/totlliz/fonts/:file", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       // The reader that finds Hangul in a photo, on the visitor's own device. A new version gets a new folder (v2)
       { source: "/59/eye/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+      // Street photos for "Read the real streets". A changed photo gets a new folder (v2)
+      { source: "/59/real/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       // Calendars people subscribe to from 59한글
       { source: "/59/:file(.*\\.ics)", headers: [{ key: "Content-Type", value: "text/calendar; charset=utf-8" }] },
     ];
