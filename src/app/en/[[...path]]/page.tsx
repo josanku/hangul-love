@@ -13,6 +13,8 @@ import Vlearn from "@/app/learn/View";
 import Vname from "@/app/name/View";
 import Vsearch from "@/app/search/View";
 import Vbook from "@/app/book/View";
+import Vjeongeum from "@/app/jeongeum/View";
+import JPart from "@/app/jeongeum/Part";
 import Vbook_jeoma from "@/app/book/jeoma/View";
 import Vbook_contents from "@/app/book/contents/ContentsIndex";
 import V59_films from "@/app/59/films/View";
@@ -30,6 +32,7 @@ import Vtotlliz_name from "@/app/totlliz/name/View";
 import Vtotlliz_idol from "@/app/totlliz/idol/View";
 import Vtotlliz_words from "@/app/totlliz/words/View";
 import Vtotlliz_old from "@/app/totlliz/old/View";
+import Vtotlliz_one from "@/app/totlliz/one/View";
 import Vtotlliz_samples from "@/app/totlliz/samples/View";
 import Vtotlliz_scripts from "@/app/totlliz/scripts/View";
 import Vtotlliz_gallery from "@/app/totlliz/gallery/GalleryView";
@@ -44,6 +47,7 @@ const VIEWS: Record<string, ComponentType> = {
   "/name": Vname,
   "/search": Vsearch,
   "/book": Vbook,
+  "/jeongeum": Vjeongeum,
   "/book/jeoma": Vbook_jeoma,
   "/book/contents": Vbook_contents,
   "/59/films": V59_films,
@@ -61,6 +65,7 @@ const VIEWS: Record<string, ComponentType> = {
   "/totlliz/idol": Vtotlliz_idol,
   "/totlliz/words": Vtotlliz_words,
   "/totlliz/old": Vtotlliz_old,
+  "/totlliz/one": Vtotlliz_one,
   "/totlliz/samples": Vtotlliz_samples,
   "/totlliz/scripts": Vtotlliz_scripts,
   "/totlliz/gallery": Vtotlliz_gallery,
@@ -76,6 +81,7 @@ export const generateMetadata = async (props: Props) => meta(await pathOf(props)
 function Body({ path }: { path: string }) {
   const View = VIEWS[path], id = path.split("/").pop()!;
   if (View) return <View />;
+  if (path.startsWith("/jeongeum/")) return <JPart id={id} />;
   if (path.startsWith("/totlliz/films/")) return <OneFilm id={id} />;
   if (path.startsWith("/totlliz/")) return <Experiment id={id} />;
   const ch = getChapterMeta(id);

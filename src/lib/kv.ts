@@ -32,6 +32,8 @@ export const K = {
   join59: (what: string, id: string) => `${P}59:j:${what}:${id}`, // 59한글 members: m (member), id (who they are, hashed), ses, save, once (links)
   mail59: `${P}59:mail`, // hash: member -> the day (number) their daily word began
   mailed59: `${P}59:mailed`, // hash: member -> the last day a word was sent
+  votes59: `${P}59:votes`, // hash: idea -> how many want it next
+  talk59: `${P}59:talk`, // list of opinions about 59 Seconds (JSON), newest first
   reports: `${P}t:reports`, // hash: post id -> count
   wrote: (month: string) => `${P}t:wrote:${month}`, // hash: words -> how many times they were saved, shared or copied
   wroteIn: (lang: string, month: string) => `${P}t:wrotein:${lang}:${month}`, // the same by page language ("all" too), one person once an hour
