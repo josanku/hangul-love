@@ -4,6 +4,9 @@ import type { NextConfig } from "next";
 // Films people can speak about (src/app/api/film): every mp4 in these folders.
 const FILM_FILES = ["59", "totlliz/film", "book-films"].flatMap((d) => readdirSync(`public/${d}`).filter((f) => f.endsWith(".mp4")).map((f) => `/${d}/${f}`)).join("\n");
 
+// Other addresses this project answers to (Vercel, Domains). hangul.love itself is not touched.
+const on = (host: string) => [{ type: "host" as const, value: host }];
+
 const nextConfig: NextConfig = {
   env: { FILM_FILES },
   async headers() {
@@ -21,6 +24,10 @@ const nextConfig: NextConfig = {
     // The artist's own handwriting lives at hangulart.com now. Temporary, so it can come back.
     const to = "https://www.hangulart.com/pulche";
     return [
+      { source: "/", has: on("59seconds.kr"), destination: "/59", permanent: false },
+      { source: "/", has: on("onsul.ai"), destination: "/onsul", permanent: false },
+      { source: "/:path*", has: on("onsul.kr"), destination: "https://onsul.ai/:path*", permanent: false },
+      { source: "/:path*", has: on("hansul.ai"), destination: "https://www.wehome.me/svc/hansul", permanent: false },
       { source: "/pulche", destination: to, permanent: false },
       { source: "/en/59", destination: "/59", permanent: false },
       { source: "/hansul", destination: "/onsul", permanent: false },
@@ -28,12 +35,17 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     // Serve the standalone p5.js art pieces (copied into public/gallery)
-    return [
-      { source: "/gallery/:file", destination: "/gallery/:file" },
-      // 59한글: self-contained pages, put there by scripts/put59.mjs
-      { source: "/59", destination: "/59/index.html" },
-      { source: "/59/ko", destination: "/59/ko.html" },
-    ];
+    return {
+      // 1234.net shows only its "coming soon" page
+      beforeFiles: [{ source: "/:path*", has: on("1234.net"), destination: "/1234/index.html" }],
+      afterFiles: [
+        { source: "/gallery/:file", destination: "/gallery/:file" },
+        // 59한글: self-contained pages, put there by scripts/put59.mjs
+        { source: "/59", destination: "/59/index.html" },
+        { source: "/59/ko", destination: "/59/ko.html" },
+      ],
+      fallback: [],
+    };
   },
 };
 
